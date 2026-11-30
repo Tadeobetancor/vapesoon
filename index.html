@@ -2422,6 +2422,9 @@ main{position:relative;z-index:1;}
 .modal-real-zoom svg{width:14px;height:14px;}
 .modal-media-frame > img{transition:opacity .3s var(--ease);}
 .modal-media.show-real .modal-media-frame > img{opacity:0;}
+.modal-media.real-stock .modal-real img{object-fit:contain;}
+.p-card--stock-real .p-real img{object-fit:contain;transform:none;}
+.rp-overlay.rp-stock .rp-eyebrow, .rp-overlay.rp-stock .rp-sub{display:none;}
 .modal-media.show-real .modal-real{
   opacity:1;
   visibility:visible;
@@ -2668,7 +2671,7 @@ main{position:relative;z-index:1;}
 }
 .modal-info-chevron{width:11px;height:11px;transition:transform .2s var(--ease);}
 .modal-info-toggle.open .modal-info-chevron{transform:rotate(180deg);}
-.modal-description{font-size:12.5px;color:var(--ink);line-height:1.55;margin-top:8px;animation:riseIn .35s var(--ease) backwards;}
+.modal-description{font-size:14px;color:var(--ink);line-height:1.9;margin-top:10px;white-space:pre-line;animation:riseIn .35s var(--ease) backwards;}
 .thc-detail-desc{animation:riseIn .35s var(--ease) backwards;}
 .flavor-row{
   display:flex;
@@ -6407,8 +6410,8 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
       <div class="section-head">
         <div class="section-text">
           <span class="eyebrow">Apple</span>
-          <h1 class="section-title">Accesorios de Apple</h1>
-          <p class="section-sub">AirPods y cargadores originales, con stock actualizado.</p>
+          <h1 class="section-title">Accesorios Apple</h1>
+          <p class="section-sub">AirPods, cargadores y Battery Pack, con 15% OFF.</p>
         </div>
       </div>
 
@@ -7171,7 +7174,8 @@ window.__PRODUCT_PHOTOS__ = {
   'phenom': 'img/productos/sm/phenom.webp?v=3',
   'shroomz': 'img/productos/sm/shroomz.webp?v=3',
   'airpods': 'img/productos/sm/airpods.webp?v=3',
-  'cargador_apple': 'img/productos/sm/cargador_apple.webp?v=3',
+  'cargador_apple': 'img/productos/sm/cargador_apple.webp?v=4',
+  'battery_pack': 'img/productos/sm/battery_pack.webp',
 };
 // Cada foto de producto existe en dos tamaños: img/productos/sm/ (≈480px,
 // para tarjetas, carrito y ofertas) e img/productos/ (≈1000px, agrandada con
@@ -7188,6 +7192,10 @@ window.__REAL_PHOTOS__ = {
   'blacksheep_55k': 'img/reales/blacksheep_55k.webp',
   'trio': 'img/reales/trio.webp',
   'v400': 'img/reales/v400.webp',
+  'sweet_king': 'img/reales/sweet_king.webp',
+  // Apple: segunda foto de catálogo (no es foto propia → `stockPhoto`, sin cartel "Foto real").
+  'airpods_2': 'img/reales/airpods_2.png',
+  'battery_pack_2': 'img/reales/battery_pack_2.png',
 };
 const realPhotoUrl = p => p && p.realPhoto && window.__REAL_PHOTOS__[p.realPhoto] || null;
 const CAMERA_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4"/></svg>';
@@ -7239,7 +7247,11 @@ const CATALOG = [
     {name:'Watermelon Ice 🍉❄️', stock:3},{name:'Summer Splash 🍉🍑', stock:2},{name:'Peach 🍑', stock:2},
     {name:'Mango Magic 🥭', stock:2},{name:'Strawberry Ice 🍓❄️', stock:3},{name:'Blue Razz Ice 🫐❄️', stock:3}
   ]},
-  {name:'ELFBAR SWEET KING', price:26500, puffs:40000, photo:'sweet_king', outOfStock:true, flavors:[]},
+  // Producto estrella: va primero en el catálogo. Precio final $30.000, tachado $35.300 (-15%).
+  {name:'ELFBAR SWEET KING', price:30000, originalPrice:35300, promo:true, promoOrder:0, flagship:true, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
+    {name:'Wintergreen Savers 🌿❄️', stock:2},{name:'Raspberry Orange 🍓🍊', stock:3},
+    {name:'Lemon Heads 🍋', stock:1},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:4}
+  ]},
   {name:'ELFBAR DUKE', price:25000, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12211): USD 10,50 × 1660 = $17.430
@@ -7247,7 +7259,7 @@ const CATALOG = [
   {name:'LUMA', price:25500, originalPrice:29500, promo:true, promoOrder:4, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   {name:'EBCREATE BC PRO', price:20000, originalPrice:25000, promo:true, promoOrder:1, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐🍓', stock:1},{name:'Golden Berry 🍊', stock:1},
-    {name:'Strawberry Blend 🍓', stock:1},{name:'Triple Berry 🫐🍓🍒', stock:1},
+    {name:'Strawberry Blend 🍓', stock:1},
     {name:'Blackberry Grape 🫐🍇', stock:2}
   ]},
   {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', outOfStock:true, flavors:[]},
@@ -7259,12 +7271,7 @@ const CATALOG = [
     {name:'Kiwi Passion Guava Ice 🥝🥭❄️ + Strawberry Ice 🍓❄️', stock:1},
     {name:'Strawberry Kiwi Ice 🍓🥝❄️ + Grape Kiwi Ice 🍇🥝❄️', stock:1}
   ]},
-  // Queda 1 sola (tornasolada), a precio normal.
-  {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim',
-    note:'✨ <span><b>Color tornasolado</b> · última unidad</span>',
-    flavors:[
-    {name:'Strawberry Banana 🍓🍌', stock:1}
-  ]},
+  {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', realPhoto:'v400', flavors:[
     {name:'Strawberry Kiwi 🍓🥝', stock:3}
   ]},
@@ -7287,22 +7294,31 @@ const CATALOG = [
   {name:'NIKBAR 30K', price:22500, puffs:30000, photo:'nikbar30', outOfStock:true, flavors:[]},
   {name:'IGNITE VMIX', price:28000, puffs:40000, photo:'vmix', reel:'DYNEbu7Kt5Y', outOfStock:true, flavors:[]},
   {name:'HOOKALIT', price:24000, puffs:40000, photo:'hookalit', outOfStock:true, flavors:[]},
-  {name:'AirPods', price:22000, photo:'airpods', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
-    description:'Auriculares inalámbricos con estuche de carga, Bluetooth estable y compatibilidad con Find My.',
+  /* APPLE: precio final = `price`; el tachado (`originalPrice`) está calculado para que
+     se vea -15% OFF. `realPhoto` + `stockPhoto:true` = segunda foto deslizable (PNG sin fondo), sin el
+     cartel "Foto real" (son fotos de catálogo, no nuestras). Si la foto tiene fondo,
+     `stockPhoto:'<color>'` rellena los costados con ese color. */
+  {name:'AirPods', price:25000, originalPrice:29400, promo:true, photo:'airpods', realPhoto:'airpods_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
+    description:'🎧 Se conectan solos al abrir el estuche cerca de tu iPhone.\n👂 Almohadillas en 4 tamaños (XS a L).\n📍 Estuche de carga y Find My.',
     flavors:[
-      {name:'Blanco', stock:12}
+      {name:'Blanco', stock:4}
     ]},
-  {name:'Cargador Apple', price:12000, photo:'cargador_apple', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
-    description:'Cargador de pared con entrada circular y potencia de 20W, compatible con iPhone y iPad.',
+  {name:'Battery Pack MagSafe', price:28000, originalPrice:32900, promo:true, photo:'battery_pack', realPhoto:'battery_pack_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
+    description:'🧲 Se pega con imán atrás de tu iPhone.\n🔋 Lo carga mientras lo usás, sin cables.\n📱 Para iPhone 12 en adelante.',
     flavors:[
-      {name:'20W', stock:6}
+      {name:'Blanco', stock:3}
+    ]},
+  {name:'Cargador Apple', price:15000, originalPrice:17600, promo:true, photo:'cargador_apple', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
+    description:'⚡ Carga rápida 20W: de 0 a 50% en unos 30 min.\n🔌 Cabezal + cable, listo para enchufar.\n📱 Para iPhone y iPad.',
+    flavors:[
+      {name:'20W + cable', stock:7}
     ]}
 ];
 
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
+  'ELFBAR SWEET KING', 'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
   'IGNITE BOOST MIX', 'ELFBAR TRIO', 'IGNITE V400 ICE', 'ELFBAR BC'
 ];
 
@@ -7310,7 +7326,7 @@ const HOME_ORDER = [
    que no figuran acá (p.ej. sin stock suficiente para tener un lugar fijo)
    quedan relegados al final de ese orden. */
 const POPULARITY_ORDER = [
-  'ELFBAR ICE KING', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'BLVK JUST JUICE',
+  'ELFBAR SWEET KING', 'ELFBAR ICE KING', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'BLVK JUST JUICE',
   'ELFBAR DUKE', 'LUMA', 'BLACKSHEEP 40K', 'EBCREATE BC PRO', 'IGNITE ICE ULTRA SLIM',
   'IGNITE VMIX', 'IGNITE V400 ICE', 'BLACKSHEEP ICE 40K', 'ELFBAR BC', 'IGNITE V150',
   'ELFBAR TRIO', 'IGNITE V300 ULTRA SLIM', 'NIKBAR 10K'
@@ -7649,7 +7665,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
   const singleVariant = !oos && p.flavors.length === 1 && p.category === 'apple';
   const realSrc = oos ? null : realPhotoUrl(p);
   const realHTML = realSrc ? `
-        <div class="p-real" aria-hidden="true"><img loading="lazy" decoding="async" src="${realSrc.replace('img/reales/', 'img/reales/sm/')}" alt=""><span class="p-real-label">📸 Foto real</span></div>` : '';
+        <div class="p-real" aria-hidden="true"${typeof p.stockPhoto === 'string' ? ` style="background:${p.stockPhoto}"` : ''}><img loading="lazy" decoding="async" src="${realSrc.replace('img/reales/', 'img/reales/sm/')}" alt="">${p.stockPhoto ? '' : '<span class="p-real-label">📸 Foto real</span>'}</div>` : '';
   // A tiny camera next to the puff count says "this one has a real photo"
   // without adding another label to the card.
   const realChip = ''; // sin el iconito de cámara al lado de las pitadas (pedido 27/11)
@@ -7676,7 +7692,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
       </div>`;
 
   return `
-    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${realSrc ? ' p-card--real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
+    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
       ${oos ? '<div class="p-badge p-badge--oos">Sin stock</div>' : (promo || flagship || preorder) ? '' : (badgeText ? `<div class="p-badge${badgeText === 'Más pedido' ? ' p-badge--popular' : ''}">${badgeText}</div>` : '')}
       ${promo ? '<span class="p-shine" aria-hidden="true"></span>' : ''}
       ${showPuffs && p.puffs != null ? `<div class="p-puffs">${formatPuffs(p.puffs)}${realChip}</div>` : ''}
@@ -8506,8 +8522,9 @@ function openModal(index, presetFlavor, sourceEvent){
   document.getElementById('flavorLegend').classList.toggle('hidden', skipPicker || oos);
   flavorGrid.classList.toggle('hidden', skipPicker);
   document.getElementById('modalViewCartBtn').classList.toggle('hidden', skipPicker);
-  modalInfoToggle.classList.toggle('hidden', !skipPicker);
-  modalDescription.classList.add('hidden');
+  // Apple: la descripción va abierta desde el principio (sin botón para desplegarla).
+  modalInfoToggle.classList.add('hidden');
+  modalDescription.classList.toggle('hidden', !skipPicker);
   modalInfoToggle.classList.remove('open');
   modalActions.classList.toggle('hidden', !skipPicker);
   modalHint.classList.toggle('hidden', !skipPicker);
@@ -8946,7 +8963,7 @@ const OFFER_AIRPODS_PRICE = 18900; // special one-time price, only through this 
 // what actually gets added to the cart.
 const CHECKOUT_OFFERS = [
   {photo:'airpods', title:'AirPods', price:OFFER_AIRPODS_PRICE},
-  {photo:'cargador_apple', title:'Cargador Apple 20W', price:OFFER_CHARGER_PRICE}
+  {photo:'cargador_apple', title:'Cargador Apple 20W + cable', price:OFFER_CHARGER_PRICE}
 ];
 const offerCard = document.getElementById('offerCard');
 const offerTimerEl = document.getElementById('offerTimer');
@@ -10563,16 +10580,18 @@ const modalMediaArrow = document.getElementById('modalMediaArrow');
 function showModalReal(on){
   on = !!on && modalMedia.classList.contains('has-real');
   modalMedia.classList.toggle('show-real', on);
-  modalMediaArrow.setAttribute('aria-label', on ? 'Volver a la foto del producto' : 'Ver foto real');
+  modalMediaArrow.setAttribute('aria-label', on ? 'Volver a la foto del producto' : (modalMedia.classList.contains('real-stock') ? 'Ver otra foto' : 'Ver foto real'));
   modalReal.tabIndex = on ? 0 : -1;
 }
 function setupModalReal(p){
   const src = realPhotoUrl(p);
   modalMedia.classList.toggle('has-real', !!src);
+  modalMedia.classList.toggle('real-stock', !!(src && p.stockPhoto));
+  modalReal.style.background = src && typeof p.stockPhoto === 'string' ? p.stockPhoto : '';
   showModalReal(false);
   if(src){
     modalRealImg.src = src;
-    modalRealImg.alt = 'Foto real: ' + p.name;
+    modalRealImg.alt = (p.stockPhoto ? '' : 'Foto real: ') + p.name;
   } else {
     modalRealImg.removeAttribute('src');
   }
@@ -10605,8 +10624,9 @@ function openRealPhoto(p){
   const src = realPhotoUrl(p);
   if(!src) return;
   rpImg.src = src;
-  rpImg.alt = 'Foto real: ' + p.name;
+  rpImg.alt = (p.stockPhoto ? '' : 'Foto real: ') + p.name;
   document.getElementById('rpName').textContent = p.name;
+  rpOverlay.classList.toggle('rp-stock', !!p.stockPhoto);
   rpOverlay.classList.add('open');
   document.getElementById('rpClose').focus({preventScroll:true});
 }
@@ -10724,8 +10744,9 @@ const JOIN_SNOOZE_TIMEOUT_DAYS = 1;  // si se termina la cuenta regresiva solo, 
 // desde el inicio; en los niveles de PASS_REWARDS la compra sale con ese % de descuento
 // ({nivel: % OFF}). Al terminar el último nivel el pase vuelve a empezar (temporada 2, 3...).
 // PARA CAMBIAR PREMIOS: editá solo estas líneas (el último nivel debería tener premio).
-const PASS_LEVELS = 8;
-const PASS_REWARDS = {2:10, 4:15, 6:20, 8:25};
+// Desde 2026-11-30: descuento en TODAS las compras, 5 por vuelta (5-5-10-15-20) y se repite.
+const PASS_LEVELS = 5;
+const PASS_REWARDS = {1:5, 2:5, 3:10, 4:15, 5:20};
 // Bienvenida: la PRIMERA compra de un cliente con cuenta (0 compras antes) tiene este % OFF. Una sola vez
 // en la vida (no se repite al reiniciar el pase). Poné 0 para apagarla.
 const WELCOME_OFF = 5;
@@ -10917,7 +10938,7 @@ function perkParts(){
   const gaps = lv.map((l, i) => l - (i ? lv[i - 1] : 0));
   const even = gaps.every(g => g === gaps[0]) && lv[lv.length - 1] === PASS_LEVELS;
   const hl = `${max}% OFF`;
-  const pass = {hl, text: even ? `Cada ${gaps[0]} compras ganás hasta ${hl}` : `Sumá compras y ganás hasta ${hl}`};
+  const pass = {hl, text: even ? (gaps[0] === 1 ? `Cada compra con hasta ${hl}` : `Cada ${gaps[0]} compras ganás hasta ${hl}`) : `Sumá compras y ganás hasta ${hl}`};
   // quien no tiene cuenta: se le vende la bienvenida (si está apagada, el pase)
   const welcome = WELCOME_OFF > 0 ? {hl: `${WELCOME_OFF}% OFF`, text: `Creá tu cuenta y llevate ${WELCOME_OFF}% OFF`} : pass;
   return {pass, welcome};
@@ -11266,7 +11287,7 @@ function renderLoyalty(p){
   const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const every = rewardLevels[0] || 1;
-  document.getElementById('discEvery').textContent = every === 1 ? '1 compra' : `${every} compras`;
+  document.getElementById('discEvery').textContent = every === 1 ? 'Cada compra' : `${every} compras`;
 
   const list = document.getElementById('passTrack');
   list.innerHTML = '';
