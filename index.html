@@ -7152,8 +7152,8 @@ window.__PRODUCT_PHOTOS__ = {
   'elfbar_disp_te30k': 'img/productos/sm/elfbar_disp_te30k.webp?v=3',
   'dinner_lady_luma': 'img/productos/sm/dinner_lady_luma.webp?v=3',
   'elfbar_te30k': 'img/productos/sm/elfbar_te30k.webp?v=2',
-  'luma_20k': 'img/productos/sm/luma_20k.webp?v=1',
-  'maskking_mibo': 'img/productos/sm/maskking_mibo.webp?v=2',
+  'luma_20k': 'img/productos/sm/luma_20k.webp?v=2',
+  'maskking_mibo': 'img/productos/sm/maskking_mibo.webp?v=3',
 
   'trio': 'img/productos/sm/trio.webp?v=4',
   'v250': 'img/productos/sm/v250.webp?v=3',
@@ -7250,8 +7250,8 @@ const CATALOG = [
     {name:'Watermelon Ice 🍉❄️', stock:3},{name:'Summer Splash 🍉🍑', stock:2},{name:'Peach 🍑', stock:2},
     {name:'Mango Magic 🥭', stock:2},{name:'Strawberry Ice 🍓❄️', stock:3},{name:'Blue Razz Ice 🫐❄️', stock:3}
   ]},
-  // Producto estrella: va primero en el catálogo. Precio final $27.500, tachado $32.400 (-15%).
-  {name:'ELFBAR SWEET KING', price:27500, originalPrice:32400, promo:true, promoOrder:0, flagship:true, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
+  // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
+  {name:'ELFBAR SWEET KING', price:27500, originalPrice:32400, promo:true, promoOrder:2, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
     {name:'Wintergreen Savers 🌿❄️', stock:2},{name:'Raspberry Orange 🍓🍊', stock:3},
     {name:'Lemon Heads 🍋', stock:1},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:4}
   ]},
@@ -7261,7 +7261,7 @@ const CATALOG = [
   // Costo USD 10 → $16.600
   {name:'ELFBAR DUKE', price:23500, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   // Costo USD 10 → $16.600
-  {name:'ELFBAR TE30K', price:23500, puffs:30000, photo:'elfbar_te30k', flavors:[
+  {name:'ELFBAR TE30K', price:23500, originalPrice:27600, promo:true, promoOrder:1, puffs:30000, photo:'elfbar_te30k', flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:5},{name:'Strawberry Watermelon Ice 🍓🍉❄️', stock:3},
     {name:'Bubbaloo Tutti Frutti 🍬🍒', stock:2},{name:'Pineapple Ice 🍍❄️', stock:2},
     {name:'Pineapple Mango 🍍🥭', stock:2},{name:'Dragon Strawnana 🐉🍓🍌', stock:1},
@@ -7296,7 +7296,8 @@ const CATALOG = [
   ]},
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
-  {name:'IGNITE V400 ICE', price:25500, puffs:40000, photo:'v400', realPhoto:'v400', flavors:[
+  // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
+  {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:0, flagship:true, popular:true, puffs:40000, photo:'v400', realPhoto:'v400', flavors:[
     {name:'Strawberry Watermelon 🍓🍉', stock:7},{name:'Watermelon Ice 🍉❄️', stock:7},
     {name:'Strawberry Kiwi 🍓🥝', stock:3},{name:'Strawberry Apple Watermelon 🍓🍏🍉', stock:3},
     {name:'Sakura Grape 🌸🍇', stock:3}
@@ -7344,8 +7345,8 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'ELFBAR SWEET KING', 'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
-  'IGNITE BOOST MIX', 'ELFBAR TRIO', 'IGNITE V400 ICE', 'ELFBAR BC'
+  'IGNITE V400 ICE', 'ELFBAR TE30K', 'ELFBAR SWEET KING', 'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
+  'IGNITE BOOST MIX', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
