@@ -6247,6 +6247,91 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
   border:1px solid rgba(255,200,87,.35);
 }
 .fulfill-saved.hidden{display:none;}
+
+/* ---- HELADO (flag `icy` en CATALOG; hoy el ELFBAR TE30K) ----------------
+   Idea: una lata recién sacada del freezer. La tarjeta "exhala" frío: un halo
+   celeste-hielo que respira lento (más lento y más suave que el pulso de la
+   estrella V400, así el V400 sigue mandando) y gotitas que se condensan sobre
+   la foto y resbalan. Todo sale de estos tokens: cambiar acá = cambia todo. */
+.p-card--icy{
+  --icy-core:#bff0ff;            /* hielo: el blanco-celeste de las gotas */
+  --icy-glow:rgba(120,220,255,.55); /* halo exterior (pico) */
+  --icy-glow-lo:rgba(120,220,255,.16);
+  --icy-rim:rgba(190,240,255,.55);  /* escarcha en el borde interno */
+  --icy-mist:rgba(150,225,255,.30); /* neblina fría detrás del vape */
+  --icy-breath:6.5s;             /* un respiro (V400 late cada 2.6s) */
+  --icy-drop:9s;                 /* ciclo de una gotita */
+}
+.p-card.p-card--icy{
+  background:
+    radial-gradient(60% 40% at 50% 30%, var(--icy-mist), transparent 70%),
+    radial-gradient(70% 45% at 50% 24%, rgba(160,212,255,.22), transparent 70%),
+    radial-gradient(90% 55% at 100% 100%, rgba(70,190,255,.20), transparent 70%),
+    linear-gradient(165deg, rgba(36,104,170,.90) 0%, rgba(24,78,135,.90) 50%, rgba(12,46,86,.90) 100%);
+  box-shadow:inset 0 0 0 1px rgba(190,240,255,.10), inset 0 0 22px -6px var(--icy-rim), 0 0 14px -4px var(--icy-glow-lo), 0 22px 46px -20px rgba(0,0,0,.9);
+}
+.p-card--icy.reveal{animation:cardRise .6s var(--ease) backwards, icyBreath var(--icy-breath) ease-in-out .6s infinite;}
+@keyframes icyBreath{
+  0%,100%{box-shadow:inset 0 0 0 1px rgba(190,240,255,.10), inset 0 0 22px -6px var(--icy-rim), 0 0 14px -4px var(--icy-glow-lo), 0 22px 46px -20px rgba(0,0,0,.9);}
+  50%{box-shadow:inset 0 0 0 1px rgba(210,246,255,.28), inset 0 0 30px -4px var(--icy-rim), 0 0 18px -2px var(--icy-glow), 0 22px 46px -20px rgba(0,0,0,.9);}
+}
+/* Borde que gira: blanco-hielo en vez de azul royal. */
+.p-card.p-card--icy::after{
+  background:conic-gradient(from var(--spin), rgba(190,240,255,.14), #8fe3ff, #ffffff, rgba(190,240,255,.14) 60%);
+}
+.p-card--icy .p-glyph .mascot-hero{filter:drop-shadow(0 0 16px rgba(140,225,255,.45)) drop-shadow(0 10px 20px rgba(2,15,35,.55));}
+/* Gotitas: perlas de agua (punto de luz arriba a la izquierda, borde celeste). */
+.p-frost{position:absolute;inset:0;z-index:3;pointer-events:none;}
+.p-frost i{
+  position:absolute;
+  width:var(--d,9px);height:calc(var(--d,9px) * 1.15);
+  border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+  background:radial-gradient(circle at 34% 30%, #fff 0 16%, rgba(225,248,255,.55) 30%, rgba(140,215,255,.18) 62%, rgba(190,240,255,.55) 78%, transparent 82%);
+  box-shadow:0 1px 2px rgba(2,20,45,.35);
+  opacity:0;
+  animation:icyDrop var(--icy-drop) ease-in infinite;
+  animation-delay:var(--dl,0s);
+}
+.p-frost i:nth-child(1){top:26%;left:42%;--d:8px;--dl:0s;}
+.p-frost i:nth-child(2){top:33%;left:56%;--d:10px;--dl:-2.2s;}
+.p-frost i:nth-child(3){top:41%;left:45%;--d:6px;--dl:-4.6s;}
+.p-frost i:nth-child(4){top:21%;left:53%;--d:7px;--dl:-6.4s;}
+.p-frost i:nth-child(5){top:38%;left:60%;--d:6px;--dl:-7.8s;}
+@keyframes icyDrop{
+  0%{opacity:0;transform:translateY(0) scale(.4);}
+  12%{opacity:.95;transform:translateY(0) scale(1);}
+  62%{opacity:.95;transform:translateY(2px) scale(1);}
+  86%{opacity:0;transform:translateY(22px) scale(.85,1.1);}
+  100%{opacity:0;transform:translateY(22px) scale(.4);}
+}
+/* Destellos de escarcha: estrellitas de 4 puntas que titilan. */
+.p-frost b{
+  position:absolute;width:14px;height:14px;
+  background:var(--icy-core);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  filter:drop-shadow(0 0 4px rgba(170,235,255,.9));
+  opacity:0;
+  animation:icyTwinkle 4.8s ease-in-out infinite;
+}
+.p-frost b:nth-of-type(1){top:15%;left:64%;}
+.p-frost b:nth-of-type(2){top:47%;left:33%;width:10px;height:10px;animation-delay:-2.4s;}
+@keyframes icyTwinkle{
+  0%,70%,100%{opacity:0;transform:scale(.3) rotate(0deg);}
+  80%{opacity:1;transform:scale(1) rotate(45deg);}
+  90%{opacity:0;transform:scale(.5) rotate(90deg);}
+}
+.catalog.grid-mode .p-frost i{--d:6px;}
+.catalog.grid-mode .p-frost b{width:10px;height:10px;}
+@media (prefers-reduced-motion: reduce){
+  .p-card--icy.reveal{animation:cardRise .6s var(--ease) backwards;}
+  .p-frost i{animation:none;opacity:.85;}
+  .p-frost b{display:none;}
+}
+/* Modo liviano: halo fijo, gotitas quietas, sin destellos ni filtros extra. */
+html.lite .p-card--icy.reveal{animation:cardRise .6s var(--ease) backwards;}
+html.lite .p-frost i{animation:none;opacity:.85;box-shadow:none;}
+html.lite .p-frost b{display:none;}
+html.lite .p-card--icy .p-glyph .mascot-hero{filter:drop-shadow(0 10px 22px var(--accent-shadow));}
 </style>
 </head>
 <body>
@@ -7151,7 +7236,7 @@ window.__PRODUCT_PHOTOS__ = {
   'elfbar_gh_23000': 'img/productos/sm/elfbar_gh_23000.webp?v=3',
   'elfbar_disp_te30k': 'img/productos/sm/elfbar_disp_te30k.webp?v=3',
   'dinner_lady_luma': 'img/productos/sm/dinner_lady_luma.webp?v=3',
-  'elfbar_te30k': 'img/productos/sm/elfbar_te30k.webp?v=2',
+  'elfbar_te30k': 'img/productos/sm/elfbar_te30k.webp?v=3',
   'luma_20k': 'img/productos/sm/luma_20k.webp?v=2',
   'maskking_mibo': 'img/productos/sm/maskking_mibo.webp?v=3',
 
@@ -7196,6 +7281,9 @@ window.__REAL_PHOTOS__ = {
   'trio': 'img/reales/trio.webp',
   'v400': 'img/reales/v400.webp',
   'sweet_king': 'img/reales/sweet_king.webp',
+  'luma_20k': 'img/reales/luma_20k.webp',
+  'elfbar_te30k': 'img/reales/elfbar_te30k.webp',
+  'maskking_mibo': 'img/reales/maskking_mibo.webp',
   // Apple: segunda foto de catálogo (no es foto propia → `stockPhoto`, sin cartel "Foto real").
   'airpods_2': 'img/reales/airpods_2.png?v=2',
   'battery_pack_2': 'img/reales/battery_pack_2.png?v=2',
@@ -7251,7 +7339,7 @@ const CATALOG = [
     {name:'Mango Magic 🥭', stock:2},{name:'Strawberry Ice 🍓❄️', stock:3},{name:'Blue Razz Ice 🫐❄️', stock:3}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
-  {name:'ELFBAR SWEET KING', price:27500, originalPrice:32400, promo:true, promoOrder:2, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
+  {name:'ELFBAR SWEET KING', price:27500, originalPrice:32400, promo:true, promoOrder:2, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
     {name:'Wintergreen Savers 🌿❄️', stock:2},{name:'Raspberry Orange 🍓🍊', stock:3},
     {name:'Lemon Heads 🍋', stock:1},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:4}
   ]},
@@ -7261,26 +7349,26 @@ const CATALOG = [
   // Costo USD 10 → $16.600
   {name:'ELFBAR DUKE', price:23500, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   // Costo USD 10 → $16.600
-  {name:'ELFBAR TE30K', price:23500, originalPrice:27600, promo:true, promoOrder:1, puffs:30000, photo:'elfbar_te30k', flavors:[
+  {name:'ELFBAR TE30K', price:23500, originalPrice:27600, promo:true, promoOrder:1, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:5},{name:'Strawberry Watermelon Ice 🍓🍉❄️', stock:3},
     {name:'Bubbaloo Tutti Frutti 🍬🍒', stock:2},{name:'Pineapple Ice 🍍❄️', stock:2},
     {name:'Pineapple Mango 🍍🥭', stock:2},{name:'Dragon Strawnana 🐉🍓🍌', stock:1},
     {name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1},{name:'Menthol ❄️', stock:1}
   ]},
   // Costo USD 8,10 → $13.450
-  {name:'MIBO 35K', price:21500, puffs:35000, photo:'maskking_mibo', photoScale:0.88, flavors:[
+  {name:'MIBO 35K', price:21500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.88, flavors:[
     {name:'Mango Peach Ice 🥭🍑❄️', stock:2},{name:'Pineapple Ice 🍍❄️', stock:2},
     {name:'Blue Razz Ice 🫐❄️', stock:1},{name:'Cool Mint ❄️', stock:1}
   ]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
   // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280
-  {name:'LUMA 20K', price:20500, puffs:20000, photo:'luma_20k', reel:'DeSItt6KCpc', flavors:[
+  {name:'LUMA 20K', price:20500, puffs:20000, photo:'luma_20k', realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
     {name:'Sour Strawberry Ice 🍓🍋❄️', stock:2},{name:'Strawberry Ice 🍓❄️', stock:2},
     {name:'Watermelon Ice 🍉❄️', stock:2},{name:'Banana Ice 🍌❄️', stock:2},
     {name:'Pineapple Ice 🍍❄️', stock:1},
     {name:'Sour Mango Pineapple Ice 🥭🍍❄️', stock:1},{name:'Menthol ❄️', stock:1}
   ]},
-  {name:'EBCREATE BC PRO', price:20000, originalPrice:25000, promo:true, promoOrder:1, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:22500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐🍓', stock:1},{name:'Golden Berry 🍊', stock:1},
     {name:'Strawberry Blend 🍓', stock:1},
     {name:'Blackberry Grape 🫐🍇', stock:2}
@@ -7297,7 +7385,7 @@ const CATALOG = [
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
-  {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:0, flagship:true, popular:true, puffs:40000, photo:'v400', realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:0, flagship:true, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
     {name:'Strawberry Watermelon 🍓🍉', stock:7},{name:'Watermelon Ice 🍉❄️', stock:7},
     {name:'Strawberry Kiwi 🍓🥝', stock:3},{name:'Strawberry Apple Watermelon 🍓🍏🍉', stock:3},
     {name:'Sakura Grape 🌸🍇', stock:3}
@@ -7306,7 +7394,7 @@ const CATALOG = [
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
      + ~$9.250 de margen → $30.000; en oferta a $28.000 (tachado $35.000, -20%). */
-  {name:'BLACKSHEEP 55K', price:28000, originalPrice:35000, promo:true, promoOrder:2, puffs:55000, photo:'blacksheep_55k', realPhoto:'blacksheep_55k', flavors:[
+  {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', realPhoto:'blacksheep_55k', flavors:[
     {name:'Aloe Grape 🍇', stock:1},{name:'Lemon Heads 🍋', stock:1}
   ]},
   {name:'BLACKSHEEP 40K', price:29000, puffs:40000, photo:'blacksheep', outOfStock:true, flavors:[]},
@@ -7345,7 +7433,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'IGNITE V400 ICE', 'ELFBAR TE30K', 'ELFBAR SWEET KING', 'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
+  'IGNITE V400 ICE', 'ELFBAR TE30K', 'ELFBAR SWEET KING', 'LUMA 20K', 'MIBO 35K', 'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
   'IGNITE BOOST MIX', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
@@ -7676,6 +7764,8 @@ function productCardHTML(p, i, badgeText, showPuffs){
   // happens to land on (see the `flagship` flag in CATALOG and the skip for
   // it in renderProducts' badge assignment).
   const flagship = !oos && !!p.flagship;
+  // `icy:true` en CATALOG: halo helado que respira + gotitas sobre la foto (.p-card--icy).
+  const icy = !oos && !!p.icy;
   const acc = clearance ? CLEARANCE_ACCENT : promo ? PROMO_ACCENT : ACCENTS[i % ACCENTS.length];
   const variantWordPlural = p.variantWordPlural || 'sabores';
   const units = totalStock(p);
@@ -7719,9 +7809,10 @@ function productCardHTML(p, i, badgeText, showPuffs){
       </div>`;
 
   return `
-    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
+    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
       ${oos ? '<div class="p-badge p-badge--oos">Sin stock</div>' : (promo || flagship || preorder) ? '' : (badgeText ? `<div class="p-badge${badgeText === 'Más pedido' ? ' p-badge--popular' : ''}">${badgeText}</div>` : '')}
       ${promo ? '<span class="p-shine" aria-hidden="true"></span>' : ''}
+      ${icy ? '<span class="p-frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></span>' : ''}
       ${showPuffs && p.puffs != null ? `<div class="p-puffs">${formatPuffs(p.puffs)}${realChip}</div>` : ''}
       <div class="p-glyph">${glyphTags}${productGlyphHTML(p)}${realHTML}</div>
       <div class="p-name-row">
