@@ -7341,7 +7341,7 @@ const CATALOG = [
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
   {name:'ELFBAR SWEET KING', price:27500, originalPrice:32400, promo:true, promoOrder:2, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
     {name:'Wintergreen Savers 🌿❄️', stock:2},{name:'Raspberry Orange 🍓🍊', stock:3},
-    {name:'Lemon Heads 🍋', stock:1},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:4}
+    {name:'Lemon Heads 🍋', stock:1},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:2}
   ]},
   /* Cotización Italia Shop S12767 (25/11/2026), costo = (USD + pase 0,50) × 1660.
      Precios "más baratos" elegidos el 01/12: ganancia ~$6.900–8.000 y sin pérdida
@@ -7350,7 +7350,7 @@ const CATALOG = [
   {name:'ELFBAR DUKE', price:23500, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   // Costo USD 10 → $16.600
   {name:'ELFBAR TE30K', price:23500, originalPrice:27600, promo:true, promoOrder:1, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
-    {name:'Peach Mango Watermelon 🍑🥭🍉', stock:4},{name:'Strawberry Watermelon Ice 🍓🍉❄️', stock:3},
+    {name:'Peach Mango Watermelon 🍑🥭🍉', stock:4},{name:'Strawberry Watermelon Ice 🍓🍉❄️', stock:2},
     {name:'Pineapple Ice 🍍❄️', stock:2},{name:'Pineapple Mango 🍍🥭', stock:2},
     {name:'Bubbaloo Tutti Frutti 🍬🍒', stock:1},
     {name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1},{name:'Menthol ❄️', stock:1}
@@ -7358,7 +7358,7 @@ const CATALOG = [
   // Costo USD 8,10 → $13.450
   {name:'MIBO 35K', price:21500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.88, flavors:[
     {name:'Mango Peach Ice 🥭🍑❄️', stock:2},{name:'Pineapple Ice 🍍❄️', stock:2},
-    {name:'Blue Razz Ice 🫐❄️', stock:1},{name:'Cool Mint ❄️', stock:1}
+    {name:'Blue Razz Ice 🫐❄️', stock:1}
   ]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
   // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280
@@ -7369,31 +7369,28 @@ const CATALOG = [
     {name:'Menthol ❄️', stock:1}
   ]},
   {name:'EBCREATE BC PRO', price:22500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
-    {name:'Golden Berry 🍊', stock:1},{name:'Strawberry Blend 🍓', stock:1}
+    {name:'Golden Berry 🍊', stock:1}
   ]},
   {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', outOfStock:true, flavors:[]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   {name:'IGNITE BOOST MIX', price:27000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>',
     flavors:[
-    {name:'Kiwi Passion Guava Ice 🥝🥭❄️ + Strawberry Ice 🍓❄️', stock:1},
-    {name:'Strawberry Kiwi Ice 🍓🥝❄️ + Grape Kiwi Ice 🍇🥝❄️', stock:1}
+    {name:'Kiwi Passion Guava Ice 🥝🥭❄️ + Strawberry Ice 🍓❄️', stock:1}
   ]},
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:0, flagship:true, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
-    {name:'Strawberry Watermelon 🍓🍉', stock:7},{name:'Watermelon Ice 🍉❄️', stock:5},
-    {name:'Strawberry Kiwi 🍓🥝', stock:3},{name:'Sakura Grape 🌸🍇', stock:2},
+    {name:'Strawberry Watermelon 🍓🍉', stock:5},{name:'Watermelon Ice 🍉❄️', stock:3},
+    {name:'Strawberry Kiwi 🍓🥝', stock:2},{name:'Sakura Grape 🌸🍇', stock:2},
     {name:'Strawberry Apple Watermelon 🍓🍏🍉', stock:1}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
      + ~$9.250 de margen → $30.000; en oferta a $28.000 (tachado $35.000, -20%). */
-  {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', realPhoto:'blacksheep_55k', flavors:[
-    {name:'Aloe Grape 🍇', stock:1},{name:'Lemon Heads 🍋', stock:1}
-  ]},
+  {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', realPhoto:'blacksheep_55k', outOfStock:true, flavors:[]},
   {name:'BLACKSHEEP 40K', price:29000, puffs:40000, photo:'blacksheep', outOfStock:true, flavors:[]},
   {name:'BLACKSHEEP ICE 40K', price:29000, puffs:40000, photo:'blacksheep_ice', outOfStock:true, flavors:[]},
   {name:'NIKBAR 10K', price:19000, puffs:10000, photo:'nikbar10', photoScale:1.18, outOfStock:true, flavors:[]},
