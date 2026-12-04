@@ -7339,7 +7339,7 @@ const CATALOG = [
     {name:'Mango Magic 🥭', stock:2},{name:'Strawberry Ice 🍓❄️', stock:3},{name:'Blue Razz Ice 🫐❄️', stock:3}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
-  {name:'ELFBAR SWEET KING', price:27500, originalPrice:32400, promo:true, promoOrder:2, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
+  {name:'ELFBAR SWEET KING', price:27500, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
     {name:'Wintergreen Savers 🌿❄️', stock:2},{name:'Raspberry Orange 🍓🍊', stock:3},
     {name:'Lemon Heads 🍋', stock:1},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:2}
   ]},
@@ -7349,7 +7349,7 @@ const CATALOG = [
   // Costo USD 10 → $16.600
   {name:'ELFBAR DUKE', price:23500, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   // Costo USD 10 → $16.600
-  {name:'ELFBAR TE30K', price:23500, originalPrice:27600, promo:true, promoOrder:1, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
+  {name:'ELFBAR TE30K', price:23500, originalPrice:29400, promo:true, promoOrder:2, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:4},{name:'Strawberry Watermelon Ice 🍓🍉❄️', stock:2},
     {name:'Pineapple Ice 🍍❄️', stock:2},{name:'Pineapple Mango 🍍🥭', stock:2},
     {name:'Bubbaloo Tutti Frutti 🍬🍒', stock:1},
@@ -7361,8 +7361,10 @@ const CATALOG = [
     {name:'Blue Razz Ice 🫐❄️', stock:1}
   ]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
-  // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280
-  {name:'LUMA 20K', price:20500, puffs:20000, photo:'luma_20k', realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
+  // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280 (+ pase 0,50 → $14.110)
+  // PROMO (03/12): primera del inicio. $19.500 con tachado de referencia -15%. Peor caso
+  // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
+  {name:'LUMA 20K', price:19500, originalPrice:22900, promo:true, promoOrder:0, puffs:20000, photo:'luma_20k', realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
     {name:'Sour Strawberry Ice 🍓🍋❄️', stock:2},{name:'Strawberry Ice 🍓❄️', stock:2},
     {name:'Watermelon Ice 🍉❄️', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
     {name:'Sour Mango Pineapple Ice 🥭🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1},
@@ -7381,7 +7383,7 @@ const CATALOG = [
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
-  {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:0, flagship:true, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:1, flagship:true, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
     {name:'Strawberry Watermelon 🍓🍉', stock:5},{name:'Watermelon Ice 🍉❄️', stock:3},
     {name:'Strawberry Kiwi 🍓🥝', stock:2},{name:'Sakura Grape 🌸🍇', stock:2},
     {name:'Strawberry Apple Watermelon 🍓🍏🍉', stock:1}
@@ -7427,8 +7429,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'IGNITE V400 ICE', 'ELFBAR TE30K', 'ELFBAR SWEET KING', 'LUMA 20K', 'MIBO 35K', 'EBCREATE BC PRO', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM',
-  'IGNITE BOOST MIX', 'ELFBAR TRIO', 'ELFBAR BC'
+  'LUMA 20K', 'IGNITE V400 ICE', 'ELFBAR TE30K', 'ELFBAR SWEET KING', 'MIBO 35K', 'EBCREATE BC PRO', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
