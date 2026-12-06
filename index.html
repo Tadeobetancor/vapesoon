@@ -2407,6 +2407,10 @@ main{position:relative;z-index:1;}
   object-fit:cover;
   object-position:50% 50%;
 }
+/* Las fotos reales son verticales 3:4: en los vapes que tienen una, el recuadro
+   toma ese mismo formato y el paquete entra entero y centrado (sin recortes ni bordes). */
+.modal-media.has-real:not(.real-stock) .modal-media-frame{aspect-ratio:3/4;min-height:0;}
+.modal-media.has-real:not(.real-stock) .modal-media-frame img{max-height:88%;}   /* el vape acompaña el recuadro más alto */
 .modal-real-zoom{
   position:absolute;
   right:12px;bottom:12px; /* top-right sits under the sheet's "Volver" */
@@ -7351,7 +7355,7 @@ const CATALOG = [
   {name:'ELFBAR DUKE', price:23500, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   // Costo USD 10 → $16.600
   {name:'ELFBAR TE30K', price:23500, originalPrice:29400, promo:true, promoOrder:2, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
-    {name:'Peach Mango Watermelon 🍑🥭🍉', stock:4},{name:'Pineapple Ice 🍍❄️', stock:2},
+    {name:'Peach Mango Watermelon 🍑🥭🍉', stock:3},{name:'Pineapple Ice 🍍❄️', stock:1},
     {name:'Pineapple Mango 🍍🥭', stock:2},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:2},
     {name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
   ]},
@@ -7366,11 +7370,11 @@ const CATALOG = [
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
   {name:'LUMA 20K', price:19500, originalPrice:22900, promo:true, promoOrder:0, puffs:20000, photo:'luma_20k', realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
     {name:'Sour Strawberry Ice 🍓🍋❄️', stock:1},
-    {name:'Watermelon Ice 🍉❄️', stock:1},{name:'Pineapple Ice 🍍❄️', stock:1},
+    {name:'Pineapple Ice 🍍❄️', stock:1},
     {name:'Sour Mango Pineapple Ice 🥭🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
   ]},
   {name:'EBCREATE BC PRO', price:22500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
-    {name:'Golden Berry 🍊', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1}
+    {name:'Golden Berry 🍊', stock:1}
   ]},
   {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', outOfStock:true, flavors:[]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
@@ -7380,7 +7384,7 @@ const CATALOG = [
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   {name:'IGNITE V400 ICE', price:25500, originalPrice:30000, promo:true, promoOrder:1, flagship:true, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
-    {name:'Strawberry Watermelon 🍓🍉', stock:1},{name:'Sakura Grape 🌸🍇', stock:1}
+    {name:'Sakura Grape 🌸🍇', stock:1}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
