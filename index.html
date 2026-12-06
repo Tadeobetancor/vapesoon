@@ -7403,21 +7403,21 @@ const CATALOG = [
   {name:'NIKBAR 30K', price:22500, puffs:30000, photo:'nikbar30', outOfStock:true, flavors:[]},
   {name:'IGNITE VMIX', price:28000, puffs:40000, photo:'vmix', reel:'DYNEbu7Kt5Y', outOfStock:true, flavors:[]},
   {name:'HOOKALIT', price:24000, puffs:40000, photo:'hookalit', outOfStock:true, flavors:[]},
-  /* APPLE: precio final = `price`; el tachado (`originalPrice`) está calculado para que
-     se vea -15% OFF. `realPhoto` + `stockPhoto:true` = segunda foto deslizable (PNG sin fondo), sin el
+  /* APPLE: precio final = `price`; tachado (`originalPrice`) = precio de lista anterior.
+     07/12: bajados ~15% porque no se vendían (antes $26.000 / $29.000 / $16.000). `realPhoto` + `stockPhoto:true` = segunda foto deslizable (PNG sin fondo), sin el
      cartel "Foto real" (son fotos de catálogo, no nuestras). Si la foto tiene fondo,
      `stockPhoto:'<color>'` rellena los costados con ese color. */
-  {name:'AirPods', price:26000, photo:'airpods', realPhoto:'airpods_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
+  {name:'AirPods', price:22000, originalPrice:26000, promo:true, photo:'airpods', realPhoto:'airpods_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'🎧 Se conectan solos al abrir el estuche cerca de tu iPhone.\n👂 Almohadillas en 4 tamaños (XS a L).\n📍 Estuche de carga y Find My.',
     flavors:[
       {name:'Blanco', stock:3}
     ]},
-  {name:'Battery Pack MagSafe', price:29000, photo:'battery_pack', realPhoto:'battery_pack_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
+  {name:'Battery Pack MagSafe', price:24500, originalPrice:29000, promo:true, photo:'battery_pack', realPhoto:'battery_pack_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'🧲 Se pega con imán atrás de tu iPhone.\n🔋 Lo carga mientras lo usás, sin cables.\n📱 Para iPhone 12 en adelante.',
     flavors:[
       {name:'Blanco', stock:3}
     ]},
-  {name:'Cargador Apple', price:16000, photo:'cargador_apple', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
+  {name:'Cargador Apple', price:13500, originalPrice:16000, promo:true, photo:'cargador_apple', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'⚡ Carga rápida 20W: de 0 a 50% en unos 30 min.\n🔌 Cabezal + cable, listo para enchufar.\n📱 Para iPhone y iPad.',
     flavors:[
       {name:'20W + cable', stock:7}
