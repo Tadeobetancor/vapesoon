@@ -6294,27 +6294,52 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
   background:conic-gradient(from var(--spin), rgba(190,240,255,.14), #8fe3ff, #ffffff, rgba(190,240,255,.14) 60%);
 }
 /* ===== "Más pedido" (`popular` en CATALOG; hoy el ICE KING) =====
-   Base (siempre): destello violeta que late detrás del vape, en la tarjeta y en el detalle.
+   Base (siempre): destello de color que late detrás del vape, en la tarjeta y en el detalle.
    Realce elegido el 07/12: tarjeta ancha + cinta "MÁS PEDIDO" (abajo). */
-:root{--fav-1:rgba(206,166,255,.95);--fav-2:rgba(160,100,255,.6);--fav-3:rgba(130,76,240,.22);}
+:root{
+  /* Colores del "Más pedido" (destello, borde que gira, cinta, sombra). Hoy: varios colores. */
+  --fav-glow:conic-gradient(from 210deg, #a77bff, #ffc44d, #ff4f4f, #ff8fc0, #a77bff);
+  --fav-ring:conic-gradient(from var(--spin), rgba(255,255,255,.12), #a77bff, #ffc44d, #ff4f4f, #ff8fc0, rgba(255,255,255,.12) 70%);
+  --fav-rib:linear-gradient(90deg,#7b4fe6,#e0457b 55%,#ff8a3d);
+  --fav-soft:rgba(255,120,170,.6);
+  --fav-tint:rgba(200,120,255,.2);
+  --fav-label:#ffc9e3;
+}
 .p-card--fav .p-glyph::before,
 .modal-media.fav .modal-media-frame::before{
   content:"";position:absolute;left:50%;top:50%;z-index:0;pointer-events:none;
-  width:135%;aspect-ratio:1;
-  transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle, var(--fav-1) 0%, var(--fav-1) 18%, var(--fav-2) 36%, var(--fav-3) 56%, transparent 70%);
-  animation:favGlow 3.6s ease-in-out infinite;
+  width:118%;aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%;
+  background:var(--fav-glow);filter:blur(26px);opacity:.8;
+  -webkit-mask:radial-gradient(circle, #000 30%, transparent 68%);mask:radial-gradient(circle, #000 30%, transparent 68%);
+  animation:favGlow 3.6s ease-in-out infinite, favSpin 14s linear infinite;
 }
 .modal-media.fav .modal-media-frame::before{width:95%;}
 .p-card--fav .p-glyph .mascot-hero,
-.modal-media.fav .modal-media-frame > img{position:relative;z-index:1;filter:drop-shadow(0 0 16px rgba(190,140,255,.45)) drop-shadow(0 10px 20px rgba(2,15,35,.5));}
+.modal-media.fav .modal-media-frame > img{position:relative;z-index:1;filter:drop-shadow(0 0 14px rgba(255,255,255,.28)) drop-shadow(0 10px 20px rgba(2,15,35,.5));}
 /* La foto del ICE KING es chica: en el detalle va un poco más chica para que no se pixele. */
-.modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{height:240px;height:58cqh;}
+.modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{width:230px;width:84cqw;max-width:none;height:auto;}
+/* BRILLO: un reflejo de luz que cruza el vape cada tantos segundos (recortado con la forma de la foto). */
+.fav-ph{position:relative;display:block;line-height:0;z-index:2;}
+.fav-shine{display:none;}
+.p-card--fav .fav-shine, .modal-media.fav .fav-shine{
+  display:block;position:absolute;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg, transparent 45%, rgba(255,255,255,.7) 50%, transparent 55%) no-repeat;
+  background-size:350% 100%;
+  -webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;
+  mix-blend-mode:screen;
+}
+.p-card--fav .fav-shine{inset:0;animation:floaty 4s ease-in-out infinite, favShine 4.8s ease-in-out infinite;}
+.modal-media.fav .fav-shine{inset:0;margin:auto;width:230px;width:84cqw;aspect-ratio:771/661;height:auto;
+  animation:floaty 4.5s ease-in-out infinite, favShine 4.8s ease-in-out infinite;transition:opacity .3s;}
+.modal-media.show-real .fav-shine{opacity:0;}
+@keyframes favShine{0%,55%{background-position:120% 0;}100%{background-position:-20% 0;}}
+@keyframes favSpin{to{rotate:360deg;}}
 /* Borde que gira de oferta, en violeta (fino, como el resto de las ofertas). */
-.p-card.p-card--fav::after{background:conic-gradient(from var(--spin), rgba(200,170,255,.14), #a77bff, #f3e9ff, rgba(200,170,255,.14) 60%);}
+.p-card.p-card--fav::after{background:var(--fav-ring);}
 @keyframes favGlow{
-  0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94);}
-  50%{opacity:1;transform:translate(-50%,-50%) scale(1.05);}
+  0%,100%{opacity:.7;transform:scale(.94);}
+  50%{opacity:.95;transform:scale(1.05);}
 }
 
 /* TARJETA ANCHA (vista grilla): ocupa todo el ancho, foto a la izquierda y a la derecha
@@ -6328,7 +6353,7 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
   grid-template-rows:auto auto auto auto;align-content:center;
   padding:18px 16px 16px;
   background:
-    radial-gradient(60% 70% at 22% 50%, rgba(180,130,255,.22), transparent 70%),
+    radial-gradient(60% 70% at 22% 50%, var(--fav-tint), transparent 70%),
     linear-gradient(165deg, rgba(36,72,140,.9) 0%, rgba(22,48,100,.9) 55%, rgba(12,30,66,.9) 100%);
 }
 .catalog.grid-mode .p-card--fav .p-glyph{grid-area:glyph;height:auto;min-height:230px;margin:0;align-self:stretch;}
@@ -6341,7 +6366,7 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
 .catalog.grid-mode .p-card--fav .p-fav-prices{grid-area:prices;display:flex;flex-direction:column;gap:2px;margin-top:10px;font-family:'Poppins',sans-serif;}
 .p-fav-prices .p-price-orig{font-size:12px;}
 .p-fav-row{display:flex;align-items:baseline;gap:6px;color:#fff;font-weight:800;line-height:1.15;}
-.p-fav-row b{font-weight:700;font-size:13px;color:#cdb8ff;letter-spacing:.3px;min-width:24px;}
+.p-fav-row b{font-weight:700;font-size:13px;color:var(--fav-label);letter-spacing:.3px;min-width:24px;}
 .p-fav-row span{font-size:21px;letter-spacing:-.4px;}
 .p-fav-row small{font-size:11px;font-weight:600;color:#bcd3ee;}
 .p-fav-row--2 span{font-size:17px;}
@@ -6355,15 +6380,17 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
   transform:rotate(45deg);opacity:1;
   padding:5px 0 4px;text-align:center;
   font:800 9.5px/1 'Poppins',sans-serif;letter-spacing:.8px;color:#fff;
-  background:linear-gradient(90deg,#7b4fe6,#b48cff 50%,#7b4fe6);
-  box-shadow:0 4px 14px -2px rgba(150,100,255,.8);text-shadow:0 1px 2px rgba(40,10,90,.6);
+  background:var(--fav-rib);
+  box-shadow:0 4px 14px -2px var(--fav-soft);text-shadow:0 1px 2px rgba(30,10,40,.55);
 }
-.p-card.p-card--fav{box-shadow:0 22px 46px -20px rgba(0,0,0,.9), 0 12px 32px -16px rgba(160,110,255,.6);}
+.p-card.p-card--fav{box-shadow:0 22px 46px -20px rgba(0,0,0,.9), 0 12px 32px -16px var(--fav-soft);}
 
 @media (prefers-reduced-motion: reduce){
   .p-card--fav .p-glyph::before, .modal-media.fav .modal-media-frame::before{animation:none;}
+  .fav-shine{display:none!important;}
 }
 html.lite .p-card--fav .p-glyph::before, html.lite .modal-media.fav .modal-media-frame::before{animation:none;}
+html.lite .fav-shine{display:none!important;}
 .p-card--icy .p-glyph .mascot-hero{filter:drop-shadow(0 0 16px rgba(140,225,255,.45)) drop-shadow(0 10px 20px rgba(2,15,35,.55));}
 /* Gotitas: perlas de agua (punto de luz arriba a la izquierda, borde celeste). */
 .p-frost{position:absolute;inset:0;z-index:3;pointer-events:none;}
@@ -7338,6 +7365,7 @@ window.__PRODUCT_PHOTOS__ = {
   'v400': 'img/productos/sm/v400.webp?v=3',
   'vmix': 'img/productos/sm/vmix.webp?v=3',
   'ice_king': 'img/productos/sm/ice_king.webp?v=4',
+  'ice_king_colores': 'img/productos/sm/ice_king_colores.webp?v=1',
   'sweet_king': 'img/productos/sm/sweet_king.webp?v=3',
   'blvk': 'img/productos/sm/blvk.webp?v=3',
   'duke': 'img/productos/sm/duke.webp?v=3',
@@ -7419,7 +7447,7 @@ const CATALOG = [
   // 07/12: llegó stock. PRIMERO del inicio, con etiqueta "Más pedido" (popular) y oferta:
   // $29.500, tachado $32.000 (precio real del producto) → -8%. Costo (10,5 + 0,50) × 1660 = $18.260:
   // ganancia ~$11.240; peor caso (combo -$1.500 + pase 20%) = $22.400 → sin pérdida.
-  {name:'ELFBAR ICE KING', price:29500, originalPrice:32000, promo:true, popular:true, puffs:40000, photo:'ice_king', photoScale:0.8, realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+  {name:'ELFBAR ICE KING', price:29500, originalPrice:32000, promo:true, popular:true, puffs:40000, photo:'ice_king_colores', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:5},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
     {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Tiger Blood 🍓🍉🥥', stock:4},{name:'Baja Splash 🍍🥭🍊', stock:2},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:4},{name:'Neon Twist 🍋🍊❄️', stock:1},{name:'Mango Magic 🥭❄️', stock:7},
@@ -7758,7 +7786,10 @@ function totalStock(p){ return p.flavors.reduce((s,f)=>s+f.stock,0); }
 function productGlyphHTML(p){
   const scaleStyle = p.photoScale ? ` style="--photo-scale:${p.photoScale}"` : '';
   if(p.photo && window.__PRODUCT_PHOTOS__ && window.__PRODUCT_PHOTOS__[p.photo]){
-    return `<img class="mascot-hero product-photo" loading="lazy" decoding="async" src="${window.__PRODUCT_PHOTOS__[p.photo]}" alt="${p.name}"${scaleStyle}>`;
+    const src = window.__PRODUCT_PHOTOS__[p.photo];
+    const img = `<img class="mascot-hero product-photo" loading="lazy" decoding="async" src="${src}" alt="${p.name}"${scaleStyle}>`;
+    // "Más pedido": la foto lleva encima un reflejo de luz con la misma forma (.fav-shine).
+    return p.popular ? `<span class="fav-ph">${img}<span class="fav-shine" style="--src:url('${src}')"></span></span>` : img;
   }
   return `<img class="mascot-hero" loading="lazy" decoding="async" src="${window.__MASCOT__}" alt=""${scaleStyle}>`;
 }
@@ -8692,6 +8723,7 @@ function openModal(index, presetFlavor, sourceEvent){
       hi.decoding = 'async';
       hi.onload = ()=>{ if(img.isConnected) img.src = big; };
       hi.src = big;
+      if(p.popular) modalGlyph.insertAdjacentHTML('beforeend', `<span class="fav-shine" style="--src:url('${big}')"></span>`);
     }
   }
   paintImage(null);
