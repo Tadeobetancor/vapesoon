@@ -2410,7 +2410,9 @@ main{position:relative;z-index:1;}
 /* Las fotos reales son verticales 3:4: en los vapes que tienen una, el recuadro
    toma ese mismo formato y el paquete entra entero y centrado (sin recortes ni bordes). */
 .modal-media.has-real:not(.real-stock) .modal-media-frame{aspect-ratio:3/4;min-height:0;}
-.modal-media.has-real:not(.real-stock) .modal-media-frame img{max-height:88%;}   /* el vape acompaña el recuadro más alto */
+/* La foto de producto NO se estira al recuadro alto: a 88% se agrandaba de más y se pixelaba
+   (07/12). Queda a un tamaño parecido al de los vapes sin foto real; el recuadro sigue 3:4 para la foto real. */
+.modal-media.has-real:not(.real-stock) .modal-media-frame img{max-height:62%;}
 .modal-real-zoom{
   position:absolute;
   right:12px;bottom:12px; /* top-right sits under the sheet's "Volver" */
@@ -6283,6 +6285,77 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
 .p-card.p-card--icy::after{
   background:conic-gradient(from var(--spin), rgba(190,240,255,.14), #8fe3ff, #ffffff, rgba(190,240,255,.14) 60%);
 }
+/* ===== "Más pedido" (`popular` en CATALOG; hoy el ICE KING) =====
+   Base (siempre): destello violeta que late detrás del vape, en la tarjeta y en el detalle.
+   Realce elegido el 07/12: tarjeta ancha + cinta "MÁS PEDIDO" (abajo). */
+:root{--fav-1:rgba(206,166,255,.95);--fav-2:rgba(160,100,255,.6);--fav-3:rgba(130,76,240,.22);}
+.p-card--fav .p-glyph::before,
+.modal-media.fav .modal-media-frame::before{
+  content:"";position:absolute;left:50%;top:50%;z-index:0;pointer-events:none;
+  width:135%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle, var(--fav-1) 0%, var(--fav-1) 18%, var(--fav-2) 36%, var(--fav-3) 56%, transparent 70%);
+  animation:favGlow 3.6s ease-in-out infinite;
+}
+.modal-media.fav .modal-media-frame::before{width:95%;}
+.p-card--fav .p-glyph .mascot-hero,
+.modal-media.fav .modal-media-frame > img{position:relative;z-index:1;filter:drop-shadow(0 0 16px rgba(190,140,255,.45)) drop-shadow(0 10px 20px rgba(2,15,35,.5));}
+/* La foto del ICE KING es chica: en el detalle va más chica para que no se pixele. */
+.modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{max-height:50%;}
+/* Borde que gira de oferta, en violeta (fino, como el resto de las ofertas). */
+.p-card.p-card--fav::after{background:conic-gradient(from var(--spin), rgba(200,170,255,.14), #a77bff, #f3e9ff, rgba(200,170,255,.14) 60%);}
+@keyframes favGlow{
+  0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94);}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.05);}
+}
+
+/* TARJETA ANCHA (vista grilla): ocupa todo el ancho, foto a la izquierda y a la derecha
+   nombre grande, precios 1 x / 2 x, "Ver sabores" y las unidades que quedan. */
+.catalog.grid-mode .carousel{grid-auto-flow:row dense;}
+.p-fav-prices, .p-fav-stock{display:none;}
+.catalog.grid-mode .p-card.p-card--fav{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:44% 1fr;column-gap:12px;
+  grid-template-areas:"glyph name" "glyph prices" "glyph cta" "glyph stock";
+  grid-template-rows:auto auto auto auto;align-content:center;
+  padding:18px 16px 16px;
+  background:
+    radial-gradient(60% 70% at 22% 50%, rgba(180,130,255,.22), transparent 70%),
+    linear-gradient(165deg, rgba(36,72,140,.9) 0%, rgba(22,48,100,.9) 55%, rgba(12,30,66,.9) 100%);
+}
+.catalog.grid-mode .p-card--fav .p-glyph{grid-area:glyph;height:auto;min-height:230px;margin:0;align-self:stretch;}
+.catalog.grid-mode .p-card--fav .p-glyph .mascot-hero{width:170px;height:170px;}
+.catalog.grid-mode .p-card--fav .p-name-row{grid-area:name;display:block;margin:14px 26px 0 0;}
+.catalog.grid-mode .p-card--fav .p-name{font-size:clamp(21px,6.4vw,28px);line-height:1.02;letter-spacing:.3px;}
+.catalog.grid-mode .p-card--fav .p-name-row .p-price-wrap,
+.catalog.grid-mode .p-card--fav .p-name-row > .p-price,
+.catalog.grid-mode .p-card--fav .p-meta{display:none;}
+.catalog.grid-mode .p-card--fav .p-fav-prices{grid-area:prices;display:flex;flex-direction:column;gap:2px;margin-top:10px;font-family:'Poppins',sans-serif;}
+.p-fav-prices .p-price-orig{font-size:12px;}
+.p-fav-row{display:flex;align-items:baseline;gap:6px;color:#fff;font-weight:800;line-height:1.15;}
+.p-fav-row b{font-weight:700;font-size:13px;color:#cdb8ff;letter-spacing:.3px;min-width:24px;}
+.p-fav-row span{font-size:21px;letter-spacing:-.4px;}
+.p-fav-row small{font-size:11px;font-weight:600;color:#bcd3ee;}
+.p-fav-row--2 span{font-size:17px;}
+.catalog.grid-mode .p-card--fav .p-cta{grid-area:cta;margin:14px 0 0;align-self:start;justify-self:stretch;}
+.catalog.grid-mode .p-card--fav .p-fav-stock{grid-area:stock;display:block;justify-self:stretch;margin:9px 0 0;padding:0;text-align:center;
+  font:700 12px/1.2 'Poppins',sans-serif;letter-spacing:.2px;color:#ffd27a;}
+
+/* Cinta violeta "MÁS PEDIDO" cruzada en la esquina (reemplaza la etiquetita). */
+.p-card.p-card--fav::before{
+  content:"⭐ MÁS PEDIDO";position:absolute;z-index:6;top:20px;right:-38px;left:auto;width:150px;height:auto;
+  transform:rotate(45deg);opacity:1;
+  padding:5px 0 4px;text-align:center;
+  font:800 9.5px/1 'Poppins',sans-serif;letter-spacing:.8px;color:#fff;
+  background:linear-gradient(90deg,#7b4fe6,#b48cff 50%,#7b4fe6);
+  box-shadow:0 4px 14px -2px rgba(150,100,255,.8);text-shadow:0 1px 2px rgba(40,10,90,.6);
+}
+.p-card.p-card--fav{box-shadow:0 22px 46px -20px rgba(0,0,0,.9), 0 12px 32px -16px rgba(160,110,255,.6);}
+
+@media (prefers-reduced-motion: reduce){
+  .p-card--fav .p-glyph::before, .modal-media.fav .modal-media-frame::before{animation:none;}
+}
+html.lite .p-card--fav .p-glyph::before, html.lite .modal-media.fav .modal-media-frame::before{animation:none;}
 .p-card--icy .p-glyph .mascot-hero{filter:drop-shadow(0 0 16px rgba(140,225,255,.45)) drop-shadow(0 10px 20px rgba(2,15,35,.55));}
 /* Gotitas: perlas de agua (punto de luz arriba a la izquierda, borde celeste). */
 .p-frost{position:absolute;inset:0;z-index:3;pointer-events:none;}
@@ -7256,7 +7329,7 @@ window.__PRODUCT_PHOTOS__ = {
   'v400_ultra_slim': 'img/productos/sm/v400_ultra_slim.webp?v=2',
   'v400': 'img/productos/sm/v400.webp?v=3',
   'vmix': 'img/productos/sm/vmix.webp?v=3',
-  'ice_king': 'img/productos/sm/ice_king.webp?v=3',
+  'ice_king': 'img/productos/sm/ice_king.webp?v=4',
   'sweet_king': 'img/productos/sm/sweet_king.webp?v=3',
   'blvk': 'img/productos/sm/blvk.webp?v=3',
   'duke': 'img/productos/sm/duke.webp?v=3',
@@ -7288,6 +7361,7 @@ window.__REAL_PHOTOS__ = {
   'luma_20k': 'img/reales/luma_20k.webp?v=2',
   'elfbar_te30k': 'img/reales/elfbar_te30k.webp?v=2',
   'maskking_mibo': 'img/reales/maskking_mibo.webp?v=2',
+  'ice_king': 'img/reales/ice_king.webp',
   // Apple: segunda foto de catálogo (no es foto propia → `stockPhoto`, sin cartel "Foto real").
   'airpods_2': 'img/reales/airpods_2.png?v=2',
   'battery_pack_2': 'img/reales/battery_pack_2.png?v=2',
@@ -7334,18 +7408,19 @@ const CLEARANCE_ACCENT = {main:'#a39bff', fade:'rgba(130,116,255,.30)', shadow:'
 const PREORDER_ETA = 'la semana que viene';
 
 const CATALOG = [
-  // ESCONDIDO hasta nuevo aviso (el proveedor no responde). Para volver a
-  // mostrarlo con estos sabores para reservar, borrá `outOfStock:true`.
-  {name:'ELFBAR ICE KING', price:25000, puffs:40000, photo:'ice_king', flagship:true, reel:'DcZkRJvKemD', outOfStock:true, preorder:true, flavors:[
-    {name:'Sour Apple Ice 🍏❄️', stock:2},{name:'Green Apple Ice 🍏❄️', stock:1},{name:'Miami Mint 🍍', stock:2},
-    {name:'Baja Splash 🍍🍋', stock:1},{name:'Strawberry Watermelon 🍓🍉', stock:3},{name:'Tiger Blood 🍉🍓🥥', stock:1},
-    {name:'Watermelon Ice 🍉❄️', stock:3},{name:'Summer Splash 🍉🍑', stock:2},{name:'Peach 🍑', stock:2},
-    {name:'Mango Magic 🥭', stock:2},{name:'Strawberry Ice 🍓❄️', stock:3},{name:'Blue Razz Ice 🫐❄️', stock:3}
+  // 07/12: llegó stock. PRIMERO del inicio, con etiqueta "Más pedido" (popular) y oferta:
+  // $29.500, tachado $32.000 (precio real del producto) → -8%. Costo (10,5 + 0,50) × 1660 = $18.260:
+  // ganancia ~$11.240; peor caso (combo -$1.500 + pase 20%) = $22.400 → sin pérdida.
+  {name:'ELFBAR ICE KING', price:29500, originalPrice:32000, promo:true, popular:true, puffs:40000, photo:'ice_king', photoScale:0.8, realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+    {name:'Cherry Fuse 🍒🍋❄️', stock:5},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
+    {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Tiger Blood 🍓🍉🥥', stock:4},{name:'Baja Splash 🍍🥭🍊', stock:2},
+    {name:'Sour Apple Ice 🍏🍋❄️', stock:4},{name:'Neon Twist 🍋🍊❄️', stock:1},{name:'Mango Magic 🥭❄️', stock:7},
+    {name:'Watermelon Ice 🍉❄️', stock:11},{name:'Strawberry Ice 🍓❄️', stock:11},{name:'Cranberry Pineapple Juice 🍒🍍🧃', stock:1}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
   // 05/12: sin promo, precio normal $27.000. Costo (10,5 + 0,50) × 1660 = $18.260;
   // peor caso (combo -$1.500 + pase 20%) = $20.400 → sin pérdida.
-  {name:'ELFBAR SWEET KING', price:28000, popular:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
+  {name:'ELFBAR SWEET KING', price:28000, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
     {name:'Raspberry Orange 🍓🍊', stock:3},{name:'Lemon Heads 🍋', stock:1}
   ]},
   /* Cotización Italia Shop S12767 (25/11/2026), costo = (USD + pase 0,50) × 1660.
@@ -7354,7 +7429,7 @@ const CATALOG = [
   // Costo USD 10 → $16.600
   {name:'ELFBAR DUKE', price:23500, puffs:35000, photo:'duke', outOfStock:true, flavors:[]},
   // Costo USD 10 → $16.600
-  // ÚNICA OFERTA (06/12): $22.900, tachado de referencia $28.600 (-20%). Costo (10 + 0,50) × 1660 = $17.430:
+  // OFERTA (06/12): $22.900, tachado de referencia $28.600 (-20%). Costo (10 + 0,50) × 1660 = $17.430:
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
   {name:'ELFBAR TE30K', price:22900, originalPrice:28600, promo:true, promoOrder:0, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:3},{name:'Pineapple Ice 🍍❄️', stock:1},
@@ -7383,7 +7458,7 @@ const CATALOG = [
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
-  {name:'IGNITE V400 ICE', price:27000, flagship:true, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
     {name:'Sakura Grape 🌸🍇', stock:1}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
@@ -7427,7 +7502,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'ELFBAR TE30K', 'LUMA 20K', 'IGNITE V400 ICE', 'ELFBAR SWEET KING', 'MIBO 35K', 'EBCREATE BC PRO', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
+  'ELFBAR ICE KING', 'ELFBAR TE30K', 'LUMA 20K', 'IGNITE V400 ICE', 'ELFBAR SWEET KING', 'MIBO 35K', 'EBCREATE BC PRO', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
@@ -7499,6 +7574,16 @@ function profileDiscount(items, profile){
   }catch(e){ return null; }   // antes de que cargue el resto del script
 }
 
+/* Tarjeta ancha del "Más pedido": precio por 1 y por 2 (= precio − la mitad del combo,
+   que es lo que ya descuenta el carrito al llevar 2) y las unidades que quedan. */
+function favExtrasHTML(p, units){
+  const $ = n => '$' + n.toLocaleString('es-AR');
+  const two = p.price - COMBO_DISCOUNT / COMBO_SIZE;
+  return `<div class="p-fav-prices">${p.originalPrice ? `<span class="p-price-orig">${$(p.originalPrice)}</span>` : ''}
+        <div class="p-fav-row"><b>1 x</b><span>${$(p.price)}</span></div>
+        <div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div></div>
+      <div class="p-fav-stock">${units === 1 ? 'Última unidad' : 'Últimas ' + units + ' unidades'} ⚡</div>`;
+}
 function formatPrice(price, originalPrice){
   if(price == null) return '<span class="p-price consult">Consultar</span>';
   const main = '$' + price.toLocaleString('es-AR');
@@ -7768,9 +7853,8 @@ function productCardHTML(p, i, badgeText, showPuffs){
     : flagship ? '<div class="p-badge p-badge--flagship">⭐ Favorito</div>' : '';
   // `popular:true` en CATALOG: etiqueta fija "Más pedido" al lado de la de
   // oferta (se ve en las dos vistas; ver .p-tags).
-  const glyphTags = (!oos && p.popular && glyphBadge)
-    ? `<div class="p-tags">${glyphBadge}<div class="p-badge p-badge--popular">⭐ Más pedido</div></div>`
-    : glyphBadge;
+  // (07/12: la etiqueta "Más pedido" ahora es la cinta violeta de .p-card--fav)
+  const glyphTags = glyphBadge;
   const variantCountWord = p.flavors.length === 1 ? (p.variantWord || 'sabor') : variantWordPlural;
   const singleVariant = !oos && p.flavors.length === 1 && p.category === 'apple';
   const realSrc = oos ? null : realPhotoUrl(p);
@@ -7802,7 +7886,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
       </div>`;
 
   return `
-    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
+    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${!oos && p.popular ? ' p-card--fav' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
       ${oos ? '<div class="p-badge p-badge--oos">Sin stock</div>' : (promo || flagship || preorder) ? '' : (badgeText ? `<div class="p-badge${badgeText === 'Más pedido' ? ' p-badge--popular' : ''}">${badgeText}</div>` : '')}
       ${promo ? '<span class="p-shine" aria-hidden="true"></span>' : ''}
       ${icy ? '<span class="p-frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></span>' : ''}
@@ -7819,6 +7903,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
           : p.flavors.length + ' ' + variantCountWord}</span>
       </div>
       ${actionsHTML}
+      ${!oos && p.popular ? favExtrasHTML(p, units) : ''}
       ${oos || singleVariant ? '' : flavorPeekHTML(p.name, variantWordPlural.charAt(0).toUpperCase() + variantWordPlural.slice(1), p.flavors.map(f => f.name))}
     </div>`;
 }
@@ -8026,8 +8111,11 @@ function applyGridLimit(){
   const cards = productCarousel.querySelectorAll('.p-card');
   // Less than a full row left: just show them, a button for 1 card is silly.
   if(cards.length - gridVisible < gridColumns()) gridVisible = cards.length;
-  cards.forEach((card, i) => card.classList.toggle('p-card--more', i >= gridVisible));
-  const left = Math.max(0, cards.length - gridVisible);
+  // La tarjeta ancha (.p-card--fav) ocupa una fila entera: se muestran (columnas − 1) tarjetas menos.
+  const wide = productCarousel.querySelector('.p-card--fav') ? gridColumns() - 1 : 0;
+  const limit = gridVisible >= cards.length ? cards.length : Math.max(0, gridVisible - wide);
+  cards.forEach((card, i) => card.classList.toggle('p-card--more', i >= limit));
+  const left = Math.max(0, cards.length - limit);
   gridMore.hidden = left === 0;
   gridMoreCount.textContent = left === 1 ? 'queda 1' : `quedan ${left}`;
 }
@@ -10701,6 +10789,7 @@ function setupModalReal(p){
   const src = realPhotoUrl(p);
   modalMedia.classList.toggle('has-real', !!src);
   modalMedia.classList.toggle('real-stock', !!(src && p.stockPhoto));
+  modalMedia.classList.toggle('fav', !!p.popular && !isOutOfStock(p)); // destello violeta detrás del vape
   modalReal.style.background = src && typeof p.stockPhoto === 'string' ? p.stockPhoto : '';
   showModalReal(false);
   if(src){
