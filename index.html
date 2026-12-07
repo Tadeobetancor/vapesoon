@@ -1641,6 +1641,11 @@ main{position:relative;z-index:1;}
 .catalog.grid-mode .arrow{display:none;}
 .catalog.grid-mode .p-glyph{height:190px;}
 .catalog.grid-mode .p-glyph .mascot-hero{width:150px;height:150px;}
+/* 07/12: en las tarjetas SIN oferta la foto va más grande y abajo, pegada al nombre
+   (no tienen el cartel -% que ocupa ese espacio en las de oferta). */
+.p-card:not(.p-card--promo) .p-glyph{align-items:flex-end;}
+.catalog.grid-mode .p-card:not(.p-card--promo) .p-glyph{margin-bottom:8px;}
+@media(max-width:639px){ .catalog.grid-mode .p-card:not(.p-card--promo) .p-glyph .mascot-hero{width:176px;height:176px;} }
 .catalog.grid-mode .p-glyph svg{width:64px;}
 .catalog.grid-mode .p-badge{display:none;}
 .catalog.grid-mode .p-puffs{
@@ -2410,9 +2415,12 @@ main{position:relative;z-index:1;}
 /* Las fotos reales son verticales 3:4: en los vapes que tienen una, el recuadro
    toma ese mismo formato y el paquete entra entero y centrado (sin recortes ni bordes). */
 .modal-media.has-real:not(.real-stock) .modal-media-frame{aspect-ratio:3/4;min-height:0;}
-/* La foto de producto NO se estira al recuadro alto: a 88% se agrandaba de más y se pixelaba
-   (07/12). Queda a un tamaño parecido al de los vapes sin foto real; el recuadro sigue 3:4 para la foto real. */
-.modal-media.has-real:not(.real-stock) .modal-media-frame img{max-height:62%;}
+/* 07/12: recuadro más chico (80% del ancho, centrado) y el vape a un alto fijo dentro de él.
+   Antes .modal-photo-img tenía height:100% y el vape llenaba todo el recuadro → se pixelaba.
+   cqh/cqw = % del recuadro (container query units); el 240px es por si el navegador no las soporta. */
+@media(max-width:819px){ .modal-media.has-real:not(.real-stock){width:80%;margin:0 auto;} }
+.modal-media.has-real:not(.real-stock) .modal-media-frame{container-type:size;}
+.modal-media.has-real:not(.real-stock) .modal-media-frame > img{width:auto;max-width:78cqw;height:270px;height:68cqh;max-height:none;}
 .modal-real-zoom{
   position:absolute;
   right:12px;bottom:12px; /* top-right sits under the sheet's "Volver" */
@@ -6300,8 +6308,8 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
 .modal-media.fav .modal-media-frame::before{width:95%;}
 .p-card--fav .p-glyph .mascot-hero,
 .modal-media.fav .modal-media-frame > img{position:relative;z-index:1;filter:drop-shadow(0 0 16px rgba(190,140,255,.45)) drop-shadow(0 10px 20px rgba(2,15,35,.5));}
-/* La foto del ICE KING es chica: en el detalle va más chica para que no se pixele. */
-.modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{max-height:50%;}
+/* La foto del ICE KING es chica: en el detalle va un poco más chica para que no se pixele. */
+.modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{height:240px;height:58cqh;}
 /* Borde que gira de oferta, en violeta (fino, como el resto de las ofertas). */
 .p-card.p-card--fav::after{background:conic-gradient(from var(--spin), rgba(200,170,255,.14), #a77bff, #f3e9ff, rgba(200,170,255,.14) 60%);}
 @keyframes favGlow{
@@ -7437,14 +7445,14 @@ const CATALOG = [
     {name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
   ]},
   // Costo USD 8,10 → $13.450
-  {name:'MIBO 35K', price:22500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.88, flavors:[
+  {name:'MIBO 35K', price:22500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
     {name:'Mango Peach Ice 🥭🍑❄️', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1}
   ]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
   // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280 (+ pase 0,50 → $14.110)
   // PROMO (03/12): primera del inicio. $19.500 con tachado de referencia -15%. Peor caso
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
-  {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
+  {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
     {name:'Pineapple Ice 🍍❄️', stock:1},
     {name:'Sour Mango Pineapple Ice 🥭🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
   ]},
@@ -7458,7 +7466,7 @@ const CATALOG = [
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
-  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:0.85, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:1.08, realPhoto:'v400', flavors:[
     {name:'Sakura Grape 🌸🍇', stock:1}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
