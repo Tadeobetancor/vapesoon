@@ -6444,6 +6444,63 @@ html.lite .p-card--icy.reveal{animation:cardRise .6s var(--ease) backwards;}
 html.lite .p-frost i{animation:none;opacity:.85;box-shadow:none;}
 html.lite .p-frost b{display:none;}
 html.lite .p-card--icy .p-glyph .mascot-hero{filter:drop-shadow(0 10px 22px var(--accent-shadow));}
+
+/* =====================================================================
+   RONDA 10 (07/12) — página más oscura, menos brillo, y que resalte el
+   multicolor del "Más pedido"
+   ===================================================================== */
+.nebula-bg{
+  background:
+    radial-gradient(ellipse 60% 38% at 80% 6%, rgba(45,120,230,.10), transparent 70%),
+    radial-gradient(ellipse 65% 40% at 12% 26%, rgba(38,110,220,.09), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 88% 62%, rgba(30,95,200,.08), transparent 70%),
+    radial-gradient(ellipse 60% 38% at 18% 90%, rgba(30,120,230,.08), transparent 70%),
+    linear-gradient(180deg,#040c1a 0%,#030914 45%,#02050b 100%);
+}
+.nebula-bg::after{opacity:.4;}
+body{background:#02050b;}
+.p-card{
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(91,170,255,.06), transparent 65%),
+    linear-gradient(165deg, rgba(11,29,54,.92) 0%, rgba(7,20,40,.93) 55%, rgba(4,12,25,.94) 100%);
+}
+.p-card--promo{
+  background:
+    radial-gradient(70% 45% at 50% 24%, rgba(140,195,255,.14), transparent 70%),
+    radial-gradient(90% 55% at 100% 100%, rgba(60,140,240,.12), transparent 70%),
+    linear-gradient(165deg, rgba(18,48,88,.93) 0%, rgba(12,34,66,.94) 50%, rgba(6,20,42,.95) 100%);
+}
+.p-card.p-card--icy{
+  background:
+    radial-gradient(60% 40% at 50% 30%, rgba(150,225,255,.16), transparent 70%),
+    radial-gradient(90% 55% at 100% 100%, rgba(70,190,255,.10), transparent 70%),
+    linear-gradient(165deg, rgba(18,56,98,.93) 0%, rgba(12,40,74,.94) 50%, rgba(6,22,46,.95) 100%);
+}
+.modal-overlay{background:rgba(2,7,15,.62);}
+.modal-sheet{
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(70,154,255,.08), transparent 70%),
+    linear-gradient(170deg, rgba(12,33,62,.97) 0%, rgba(8,24,46,.98) 55%, rgba(4,14,30,.98) 100%);
+}
+.modal-media-frame{
+  background:
+    radial-gradient(45% 12% at 50% 86%, rgba(150,200,255,.22), transparent 75%),
+    radial-gradient(60% 55% at 50% 42%, rgba(150,200,255,.14), transparent 70%),
+    linear-gradient(160deg, rgba(90,160,240,.12), rgba(60,130,230,.05) 60%, rgba(30,100,210,.08));
+}
+/* El "Más pedido" resalta más sobre lo oscuro: fondo casi negro con manchas de sus 4 colores */
+.catalog.grid-mode .p-card.p-card--fav{
+  background:
+    radial-gradient(55% 75% at 20% 50%, rgba(167,123,255,.22), transparent 70%),
+    radial-gradient(45% 60% at 100% 100%, rgba(255,90,140,.16), transparent 70%),
+    radial-gradient(40% 50% at 85% 0%, rgba(255,196,77,.10), transparent 70%),
+    linear-gradient(165deg, #0c1a36 0%, #08132a 55%, #050c1c 100%);
+}
+.p-card--fav .p-glyph::before, .modal-media.fav .modal-media-frame::before{filter:blur(22px);}
+@keyframes favGlow{
+  0%,100%{opacity:.85;transform:scale(.95);}
+  50%{opacity:1;transform:scale(1.06);}
+}
 </style>
 </head>
 <body>
