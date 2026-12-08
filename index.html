@@ -2420,7 +2420,7 @@ main{position:relative;z-index:1;}
 /* 07/12: recuadro más chico (80% del ancho, centrado) y el vape a un alto fijo dentro de él.
    Antes .modal-photo-img tenía height:100% y el vape llenaba todo el recuadro → se pixelaba.
    cqh/cqw = % del recuadro (container query units); el 240px es por si el navegador no las soporta. */
-@media(max-width:819px){ .modal-media.has-real:not(.real-stock){width:80%;margin:0 auto;} }
+@media(max-width:819px){ .modal-media.has-real:not(.real-stock){width:92%;margin:0 auto;} }
 .modal-media.has-real:not(.real-stock) .modal-media-frame{container-type:size;}
 .modal-media.has-real:not(.real-stock) .modal-media-frame > img{width:auto;max-width:78cqw;height:270px;height:68cqh;max-height:none;}
 .modal-real-zoom{
@@ -6542,7 +6542,16 @@ body{background:#02050b;}
 /* 08/12: en la app de Google / Safari las barras tapan parte de la pantalla y 86vh quedaba
    más alto que lo visible → se cortaba arriba y no se veía "Volver". Ahora entra siempre. */
 @media (max-width:819px){
-  .modal-sheet{max-height:80vh;max-height:calc(100dvh - 170px);}
+  .modal-sheet{max-height:88vh;max-height:calc(100dvh - 36px);}
+  /* "Volver" con su propio renglón arriba, así no tapa la foto */
+  #modalClose{margin-bottom:10px;}
+}
+
+/* 08/12: el recuadro de la foto es más ancho (92%) pero el vape queda del mismo tamaño que antes */
+@media (max-width:819px){
+  .modal-media.has-real:not(.real-stock) .modal-media-frame > img{height:59cqh;max-width:68cqw;}
+  .modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{width:73cqw;height:auto;}
+  .modal-media.fav .fav-shine{width:73cqw;}
 }
 </style>
 </head>
@@ -8843,8 +8852,8 @@ fruitFilter.addEventListener('click', ev => {
   paintFruitFilter(true);
 });
 /* 08/12: el nombre de cada sabor entra en UN renglón (si no, la fruta quedaba abajo).
-   Si no entra, se abrevian las palabras largas, primero las de esta lista. */
-const FLAVOR_ABBR = [['Pineapple','Pine.'],['Cranberry','Cranb.'],['Strawberry','Straw.'],['Watermelon','W.melon'],['Blueberry','Blueb.'],['Raspberry','Raspb.'],['Menthol','Menth.'],['Grapefruit','Grapef.'],['Passionfruit','Passion'],['Juice','Jc.'],
+   Si no entra, se abrevian las palabras largas cortando el FINAL (Waterm., Pine.), primero las de esta lista. */
+const FLAVOR_ABBR = [['Pineapple','Pine.'],['Cranberry','Cranb.'],['Strawberry','Straw.'],['Watermelon','Waterm.'],['Blueberry','Blueb.'],['Raspberry','Raspb.'],['Menthol','Menth.'],['Grapefruit','Grapef.'],['Passionfruit','Passion'],['Juice','Jui.'],
   ['Frutilla','Frut.'],['Arándano','Aránd.'],['Frambuesa','Framb.'],['Mentolado','Ment.'],['Manzana','Manz.'],['Durazno','Durazn.'],['Pomelo','Pom.']];
 function fitFlavorNames(){
   flavorGrid.querySelectorAll('.flavor-row:not(.ff-hide) .flavor-name > span').forEach(sp => {
