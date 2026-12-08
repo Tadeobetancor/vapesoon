@@ -8805,7 +8805,7 @@ trToggle.addEventListener('change', ()=>{
   applyFlavorTranslation(true);
 });
 /* FILTRO DE FRUTAS (07/12): en cada vape salen solo las frutas de SUS sabores
-   (sacadas de los emojis del nombre). Solo aparece si sirve: 4+ sabores y 2+ frutas. */
+   (sacadas de los emojis del nombre). Aparece en todos los vapes que tengan alguna fruta. */
 const FRUITS = {'🍓':'Frutilla','🍉':'Sandía','🍒':'Cereza','🍋':'Limón','🍏':'Manzana verde','🍎':'Manzana','🍇':'Uva','🍈':'Melón','🥭':'Mango','🍍':'Ananá','🍊':'Naranja','🍑':'Durazno','🫐':'Arándano','🥥':'Coco','🍌':'Banana','🥝':'Kiwi','🍐':'Pera'};  // solo frutas: el hielo ❄️, jugos, caramelos, etc. no son filtro
 const fruitFilter = document.getElementById('fruitFilter');
 let ffNames = [], ffSel = [];
@@ -8817,7 +8817,7 @@ function fruitCounts(names){
 function renderFruitFilter(p, show){
   ffSel = [];
   ffNames = show ? p.flavors.map(f => f.name) : [];
-  const useful = show && ffNames.length >= 4 && Object.keys(fruitCounts(ffNames)).length >= 2;
+  const useful = show && Object.keys(fruitCounts(ffNames)).length >= 1;   // en TODOS los vapes, con sus propias frutas
   fruitFilter.classList.toggle('hidden', !useful);
   if(!useful){ fruitFilter.innerHTML = ''; return; }
   paintFruitFilter(false);
