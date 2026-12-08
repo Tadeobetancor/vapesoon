@@ -23,8 +23,10 @@
 <meta name="twitter:title" content="Vapesoon 💨 Zona Oeste">
 <meta name="twitter:description" content="🚚 Envíos a toda la Argentina 💰 Los mejores precios de Zona Oeste.">
 <meta name="twitter:image" content="https://vapesoon.vercel.app/og-image.png">
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preload" as="image" href="img/logo.webp?v=6" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6514,6 +6516,34 @@ body{background:#02050b;}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 8px 20px -12px rgba(60,140,255,.6);
 }
 .filter-chip{background:linear-gradient(160deg, rgba(18,54,100,.9), rgba(11,38,74,.9));border-color:rgba(140,190,255,.14);}
+
+/* ===== FILTRO DE FRUTAS en el detalle (elegido 08/12: círculos con la cantidad) ===== */
+.fruit-filter{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:8px 2px 7px;
+  -webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent);}
+.fruit-filter::-webkit-scrollbar{display:none;}
+.ff-chip{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;
+  border:1px solid rgba(140,190,255,.16);background:linear-gradient(160deg, rgba(18,54,100,.9), rgba(11,38,74,.9));
+  color:var(--ink-dim);font:600 12px/1 'Poppins',sans-serif;padding:0;
+  box-shadow:0 3px 0 rgba(2,15,35,.35);transition:transform .25s var(--ease-spring), background .2s, color .2s, box-shadow .2s;}
+.ff-chip:active{transform:scale(.92);}
+.ff-chip.active{background:var(--grad-btn);border-color:transparent;color:#fff;box-shadow:0 3px 0 var(--btn-edge), 0 10px 20px -10px rgba(40,120,230,.9);}
+.ff-all{width:auto;padding:0 13px;}
+.ff-emo{font-size:18px;line-height:1;}
+.ff-count{position:absolute;top:-5px;right:-5px;display:flex;min-width:17px;height:17px;padding:0 4px;border-radius:9px;align-items:center;justify-content:center;
+  background:#0b1f3d;border:1px solid rgba(140,190,255,.35);color:#cfe6ff;font:700 10px/1 'Poppins',sans-serif;}
+.ff-chip.active .ff-count{background:#fff;color:#1f64c6;border-color:#fff;}
+.fruit-filter.ff-anim .ff-chip{animation:ffPop .32s var(--ease-spring) backwards;}
+.fruit-filter.ff-anim .ff-chip:nth-child(2){animation-delay:.03s;} .fruit-filter.ff-anim .ff-chip:nth-child(3){animation-delay:.06s;}
+.fruit-filter.ff-anim .ff-chip:nth-child(n+4){animation-delay:.09s;}
+@keyframes ffPop{from{opacity:0;transform:scale(.6);}}
+.flavor-row.ff-hide{display:none!important;}
+.flavor-grid.ff-anim .flavor-row:not(.ff-hide){animation:riseIn .3s var(--ease) backwards;}
+
+/* 08/12: en la app de Google / Safari las barras tapan parte de la pantalla y 86vh quedaba
+   más alto que lo visible → se cortaba arriba y no se veía "Volver". Ahora entra siempre. */
+@media (max-width:819px){
+  .modal-sheet{max-height:80vh;max-height:calc(100dvh - 170px);}
+}
 </style>
 </head>
 <body>
@@ -6846,6 +6876,7 @@ body{background:#02050b;}
           </label>
         </div>
         <p class="flavor-legend" id="flavorLegend">Tocá un sabor y sumalo al carrito</p>
+        <div class="fruit-filter hidden" id="fruitFilter" role="group" aria-label="Filtrar sabores por fruta"></div>
         <div class="flavor-grid" id="flavorGrid"></div>
         <button class="modal-view-cart-btn" id="modalViewCartBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7436,6 +7467,7 @@ window.__PRODUCT_PHOTOS__ = {
   'vmix': 'img/productos/sm/vmix.webp?v=3',
   'ice_king': 'img/productos/sm/ice_king.webp?v=4',
   'ice_king_colores': 'img/productos/sm/ice_king_colores.webp?v=1',
+  'elfbar_summer': 'img/productos/sm/elfbar_summer.webp?v=1',
   'sweet_king': 'img/productos/sm/sweet_king.webp?v=3',
   'blvk': 'img/productos/sm/blvk.webp?v=3',
   'duke': 'img/productos/sm/duke.webp?v=3',
@@ -7519,9 +7551,14 @@ const CATALOG = [
   // ganancia ~$11.240; peor caso (combo -$1.500 + pase 20%) = $22.400 → sin pérdida.
   {name:'ELFBAR ICE KING', price:29500, originalPrice:32000, promo:true, popular:true, puffs:40000, photo:'ice_king_colores', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:5},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
-    {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Tiger Blood 🍓🍉🥥', stock:4},{name:'Baja Splash 🍍🥭🍊', stock:2},
-    {name:'Sour Apple Ice 🍏🍋❄️', stock:4},{name:'Neon Twist 🍋🍊❄️', stock:1},{name:'Mango Magic 🥭❄️', stock:7},
-    {name:'Watermelon Ice 🍉❄️', stock:11},{name:'Strawberry Ice 🍓❄️', stock:11},{name:'Cranberry Pineapple Juice 🍒🍍🧃', stock:1}
+    {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Tiger Blood 🍓🍉🥥', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:2},
+    {name:'Sour Apple Ice 🍏🍋❄️', stock:3},{name:'Mango Magic 🥭❄️', stock:6},
+    {name:'Watermelon Ice 🍉❄️', stock:11},{name:'Strawberry Ice 🍓❄️', stock:8},{name:'Cranberry Pineapple Juice 🍒🍍🧃', stock:1}
+  ]},
+  // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
+  // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
+  {name:'ELFBAR SUMMER', price:29500, originalPrice:32000, promo:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, flavors:[
+    {name:'Neon Twist 🍋🍊❄️', stock:2}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
   // 05/12: sin promo, precio normal $27.000. Costo (10,5 + 0,50) × 1660 = $18.260;
@@ -7544,15 +7581,14 @@ const CATALOG = [
   ]},
   // Costo USD 8,10 → $13.450
   {name:'MIBO 35K', price:22500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
-    {name:'Mango Peach Ice 🥭🍑❄️', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1}
+    {name:'Mango Peach Ice 🥭🍑❄️', stock:1},{name:'Pineapple Ice 🍍❄️', stock:1}
   ]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
   // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280 (+ pase 0,50 → $14.110)
   // PROMO (03/12): primera del inicio. $19.500 con tachado de referencia -15%. Peor caso
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
-    {name:'Pineapple Ice 🍍❄️', stock:1},
-    {name:'Sour Mango Pineapple Ice 🥭🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
+    {name:'Pineapple Ice 🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
   ]},
   {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
     {name:'Golden Berry 🍊', stock:1}
@@ -7608,7 +7644,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'ELFBAR ICE KING', 'ELFBAR TE30K', 'LUMA 20K', 'IGNITE V400 ICE', 'ELFBAR SWEET KING', 'MIBO 35K', 'EBCREATE BC PRO', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
+  'ELFBAR ICE KING', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'LUMA 20K', 'IGNITE V400 ICE', 'ELFBAR SWEET KING', 'MIBO 35K', 'EBCREATE BC PRO', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
@@ -8761,12 +8797,73 @@ function applyFlavorTranslation(animate){
   if(animate){
     flavorGrid.classList.remove('tr-anim'); void flavorGrid.offsetWidth; flavorGrid.classList.add('tr-anim');
   }
+  if(typeof fitFlavorNames === 'function') fitFlavorNames();
 }
 try{ trToggle.checked = localStorage.getItem(TR_KEY) === '1'; }catch(e){}
 trToggle.addEventListener('change', ()=>{
   try{ localStorage.setItem(TR_KEY, trToggle.checked ? '1' : '0'); }catch(e){}
   applyFlavorTranslation(true);
 });
+/* FILTRO DE FRUTAS (07/12): en cada vape salen solo las frutas de SUS sabores
+   (sacadas de los emojis del nombre). Solo aparece si sirve: 4+ sabores y 2+ frutas. */
+const FRUITS = {'🍓':'Frutilla','🍉':'Sandía','🍒':'Cereza','🍋':'Limón','🍏':'Manzana verde','🍎':'Manzana','🍇':'Uva','🍈':'Melón','🥭':'Mango','🍍':'Ananá','🍊':'Naranja','🍑':'Durazno','🫐':'Arándano','🥥':'Coco','🍌':'Banana','🥝':'Kiwi','🍐':'Pera'};  // solo frutas: el hielo ❄️, jugos, caramelos, etc. no son filtro
+const fruitFilter = document.getElementById('fruitFilter');
+let ffNames = [], ffSel = [];
+function fruitCounts(names){
+  const c = {};
+  names.forEach(n => Object.keys(FRUITS).forEach(e => { if(n.includes(e)) c[e] = (c[e] || 0) + 1; }));
+  return c;
+}
+function renderFruitFilter(p, show){
+  ffSel = [];
+  ffNames = show ? p.flavors.map(f => f.name) : [];
+  const useful = show && ffNames.length >= 4 && Object.keys(fruitCounts(ffNames)).length >= 2;
+  fruitFilter.classList.toggle('hidden', !useful);
+  if(!useful){ fruitFilter.innerHTML = ''; return; }
+  paintFruitFilter(false);
+}
+/* Al elegir una fruta quedan sus sabores y SOLO las frutas que se combinan con ella
+   (ej. 🍓 → aparece 🍉 si hay Strawberry Watermelon). Elegir otra suma (fruta A + fruta B). */
+function paintFruitFilter(animate){
+  const shown = ffNames.filter(n => ffSel.every(e => n.includes(e)));
+  const counts = fruitCounts(shown);
+  const rest = Object.keys(counts).filter(e => !ffSel.includes(e))
+    .sort((a, b) => counts[b] - counts[a]);
+  const chip = e => `<button type="button" class="ff-chip${ffSel.includes(e) ? ' active' : ''}" data-fruit="${e}" aria-label="${FRUITS[e]}" title="${FRUITS[e]}"><span class="ff-emo">${e}</span><span class="ff-count">${counts[e]}</span></button>`;
+  fruitFilter.innerHTML = `<button type="button" class="ff-chip ff-all${ffSel.length ? '' : ' active'}" data-fruit="">Todas</button>` + ffSel.concat(rest).map(chip).join('');
+  if(animate){ fruitFilter.classList.remove('ff-anim'); void fruitFilter.offsetWidth; fruitFilter.classList.add('ff-anim'); fruitFilter.scrollLeft = 0; }
+  flavorGrid.querySelectorAll('.flavor-row').forEach(r => r.classList.toggle('ff-hide', !shown.includes(r.dataset.flavor)));
+  if(animate){ flavorGrid.classList.remove('ff-anim'); void flavorGrid.offsetWidth; flavorGrid.classList.add('ff-anim'); }
+  fitFlavorNames();
+}
+fruitFilter.addEventListener('click', ev => {
+  const b = ev.target.closest('.ff-chip'); if(!b) return;
+  const e = b.dataset.fruit;
+  ffSel = !e ? [] : ffSel.includes(e) ? ffSel.filter(x => x !== e) : ffSel.concat(e);
+  paintFruitFilter(true);
+});
+/* 08/12: el nombre de cada sabor entra en UN renglón (si no, la fruta quedaba abajo).
+   Si no entra, se abrevian las palabras largas, primero las de esta lista. */
+const FLAVOR_ABBR = [['Pineapple','Pine.'],['Cranberry','Cranb.'],['Strawberry','Straw.'],['Watermelon','W.melon'],['Blueberry','Blueb.'],['Raspberry','Raspb.'],['Menthol','Menth.'],['Grapefruit','Grapef.'],['Passionfruit','Passion'],['Juice','Jc.'],
+  ['Frutilla','Frut.'],['Arándano','Aránd.'],['Frambuesa','Framb.'],['Mentolado','Ment.'],['Manzana','Manz.'],['Durazno','Durazn.'],['Pomelo','Pom.']];
+function fitFlavorNames(){
+  flavorGrid.querySelectorAll('.flavor-row:not(.ff-hide) .flavor-name > span').forEach(sp => {
+    if(!sp.getClientRects().length) return;                     // el idioma que no se ve
+    if(sp.dataset.full === undefined) sp.dataset.full = sp.innerHTML;
+    if(sp.innerHTML !== sp.dataset.full) sp.innerHTML = sp.dataset.full;
+    let i = 0, guard = 0;
+    while(sp.getClientRects().length > 1 && guard++ < 12){
+      let h = sp.innerHTML;
+      while(i < FLAVOR_ABBR.length && !h.includes(FLAVOR_ABBR[i][0])) i++;
+      if(i < FLAVOR_ABBR.length){ sp.innerHTML = h.replace(FLAVOR_ABBR[i][0], FLAVOR_ABBR[i][1]); i++; continue; }
+      const w = (h.match(/[A-Za-zÁÉÍÓÚáéíóúñÑ]{7,}/g) || []).sort((a, b) => b.length - a.length)[0];   // si no, la más larga
+      if(!w) break;
+      sp.innerHTML = h.replace(w, w.slice(0, 5) + '.');
+    }
+  });
+}
+let fitNamesTimer;
+addEventListener('resize', () => { clearTimeout(fitNamesTimer); fitNamesTimer = setTimeout(fitFlavorNames, 150); });
 const modalCta = document.getElementById('modalCta');
 const modalCtaText = document.getElementById('modalCtaText');
 const modalHint = document.getElementById('modalHint');
@@ -8843,6 +8940,7 @@ function openModal(index, presetFlavor, sourceEvent){
 
   if(skipPicker){
     modalDescription.textContent = p.description;
+    renderFruitFilter(p, false);
     selectedFlavor = p.flavors[0].name;
     paintImage(selectedFlavor);
   } else {
@@ -8906,6 +9004,8 @@ function openModal(index, presetFlavor, sourceEvent){
       });
     });
 
+    renderFruitFilter(p, !oos && p.category !== 'apple');
+    fitFlavorNames();
     if(presetFlavor){
       const target = [...flavorGrid.querySelectorAll('.flavor-row')].find(r=>r.dataset.flavor===presetFlavor);
       if(target){ target.click(); }
@@ -8952,6 +9052,7 @@ function playSmokeBurst(){
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     modalOpenedAt = Date.now();
+    pushModalHistory();
   }, 600);
   // Cleanup once the clouds have swept back out
   setTimeout(()=>{
@@ -8984,10 +9085,23 @@ function updateCta(){
   }
 }
 
-function closeModal(){
+function closeModal(fromBack){
   modalOverlay.classList.remove('open');
   document.body.style.overflow = '';
+  if(modalInHistory && fromBack !== true){ modalInHistory = false; history.back(); }
 }
+/* 08/12: la flecha "atrás" del celu / del navegador (ej. la app de Google) cierra el
+   detalle del producto en vez de sacar al cliente de la página. */
+let modalInHistory = false;
+function pushModalHistory(){
+  if(modalInHistory) return;
+  try{ history.pushState({vsModal:1}, ''); modalInHistory = true; }catch(e){}
+}
+window.addEventListener('popstate', ()=>{
+  if(!modalInHistory) return;
+  modalInHistory = false;
+  if(modalOverlay.classList.contains('open')) closeModal(true);
+});
 document.getElementById('modalClose').addEventListener('click', closeModal);
 modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
 
