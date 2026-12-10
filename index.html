@@ -7585,8 +7585,7 @@ const CATALOG = [
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
   {name:'ELFBAR TE30K', price:22900, originalPrice:28600, promo:true, promoOrder:0, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:3},{name:'Pineapple Ice 🍍❄️', stock:1},
-    {name:'Pineapple Mango 🍍🥭', stock:2},{name:'Bubbaloo Tutti Frutti 🍬🍒', stock:2},
-    {name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
+    {name:'Pineapple Mango 🍍🥭', stock:2},{name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
   ]},
   // Costo USD 8,10 → $13.450
   {name:'MIBO 35K', price:22500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
@@ -7599,9 +7598,8 @@ const CATALOG = [
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
     {name:'Pineapple Ice 🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
   ]},
-  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
-    {name:'Golden Berry 🍊', stock:1}
-  ]},
+  // 09/12: agotado (se vendió el último Golden Berry).
+  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', outOfStock:true, flavors:[]},
   {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', outOfStock:true, flavors:[]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   {name:'IGNITE BOOST MIX', price:27000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
@@ -7609,9 +7607,8 @@ const CATALOG = [
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
-  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:1.08, realPhoto:'v400', flavors:[
-    {name:'Sakura Grape 🌸🍇', stock:1}
-  ]},
+  // 09/12: agotado.
+  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:1.08, realPhoto:'v400', outOfStock:true, flavors:[]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
