@@ -7561,8 +7561,8 @@ const CATALOG = [
   {name:'ELFBAR ICE KING', price:29500, originalPrice:32000, promo:true, popular:true, puffs:40000, photo:'ice_king_colores', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:5},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
     {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Tiger Blood 🍓🍉🥥', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:2},
-    {name:'Sour Apple Ice 🍏🍋❄️', stock:3},{name:'Mango Magic 🥭❄️', stock:6},
-    {name:'Watermelon Ice 🍉❄️', stock:11},{name:'Strawberry Ice 🍓❄️', stock:8},{name:'Cranberry Pineapple Juice 🍒🍍🧃', stock:1}
+    {name:'Sour Apple Ice 🍏🍋❄️', stock:3},{name:'Mango Magic 🥭❄️', stock:5},
+    {name:'Watermelon Ice 🍉❄️', stock:11},{name:'Strawberry Ice 🍓❄️', stock:9},{name:'Cranberry Pineapple Juice 🍒🍍🧃', stock:1}
   ]},
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
@@ -7584,8 +7584,8 @@ const CATALOG = [
   // OFERTA (06/12): $22.900, tachado de referencia $28.600 (-20%). Costo (10 + 0,50) × 1660 = $17.430:
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
   {name:'ELFBAR TE30K', price:22900, originalPrice:28600, promo:true, promoOrder:0, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
-    {name:'Peach Mango Watermelon 🍑🥭🍉', stock:3},{name:'Pineapple Ice 🍍❄️', stock:1},
-    {name:'Pineapple Mango 🍍🥭', stock:2},{name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
+    {name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},
+    {name:'Pineapple Mango 🍍🥭', stock:1},{name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
   ]},
   // Costo USD 8,10 → $13.450
   {name:'MIBO 35K', price:22500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
@@ -7598,8 +7598,9 @@ const CATALOG = [
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
     {name:'Pineapple Ice 🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
   ]},
-  // 09/12: agotado (se vendió el último Golden Berry).
-  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', outOfStock:true, flavors:[]},
+  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
+    {name:'Golden Berry 🍊', stock:1}
+  ]},
   {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', outOfStock:true, flavors:[]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   {name:'IGNITE BOOST MIX', price:27000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
