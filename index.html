@@ -6590,6 +6590,24 @@ body{background:#02050b;}
 .modal-puffs-big b{font:800 22px 'Poppins',sans-serif;line-height:1;letter-spacing:-.5px;
   background:linear-gradient(180deg,#fff 30%,#7fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .modal-puffs-big .mpb-lb{font:800 12px 'Poppins',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9fc6ee;}
+
+/* ===== 11/12 · Costo de envío visible antes de WhatsApp ===== */
+.fulfill-btn-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left;}
+.fulfill-btn-txt small{font-size:12px;font-weight:600;opacity:.75;margin-top:3px;}
+.fulfill-ship{margin:10px 0 4px;padding:12px 14px;border-radius:16px;
+  background:linear-gradient(rgba(6,14,32,.9),rgba(6,14,32,.9)) padding-box,
+    linear-gradient(120deg,rgba(91,170,255,.8),rgba(167,123,255,.5),rgba(91,170,255,.15)) border-box;
+  border:1px solid transparent;}
+.fs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 14px 'Poppins',sans-serif;color:#cfe3ff;padding:3px 0;}
+.fs-row b{color:#fff;font-weight:800;}
+.fs-total{border-top:1px solid rgba(140,190,255,.2);margin-top:4px;padding-top:8px;font-size:15px;}
+.fs-total b{font-size:20px;color:#7fd0ff;}
+.fs-pay{margin:8px 0 0;font:500 12.5px 'Poppins',sans-serif;color:#9fb8de;line-height:1.45;}
+.fs-pay b{color:#dbe9ff;}
+.modal-ship-note{margin:-2px 0 12px;text-align:center;font:500 12.5px 'Poppins',sans-serif;color:#9fb8de;}
+.modal-ship-note b{color:#dbe9ff;}
+.cart-ship-note{margin:6px 0 0;text-align:right;font:500 12px 'Poppins',sans-serif;color:#9fb8de;}
+.cart-ship-note b{color:#dbe9ff;}
 </style>
 </head>
 <body>
@@ -6911,6 +6929,7 @@ body{background:#02050b;}
         </div>
 
         <div class="modal-pbox" id="modalPrice"></div>
+        <p class="modal-ship-note" id="modalShipNote"></p>
 
         <div class="modal-puffs" id="modalPuffs"></div>
 
@@ -7005,11 +7024,11 @@ body{background:#02050b;}
       <div class="fulfill-btns">
         <button class="fulfill-btn" id="fulfillPickupBtn">
           <span class="fulfill-btn-icon">🛍️</span>
-          <span>Retiro en Hurlingham</span>
+          <span class="fulfill-btn-txt">Retiro en Hurlingham<small>Sin cargo</small></span>
         </button>
         <button class="fulfill-btn" id="fulfillDeliveryBtn">
           <span class="fulfill-btn-icon">🚚</span>
-          <span>Envío a domicilio</span>
+          <span class="fulfill-btn-txt">Envío a domicilio<small id="fulfillShipFrom">Desde $2.500 · se paga aparte</small></span>
         </button>
       </div>
 
@@ -7036,6 +7055,7 @@ body{background:#02050b;}
         </div>
       </div>
       <p class="fulfill-zone-note hidden" id="fulfillZoneNote"></p>
+      <div class="fulfill-ship hidden" id="fulfillShip"></div>
 
       <div class="fulfill-address-field">
         <input type="text" id="fulfillAddressInput" placeholder="Calle y número/dpto">
@@ -8970,6 +8990,9 @@ function openModal(index, presetFlavor, sourceEvent){
   setupModalReal(p);
   modalName.textContent = p.name;
   document.getElementById('modalPrice').innerHTML = renderModalPriceBox(p, oos);
+  const shipNote = document.getElementById('modalShipNote');
+  shipNote.innerHTML = `🛵 Envío aparte desde <b>${money(SHIP_FROM)}</b> · <b>retiro gratis</b>`;
+  shipNote.classList.toggle('hidden', !!oos);
   // Debajo del nombre, sobre la foto: las pitadas bien grandes (lo primero que
   // mira el cliente). Solo un chip extra si está sin stock / liquidación / reserva.
   const chipTxt = oos ? 'Sin stock por el momento' : (p.clearance || p.preorder) ? modalEyebrow.textContent : '';
@@ -9193,7 +9216,7 @@ function buyProductDirect(p, flavorName){
   const msg = p.preorder
     ? `¡Hola Vapesoon! Quiero *reservar* un *${p.name}* ${p.variantWord || 'sabor'} *${stripEmoji(flavorName)}*${priceLine} (llega ${PREORDER_ETA}). ¿Me confirmás la reserva?`
     : `¡Hola Vapesoon! Quiero comprar un *${p.name}* ${p.variantWord || 'sabor'} *${stripEmoji(flavorName)}*${priceLine} ¿Me confirmás disponibilidad?`;
-  openFulfillmentChoice(msg, [{product: p.name, category: p.category, preorder: !!p.preorder}]);
+  openFulfillmentChoice(msg, [{product: p.name, category: p.category, preorder: !!p.preorder}], p.price);
 }
 
 /* ================= FULFILLMENT (retiro / envío) ================= */
@@ -9210,13 +9233,35 @@ const fulfillAddressOk = document.getElementById('fulfillAddressOk');
    cualquier otra localidad de DELIVERY_ZONES se entrega al día siguiente
    de 17 a 22hs (se le avisa al cliente apenas la elige). */
 const DELIVERY_ZONES = [
-  {region:'Zona Norte', localities:['Tigre','Garín','Nordelta','Maschwitz','Escobar','Del Viso','Villa Rosa','Derqui','Pilar','Malvinas Argentinas','José C. Paz','San Miguel','Bella Vista','General San Martín','Vicente López','Zárate','Campana']},
-  {region:'Zona Oeste', localities:['Moreno','Hurlingham','William Morris','Morón','San Justo','Tres de Febrero','Marcos Paz','Rodríguez','Luján']},
-  {region:'Zona Sur', localities:['Cañuelas','Alejandro Korn','San Vicente','Guernica','La Matanza','Avellaneda','Lanús','Lomas de Zamora','Esteban Echeverría','Berazategui','Florencio Varela','Almirante Brown','Presidente Perón']},
+  {region:'Zona Norte', localities:['Tigre','Garín','Nordelta','Maschwitz','Escobar','Del Viso','Villa Rosa','Derqui','Pilar','Malvinas Argentinas','José C. Paz','San Miguel','Bella Vista','General San Martín','Vicente López','San Isidro','San Fernando','Zárate','Campana']},
+  {region:'Zona Oeste', localities:['Moreno','Merlo','Ituzaingó','Hurlingham','Villa Tesei','William Morris','Morón','San Justo','Tres de Febrero','Marcos Paz','Rodríguez','Luján']},
+  {region:'Zona Sur', localities:['Cañuelas','Alejandro Korn','San Vicente','Guernica','La Matanza','Avellaneda','Lanús','Lomas de Zamora','Esteban Echeverría','Ezeiza','Quilmes','Berazategui','Florencio Varela','Almirante Brown','Presidente Perón']},
   {region:'La Plata / Gran La Plata', localities:['La Plata','Berisso','Ensenada']},
   {region:'CABA', localities:['Agronomía','Almagro','Balvanera','Barracas','Belgrano','Boedo','Caballito','Chacarita','Coghlan','Colegiales','Constitución','Flores','Floresta','La Boca','La Paternal','Liniers','Mataderos','Monte Castro','Monserrat','Nueva Pompeya','Núñez','Palermo','Parque Avellaneda','Parque Chacabuco','Parque Chas','Parque Patricios','Puerto Madero','Recoleta','Retiro','Saavedra','San Cristóbal','San Nicolás','San Telmo','Vélez Sarsfield','Versalles','Villa Crespo','Villa del Parque','Villa Devoto','Villa General Mitre','Villa Lugano','Villa Luro','Villa Ortúzar','Villa Pueyrredón','Villa Real','Villa Riachuelo','Villa Santa Rita','Villa Soldati','Villa Urquiza']},
 ];
-const SAME_DAY_LOCALITIES = ['Hurlingham','Morón','Tres de Febrero','José C. Paz','San Miguel','Bella Vista','William Morris'];
+const SAME_DAY_LOCALITIES = ['Hurlingham','Villa Tesei','Morón','Tres de Febrero','José C. Paz','San Miguel','Bella Vista','William Morris'];
+
+/* ---- 11/12: COSTO DE ENVÍO por localidad. Cerca de casa va en Uber moto
+   (precio fijo por localidad); lo demás lo lleva la mensajería Shelby y se
+   cobra lo mismo que cobra él según el cordón (CABA / 1 / 2 / 3).
+   Retiro en Hurlingham: sin cargo. Actualizá acá si cambian las tarifas. */
+const SHIP_NEAR = {'Hurlingham':2500, 'William Morris':3000, 'Villa Tesei':3000, 'Morón':4500, 'Ituzaingó':4500};
+const SHIP_CORDON_PRICE = {caba:6000, 1:6500, 2:7500, 3:9000};
+const SHIP_CORDON = {
+  1:['Vicente López','San Isidro','General San Martín','Tres de Febrero','Avellaneda','Lanús','Lomas de Zamora'],
+  2:['Tigre','Nordelta','San Fernando','Malvinas Argentinas','José C. Paz','San Miguel','Bella Vista','Moreno','Merlo','San Justo','La Matanza','Ezeiza','Esteban Echeverría','Almirante Brown','Quilmes','Berazategui','Florencio Varela'],
+  3:['Escobar','Garín','Maschwitz','Del Viso','Villa Rosa','Derqui','Pilar','Zárate','Campana','Marcos Paz','Rodríguez','Luján','Cañuelas','Alejandro Korn','San Vicente','Guernica','Presidente Perón','La Plata','Berisso','Ensenada'],
+};
+const SHIP_FROM = Math.min(...Object.values(SHIP_NEAR));
+function shippingPrice(name){
+  const n = normalize(name);
+  for(const [k, v] of Object.entries(SHIP_NEAR)) if(normalize(k) === n) return v;
+  const caba = DELIVERY_ZONES.find(z => z.region === 'CABA');
+  if(caba && caba.localities.some(l => normalize(l) === n)) return SHIP_CORDON_PRICE.caba;
+  for(const c of [1, 2, 3]) if(SHIP_CORDON[c].some(l => normalize(l) === n)) return SHIP_CORDON_PRICE[c];
+  return null; // sin tarifa cargada: se coordina por WhatsApp
+}
+let pendingOrderTotal = null; // total del pedido (sin envío) para mostrar "Total con envío"
 // Lista completa en orden alfabético (sin importar acentos: "Núñez" va con la N).
 const LOCALITY_INDEX = DELIVERY_ZONES
   .flatMap(z => z.localities.map(name => ({name, region:z.region})))
@@ -9253,7 +9298,7 @@ function renderZoneSuggestions(query){
       return `
       <div class="fz-item" data-name="${l.name}">
         <span class="fz-item-name">${l.name}</span>
-        <span class="fz-item-badge ${sameDay ? 'same-day' : 'next-day'}">${sameDay ? 'En el día' : 'Envío 24hs'}</span>
+        <span class="fz-item-badge ${sameDay ? 'same-day' : 'next-day'}">${(p => p ? money(p) + ' · ' : '')(shippingPrice(l.name))}${sameDay ? 'En el día' : '24hs'}</span>
       </div>`;
     }).join('');
     fulfillZoneSuggestions.querySelectorAll('.fz-item').forEach(item=>{
@@ -9263,9 +9308,23 @@ function renderZoneSuggestions(query){
   fulfillZoneSuggestions.classList.add('open');
 }
 
+/* Caja con pedido + envío + total, apenas elige la localidad: así ve el costo
+   del envío ANTES de llegar a WhatsApp y no se asusta después. */
+function paintShipSummary(){
+  const box = document.getElementById('fulfillShip');
+  if(!selectedLocality){ box.classList.add('hidden'); box.innerHTML = ''; return; }
+  const ship = selectedLocality.ship;
+  const rows = [];
+  if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>Tu pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
+  rows.push(`<div class="fs-row"><span>🛵 Envío a ${selectedLocality.name}</span><b>${ship != null ? money(ship) : 'A coordinar'}</b></div>`);
+  if(pendingOrderTotal != null && ship != null) rows.push(`<div class="fs-row fs-total"><span>Total con envío</span><b>${money(pendingOrderTotal + ship)}</b></div>`);
+  box.innerHTML = rows.join('') + '<p class="fs-pay">💵 El envío se paga aparte: <b>al recibir</b> o <b>junto con el pedido</b>, como te quede más cómodo.</p>';
+  box.classList.remove('hidden');
+}
 function selectLocality(name){
   const sameDay = isSameDayLocality(name);
-  selectedLocality = {name, sameDay};
+  selectedLocality = {name, sameDay, ship: shippingPrice(name)};
+  paintShipSummary();
   fulfillZoneInput.value = name;
   // after the hint reset below
   setTimeout(updateAddressOk);
@@ -9288,6 +9347,7 @@ function selectLocality(name){
 
 fulfillZoneInput.addEventListener('input', (e)=>{
   selectedLocality = null;
+  paintShipSummary();
   updateAddressOk();
   fulfillZoneNote.classList.add('hidden');
   renderZoneSuggestions(e.target.value);
@@ -9341,7 +9401,8 @@ const cartSteps = document.querySelector('#cartSheet .checkout-steps');
 /* items: what's being bought ({product, category}), used to pick which
    checkout offers make sense. */
 let pendingAllPreorder = false;
-function openFulfillmentChoice(baseMessage, items){
+function openFulfillmentChoice(baseMessage, items, orderTotal){
+  pendingOrderTotal = orderTotal != null ? orderTotal : null;
   pendingAllPreorder = !!(items && items.length && items.every(i => i.preorder));
   resetCheckoutSteps(fulfillSteps);
   setCheckoutSteps(fulfillSteps, 1, 2);
@@ -9351,6 +9412,7 @@ function openFulfillmentChoice(baseMessage, items){
   fulfillAddressInput.value = '';
   fulfillZoneInput.value = '';
   selectedLocality = null;
+  paintShipSummary();
   fulfillZoneNote.classList.add('hidden');
   fulfillZoneSuggestions.classList.remove('open');
   fulfillAddressHint.classList.remove('error');
@@ -9436,7 +9498,7 @@ ticketOverlay.addEventListener('click', (e)=>{ if(e.target === ticketOverlay) cl
 
 document.getElementById('fulfillPickupBtn').addEventListener('click', ()=>{
   setCheckoutSteps(fulfillSteps, 3);
-  sendWhatsAppOrder('\n\n*Modalidad:* Retiro en Hurlingham');
+  sendWhatsAppOrder('\n\n*Modalidad:* Retiro en Hurlingham (sin cargo)');
 });
 document.getElementById('fulfillDeliveryBtn').addEventListener('click', ()=>{
   fulfillChoiceStep.classList.add('hidden');
@@ -9629,7 +9691,11 @@ fulfillAddressOk.addEventListener('click', ()=>{
   }
   const deliveryNote = selectedLocality.sameDay ? 'envío en el día' : 'envío al día siguiente, 17 a 22hs';
   rememberDeliveryAddress(selectedLocality.name, stripEmoji(address));
-  sendWhatsAppOrder(`\n\n*Modalidad:* Envío a domicilio\n*Localidad:* ${stripEmoji(selectedLocality.name)} (${deliveryNote})\n*Dirección:* ${stripEmoji(address)}`);
+  const ship = selectedLocality.ship;
+  const shipLines = ship != null
+    ? `\n*Envío:* ${money(ship)} (lo pago al recibir o junto con el pedido)` + (pendingOrderTotal != null ? `\n*Total con envío:* ${money(pendingOrderTotal + ship)}` : '')
+    : `\n*Envío:* a coordinar`;
+  sendWhatsAppOrder(`\n\n*Modalidad:* Envío a domicilio\n*Localidad:* ${stripEmoji(selectedLocality.name)} (${deliveryNote})\n*Dirección:* ${stripEmoji(address)}${shipLines}`);
 });
 fulfillAddressInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter') fulfillAddressOk.click();
@@ -9780,7 +9846,7 @@ thcDetailBuyBtn.addEventListener('click', ()=>{
   if(!thcSelectedFlavor || !thcActiveProduct) return;
   const priceLine = ` — $${thcActiveProduct.price.toLocaleString('es-AR')}`;
   const msg = `¡Hola Vapesoon! Quiero comprar un *${thcActiveProduct.name}* sabor *${stripEmoji(thcSelectedFlavor)}*${priceLine} ¿Me confirmás disponibilidad?`;
-  openFulfillmentChoice(msg, [{product: thcActiveProduct.name, category: thcActiveProduct.category}]);
+  openFulfillmentChoice(msg, [{product: thcActiveProduct.name, category: thcActiveProduct.category}], thcActiveProduct.price);
 });
 
 document.getElementById('thcBack').addEventListener('click', ()=>{
@@ -10101,7 +10167,8 @@ function renderCart(){
     <div class="cart-total-row">
       <span class="cart-total-label">Total</span>
       <span class="cart-total-value">$${(subtotal - discount - acct).toLocaleString('es-AR')}</span>
-    </div>`;
+    </div>
+    <p class="cart-ship-note">🛵 + envío desde <b>${money(SHIP_FROM)}</b> (lo ves en el próximo paso) · <b>retiro gratis</b> en Hurlingham</p>`;
   }
   // One vape short of the next combo: tell them how much they'd save.
   const vapeCount = cartVapeCount(cart);
@@ -10219,7 +10286,8 @@ cartCheckoutBtn.addEventListener('click', ()=>{
   if(hasPreorder) msg += `📦 Lo marcado como reserva llega ${PREORDER_ETA}.\n\n`;
   msg += hasPreorder ? '¿Me confirmás disponibilidad y la reserva?' : '¿Me confirmás disponibilidad?';
   setCheckoutSteps(cartSteps, 1);
-  openFulfillmentChoice(msg, cart);
+  const cartTotal = hasAllPrices ? cart.reduce((s,i)=>s+i.price, 0) - comboDiscount(cart) - ((profileDiscount(cart, getClientProfile()) || {}).amount || 0) : null;
+  openFulfillmentChoice(msg, cart, cartTotal);
 });
 
 /* ================= SEARCH / AUTOCOMPLETE ================= */
