@@ -6553,6 +6553,43 @@ body{background:#02050b;}
   .modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{width:73cqw;height:auto;}
   .modal-media.fav .fav-shine{width:73cqw;}
 }
+
+/* ===== 11/12 · Detalle del producto, diseño F3 =====
+   Nombre y chips sobre la foto; caja de precio oscura con borde azul;
+   franja azul "Llevando 2"; sin "Miralo en video" ni textos de más. */
+.modal-media-pills{display:none!important;}
+#modalEyebrow,#modalPuffs,#flavorLegend{display:none!important;}
+.modal-head{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:44px 16px 14px;
+  background:linear-gradient(transparent,rgba(3,8,20,.92) 60%);pointer-events:none;}
+.modal-head .modal-name{margin:0 0 8px;padding:0;font-size:26px;}
+.modal-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.modal-chip{font:700 12px 'Poppins',sans-serif;color:#dbe9ff;padding:5px 11px;border-radius:999px;
+  background:rgba(30,60,120,.6);border:1px solid rgba(140,190,255,.35);}
+.modal-chip.is-oos{color:#ffb4b4;border-color:rgba(255,120,120,.4);}
+.modal-media.show-real .modal-head{opacity:0;transition:opacity .25s var(--ease);}
+.modal-pbox{position:relative;display:flex;flex-direction:column;border-radius:18px;margin:6px 0 12px;
+  background:linear-gradient(rgba(6,14,32,.9),rgba(6,14,32,.9)) padding-box,
+    linear-gradient(120deg,rgba(91,170,255,.9),rgba(167,123,255,.6),rgba(91,170,255,.15)) border-box;
+  border:1px solid transparent;box-shadow:0 0 24px -8px rgba(91,170,255,.55);}
+.modal-pbox .pb-top{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 14px 10px;}
+.modal-pbox s{font:700 22px 'Poppins',sans-serif;color:rgba(255,255,255,.55);}
+.modal-pbox .pb-ar{font:700 20px 'Poppins',sans-serif;color:#7fa6d8;}
+.modal-pbox b{font:800 36px 'Poppins',sans-serif;color:#fff;}
+.modal-pbox .pb-bot{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;
+  background:var(--grad-btn);border-radius:0 0 17px 17px;font:700 17px 'Poppins',sans-serif;color:#fff;}
+.modal-pbox .pb-bot em{font-style:normal;font-weight:800;font-size:23px;}
+.modal-pbox .pb-bot small{font-size:14px;color:#e3f0ff;}
+.modal-pbox .pb-off{position:absolute;top:-12px;right:14px;font:800 13px 'Poppins',sans-serif;color:#fff;
+  padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,#ff8a3d,#ff4d6d);}
+.modal-pbox .modal-price-consult{font:700 20px 'Poppins',sans-serif;color:#fff;}
+
+/* Pitadas debajo del nombre (diseño 2: sin caja, número con brillo celeste) */
+.modal-chips{align-items:center;}
+.modal-puffs-big{display:inline-flex;align-items:center;gap:7px;}
+.modal-puffs-big .mpb-ic{font-size:18px;line-height:1;}
+.modal-puffs-big b{font:800 22px 'Poppins',sans-serif;line-height:1;letter-spacing:-.5px;
+  background:linear-gradient(180deg,#fff 30%,#7fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.modal-puffs-big .mpb-lb{font:800 12px 'Poppins',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9fc6ee;}
 </style>
 </head>
 <body>
@@ -6868,16 +6905,19 @@ body{background:#02050b;}
       <!-- RIGHT: info, ordered Name -> Price -> Puffs -> Flavors -> Purchase -->
       <div class="modal-info">
         <div class="modal-eyebrow" id="modalEyebrow">Vapesoon</div>
-        <h2 class="modal-name" id="modalName">—</h2>
+        <div class="modal-head" id="modalHead">
+          <h2 class="modal-name" id="modalName">—</h2>
+          <div class="modal-chips" id="modalChips"></div>
+        </div>
 
-        <div class="modal-price-row" id="modalPrice"></div>
+        <div class="modal-pbox" id="modalPrice"></div>
 
         <div class="modal-puffs" id="modalPuffs"></div>
 
         <div class="modal-divider"></div>
 
         <div class="flavor-head" id="flavorHead">
-          <div class="modal-section-label" id="modalVariantLabel">Elegí tu sabor</div>
+          <div class="modal-section-label" id="modalVariantLabel">Elegí tu sabor 👇🏼</div>
           <label class="tr-switch" id="trSwitch">
             <span class="tr-switch-text">Traducir</span>
             <input type="checkbox" id="trToggle" role="switch" aria-label="Ver los sabores traducidos al español">
@@ -7585,7 +7625,7 @@ const CATALOG = [
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
   {name:'ELFBAR TE30K', price:22900, originalPrice:28600, promo:true, promoOrder:0, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},
-    {name:'Pineapple Mango 🍍🥭', stock:1},{name:'Guava Passion Fruit Kiwi 🍈🥝', stock:1}
+    {name:'Pineapple Mango 🍍🥭', stock:1}
   ]},
   // Costo USD 8,10 → $13.450
   {name:'MIBO 35K', price:22500, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
@@ -7595,9 +7635,8 @@ const CATALOG = [
   // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280 (+ pase 0,50 → $14.110)
   // PROMO (03/12): primera del inicio. $19.500 con tachado de referencia -15%. Peor caso
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
-  {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', flavors:[
-    {name:'Pineapple Ice 🍍❄️', stock:1},{name:'Mango Ice 🥭❄️', stock:1}
-  ]},
+  // 11/12: agotado (se vendieron Pineapple Ice y Mango Ice).
+  {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', flavors:[
     {name:'Golden Berry 🍊', stock:1}
   ]},
@@ -7745,6 +7784,19 @@ function formatPrice(price, originalPrice){
 
 // Modal uses its own, larger price treatment (old price small + struck through,
 // new price big and the most prominent element after the product name).
+/* 11/12: caja de precio del detalle (diseño F3): precio viejo → nuevo, -8% en la
+   esquina y abajo una franja azul con el precio llevando 2 (lo que ya descuenta
+   el carrito con el combo). Sin combo en Apple ni sin stock. */
+function renderModalPriceBox(p, oos){
+  const $ = n => '$' + n.toLocaleString('es-AR');
+  if(p.price == null) return '<div class="pb-top"><span class="modal-price-consult">Consultar precio</span></div>';
+  const off = p.originalPrice ? Math.round((p.originalPrice - p.price) / p.originalPrice * 100) : 0;
+  const two = p.price - COMBO_DISCOUNT / COMBO_SIZE;
+  const combo = !oos && p.category !== 'apple' && !p.clearance;
+  return (off > 0 ? `<span class="pb-off">-${off}% OFF</span>` : '') +
+    `<div class="pb-top">${p.originalPrice ? `<s>${$(p.originalPrice)}</s><span class="pb-ar">→</span>` : ''}<b>${$(p.price)}</b></div>` +
+    (combo ? `<div class="pb-bot">🔥 Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
+}
 function renderModalPrice(price, originalPrice){
   if(price == null) return '<span class="modal-price-consult">Consultar precio</span>';
   const main = '$' + price.toLocaleString('es-AR');
@@ -8683,6 +8735,7 @@ appleCarousel.addEventListener('scroll', ()=>{
 /* ================= MODAL ================= */
 const modalOverlay = document.getElementById('modalOverlay');
 const modalGlyph = document.getElementById('modalGlyph');
+const modalHeadEl = document.getElementById('modalHead'); // se guarda: al repintar la foto queda fuera del documento
 // Reuses the header's own logo image instead of duplicating that base64 asset here.
 const modalMediaWatermarkImg = document.getElementById('modalMediaWatermark');
 const brandLogoImg = document.querySelector('.brand-logo');
@@ -8899,6 +8952,7 @@ function openModal(index, presetFlavor, sourceEvent){
       hi.src = big;
       if(p.popular) modalGlyph.insertAdjacentHTML('beforeend', `<span class="fav-shine" style="--src:url('${big}')"></span>`);
     }
+    modalGlyph.appendChild(modalHeadEl); // nombre + chips sobre la foto
   }
   paintImage(null);
 
@@ -8915,7 +8969,13 @@ function openModal(index, presetFlavor, sourceEvent){
   if(p.reel) modalReelBtn.href = `https://www.instagram.com/reel/${p.reel}/`;
   setupModalReal(p);
   modalName.textContent = p.name;
-  document.getElementById('modalPrice').innerHTML = renderModalPrice(p.price, p.originalPrice);
+  document.getElementById('modalPrice').innerHTML = renderModalPriceBox(p, oos);
+  // Debajo del nombre, sobre la foto: las pitadas bien grandes (lo primero que
+  // mira el cliente). Solo un chip extra si está sin stock / liquidación / reserva.
+  const chipTxt = oos ? 'Sin stock por el momento' : (p.clearance || p.preorder) ? modalEyebrow.textContent : '';
+  modalHeadEl.querySelector('.modal-chips').innerHTML =
+    (p.puffs != null ? `<div class="modal-puffs-big"><span class="mpb-ic">💨</span><b>${p.puffs.toLocaleString('es-AR')}</b><span class="mpb-lb">pitadas</span></div>` : '') +
+    (chipTxt ? `<span class="modal-chip${oos ? ' is-oos' : ''}">${chipTxt}</span>` : '');
   const modalPuffsEl = document.getElementById('modalPuffs');
   modalPuffsEl.textContent = p.puffs != null ? formatPuffs(p.puffs) : '';
   modalPuffsEl.classList.toggle('hidden', p.puffs == null);
@@ -8951,7 +9011,7 @@ function openModal(index, presetFlavor, sourceEvent){
     selectedFlavor = p.flavors[0].name;
     paintImage(selectedFlavor);
   } else {
-    document.getElementById('modalVariantLabel').textContent = 'Elegí tu ' + variantWord;
+    document.getElementById('modalVariantLabel').textContent = 'Elegí tu ' + variantWord + ' 👇🏼';
 
     const stateNote = oos ? ''
       : p.clearance ? `<div class="flavor-note flavor-note--clearance">🔥 <span><b>Precio de liquidación.</b> Son las últimas unidades que nos quedan: cuando se terminan, no vuelven a este precio.</span></div>`
