@@ -6679,7 +6679,7 @@ body{background:#02050b;}
 
 /* ===== 11/12: detalle de THC (opción B) — escena de los videos + color de cada marca ===== */
 #modalSheet.is-thc{background:linear-gradient(180deg,var(--thc-b1,#13261b),var(--thc-b2,#0a140e))!important}
-#modalSheet.is-thc .modal-media-frame{background:var(--thc-scene) center/cover no-repeat!important;border:0!important;box-shadow:0 14px 40px rgba(0,0,0,.45)!important;aspect-ratio:.85;min-height:0!important;height:auto!important}
+#modalSheet.is-thc .modal-media-frame{background:linear-gradient(180deg,transparent 62%,rgba(3,8,20,.75) 82%,rgba(3,8,20,.96)),var(--thc-scene) center/cover no-repeat!important;border:0!important;box-shadow:0 14px 40px rgba(0,0,0,.45)!important;aspect-ratio:.85;min-height:0!important;height:auto!important}
 #modalSheet.is-thc .modal-media-frame::before,#modalSheet.is-thc .modal-media-frame::after{display:none!important}
 #modalSheet.is-thc .modal-media-frame > img{opacity:0!important}
 #modalSheet.is-thc .modal-pbox{background:rgba(0,0,0,.28)!important;border-color:var(--thc-acc)!important}
@@ -6717,6 +6717,11 @@ body{background:#02050b;}
 .thc-fact li::before{content:'• ';opacity:.6}
 .thc-fact ol{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.45;opacity:.95}
 .thc-fact ol li{margin-bottom:4px}
+/* Genética de cada sabor THC */
+.thc-gen{display:inline-block;width:max-content;margin:3px 0 2px;padding:2px 9px;border-radius:999px;font:800 11px 'Poppins',sans-serif;letter-spacing:.3px;border:1px solid}
+.thc-gen--sativa{color:#ffd166;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.12)}
+.thc-gen--indica{color:#c9a7ff;border-color:rgba(201,167,255,.5);background:rgba(201,167,255,.12)}
+.thc-gen--hibrida{color:#7dffa8;border-color:rgba(125,255,168,.5);background:rgba(125,255,168,.12)}
 .thc-fact > div{flex:1;min-width:0;text-align:left}
 .thc-fact:has(ol){align-items:flex-start}
 .thc-fact:has(ol) > i{margin-top:2px}
@@ -9258,6 +9263,7 @@ function openModal(index, presetFlavor, sourceEvent){
             <span class="flavor-dot" style="background:${c}"></span>
             <span class="flavor-text">
               ${p.category === 'apple' || isThc ? `<span class="flavor-name">${f.name}</span>` : flavorNameHTML(f.name)}
+              ${isThc && f.gen ? `<span class="thc-gen thc-gen--${f.gen.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}">${f.gen}</span>` : ''}
               <span class="flavor-stock"><span class="stock-dot" style="background:${dot}"></span>${stockText}</span>
             </span>
           </div>
@@ -9933,7 +9939,7 @@ const THC_PRODUCTS = [
     grams:'6g (6000mg)',
     description:'Viene precargado con 6 gramos de un blend premium de THC-A y THC-M, combinados para potenciarse entre sí: un efecto potente, parejo y duradero, con sabor intenso de la primera a la última pitada. Descartable y recargable por USB-C, así lo aprovechás hasta el final. Rinde muchísimo: calidad y duración en un solo equipo.',
     // 11/12: stock Green Crack 3 · Ice Cream Cake 6 · Pink Lemonade 2
-    flavors:[{name:'Green Crack 🍏', stock:3}, {name:'Ice Cream Cake 🍰', stock:6}, {name:'Pink Lemonade 🍋', stock:2}]
+    flavors:[{name:'Green Crack 🍏', stock:3, gen:'Sativa'}, {name:'Ice Cream Cake 🍰', stock:6, gen:'Sativa'}, {name:'Pink Lemonade 🍋', stock:2, gen:'Sativa'}]
   },
   {
     key:'dozo',
@@ -9948,7 +9954,7 @@ const THC_PRODUCTS = [
     grams:'2,5g (2500mg)',
     description:'2,5 gramos de THC con sabores dulces e intensos, inspirados en tus caramelos favoritos. Compacto y discreto: entra en cualquier bolsillo y lo llevás a todos lados. Ideal para arrancar o para tener siempre a mano, con sabor de la primera a la última pitada.',
     // 11/12: stock Rainbow Ropes 1 · Sour Headbandz 1 · Watermelon Skittlez 2
-    flavors:[{name:'Rainbow Ropes 🌈', stock:1}, {name:'Sour Headbandz 🍬', stock:1}, {name:'Watermelon Skittlez 🍉', stock:2}]
+    flavors:[{name:'Rainbow Ropes 🌈', stock:1, gen:'Híbrida'}, {name:'Sour Headbandz 🍬', stock:1, gen:'Híbrida'}, {name:'Watermelon Skittlez 🍉', stock:2, gen:'Indica'}]
   },
   {
     key:'shroomz',
@@ -10177,6 +10183,8 @@ const cartCheckoutBtn = document.getElementById('cartCheckoutBtn');
    "added" markup instead of the default "+1". */
 const FLAVOR_ADDED_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¡Sumado al carrito!</span>';
 function addProductFlavorToCart(p, flavorName, btnEl, flashHtml){
+  const fg = p.category === 'thc' && (p.flavors.find(f => f.name === flavorName) || {}).gen;
+  if(fg) flavorName = flavorName + ' (' + fg + ')';
   cart.push({product:p.name, flavor:flavorName, price:p.price, category:p.category, preorder:!!p.preorder, clearance:!!p.clearance});
   updateCartBadge();
   flashAddedState(btnEl, flashHtml);
