@@ -6706,7 +6706,7 @@ body{background:#02050b;}
 .thc-pop.open .thc-pop-card{transform:none}
 .thc-pop-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .thc-pop-head img{width:58px;height:58px;border-radius:14px;object-fit:cover}
-.thc-pop-name{font:400 22px 'Bungee',cursive;line-height:1.1}
+.thc-pop-name{font:400 34px 'Bungee',cursive;line-height:1.05}
 .thc-pop-g{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--thc-acc,#3ecf6e);color:#1a0f0a;font:800 13px 'Poppins',sans-serif}
 .thc-pop-facts{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
 .thc-fact{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
@@ -6715,9 +6715,46 @@ body{background:#02050b;}
 .thc-fact span{display:block;font-size:14px;opacity:.8;margin-top:2px}
 .thc-fact ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5;opacity:.9}
 .thc-fact li::before{content:'• ';opacity:.6}
+.thc-fact ol{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.45;opacity:.95}
+.thc-fact ol li{margin-bottom:4px}
+.thc-fact > div{flex:1;min-width:0;text-align:left}
+.thc-fact:has(ol){align-items:flex-start}
+.thc-fact:has(ol) > i{margin-top:2px}
+@media (max-width:360px){
+  .thc-fact{padding:12px;gap:10px}
+  .thc-fact i{font-size:28px}
+  .thc-pop-name{font-size:28px}
+  .thc-info-btn{font-size:14px;padding:12px}
+  .thc-info-btn .tib-tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.thc-fact ol li::before{content:none}
+.thc-fact ol b{display:inline;font:700 15px 'Poppins',sans-serif}
+/* Precio del detalle: se achica en celulares chicos para no salirse del recuadro */
+.modal-pbox .pb-top{flex-wrap:nowrap}
+.modal-pbox .pb-top b,.modal-pbox .pb-top s{white-space:nowrap}
+@media (max-width:400px){
+  .modal-pbox .pb-top{gap:8px;padding-left:10px;padding-right:10px}
+  .modal-pbox .pb-top b{font-size:clamp(25px,8.6vw,36px)!important}
+  .modal-pbox .pb-top s{font-size:clamp(14px,4.8vw,22px)!important}
+}
+.modal-pbox .pb-top .pb-ar{flex:none}
 #modalSheet.is-thc .thc-18{margin-top:12px}
 /* Grilla/Deslizar escondido (11/12): queda siempre en grilla */
 .catalog-view-row{display:none!important}
+/* Lista THC en cualquier celular (12/12): hoja más ancha y centrada, siempre 2 columnas,
+   "Ver sabores" en un renglón y el precio tachado arriba del precio (no se sale). */
+.thc-sheet{width:calc(100% - 16px)!important;max-width:460px!important;padding-left:12px!important;padding-right:12px!important}
+#thcCarousel{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#thcCarousel .p-card{padding-left:12px!important;padding-right:12px!important}
+#thcCarousel .p-name-row{flex-direction:column;align-items:flex-start;gap:2px}
+#thcCarousel .p-price-wrap{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+#thcCarousel .p-price{font-size:clamp(17px,5vw,21px)}
+#thcCarousel .p-cta{white-space:nowrap;font-size:clamp(12px,3.6vw,14px);padding-left:12px!important;padding-right:10px!important;gap:6px}
+#thcCarousel .p-cta span{white-space:nowrap}
+.thc-hero-title{font-size:clamp(76px,26vw,104px)!important}
+.thc-hero-kicker{font-size:clamp(11px,3.4vw,14px)!important;letter-spacing:clamp(2px,1.2vw,5px)!important}
+/* Detalle THC: el difuminado del nombre llega hasta el borde de abajo de la foto */
+#modalSheet.is-thc .modal-head{bottom:-2px;padding-bottom:16px}
 /* Lista THC: título grande y centrado, sin hoja */
 .thc-hero{margin:34px 0 8px!important;text-align:center}
 .thc-hero-kicker{font-size:14px!important;letter-spacing:5px!important}
@@ -7025,7 +7062,7 @@ body{background:#02050b;}
 <!-- PRODUCT MODAL -->
 <div class="thc-pop" id="thcPop" aria-hidden="true">
   <div class="thc-pop-card" role="dialog" aria-modal="true" aria-labelledby="thcPopName">
-    <div class="thc-pop-head"><img id="thcPopImg" alt=""><div><div class="thc-pop-name" id="thcPopName"></div><span class="thc-pop-g" id="thcPopG"></span></div></div>
+    <div class="thc-pop-head"><img id="thcPopImg" alt=""><div><div class="thc-pop-name" id="thcPopName"></div></div></div>
     <div class="thc-pop-facts" id="thcPopFacts"></div>
     <p class="thc-pop-18">🔞 Venta exclusiva para mayores de 18 años.</p>
     <button class="thc-pop-ok" id="thcPopOk" type="button">Entendido</button>
@@ -7070,7 +7107,7 @@ body{background:#02050b;}
         <p class="modal-ship-note" id="modalShipNote"></p>
         <button class="thc-info-btn hidden" id="thcInfoBtn" type="button">
           <span class="tib-ic">📋</span>
-          <span class="tib-tx">Info del producto<small>Gramos y sabores</small></span>
+          <span class="tib-tx">Info del producto<small>Gramos y cómo se usa</small></span>
           <span class="tib-go">Ver</span>
         </button>
 
@@ -10108,12 +10145,14 @@ function openThcInfo(){
   thcPop.style.setProperty('--thc-acc', p.theme ? p.theme.acc : '');
   document.getElementById('thcPopImg').src = window.__PRODUCT_PHOTOS__[p.scene || p.photo] || '';
   document.getElementById('thcPopName').textContent = p.name;
-  document.getElementById('thcPopG').textContent = '🌿 ' + p.gramsShort + ' de THC';
   // Solo lo esencial: gramos y sabores, grande y fácil de leer.
-  const flavorList = p.flavors.filter(f => f.stock > 0).map(f => `<li>${f.name}</li>`).join('');
   document.getElementById('thcPopFacts').innerHTML =
     `<div class="thc-fact"><i>🌿</i><div><b>${p.gramsShort} de THC</b><span>Cantidad que trae el vape</span></div></div>` +
-    `<div class="thc-fact"><i>🍬</i><div><b>${p.flavors.filter(f => f.stock > 0).length} sabores</b><ul>${flavorList}</ul></div></div>`;
+    `<div class="thc-fact"><i>💡</i><div><b>Cómo se usa</b><ol>` +
+      `<li>Viene <b>cargado y listo</b>: no hay que llenarlo.</li>` +
+      `<li>Pitás por la boquilla, <b>suave y corto</b>.</li>` +
+      `<li>Esperá <b>unos minutos</b> antes de volver a pitar: el efecto tarda en llegar.</li>` +
+      `</ol></div></div>`;
   thcPop.classList.add('open');
   thcPop.setAttribute('aria-hidden', 'false');
 }
