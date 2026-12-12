@@ -6604,6 +6604,10 @@ body{background:#02050b;}
 .fs-total b{font-size:20px;color:#7fd0ff;}
 .fs-pay{margin:8px 0 0;font:500 12.5px 'Poppins',sans-serif;color:#9fb8de;line-height:1.45;}
 .fs-pay b{color:#dbe9ff;}
+.fs-pay-t{display:block;margin-bottom:2px;color:#c9d8ee;font-weight:600}
+.fs-pay-opts{display:block;font-size:13.5px}
+.fs-pay ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px}
+.fs-pay li{font-size:13px;color:#a9c0de}
 .modal-ship-note{margin:-2px 0 12px;text-align:center;font:500 12.5px 'Poppins',sans-serif;color:#9fb8de;}
 .modal-ship-note b{color:#dbe9ff;}
 .cart-ship-note{margin:6px 0 0;text-align:right;font:500 12px 'Poppins',sans-serif;color:#9fb8de;}
@@ -6777,6 +6781,13 @@ body{background:#02050b;}
 .thc-pop-desc{font-size:14px;line-height:1.55;opacity:.92;margin:0 0 12px}
 .thc-pop-18{font-size:12.5px;opacity:.8;margin:0 0 14px}
 .thc-pop-ok{width:100%;padding:13px;border:0;border-radius:14px;background:var(--thc-acc,#3ecf6e);color:#1a0f0a;font:800 15px 'Poppins',sans-serif;cursor:pointer}
+/* 12/12: sin el aviso "El envío no está incluido..." en el carrito (nadie lo leía) */
+#cartDisclaimer{display:none!important}
+/* 12/12: la línea de envío del detalle va siempre en un renglón */
+#modalShipNote{white-space:nowrap}
+/* 12/12: el aviso del combo del carrito nunca se corta con "...": letra que se adapta y, si no entra, baja de renglón */
+.cart-combo-nudge-text{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(13px,3.9vw,16.5px)!important}
+.cart-combo-nudge-text b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -7809,7 +7820,9 @@ const CATALOG = [
   // 07/12: llegó stock. PRIMERO del inicio, con etiqueta "Más pedido" (popular) y oferta:
   // $29.500, tachado $32.000 (precio real del producto) → -8%. Costo (10,5 + 0,50) × 1660 = $18.260:
   // ganancia ~$11.240; peor caso (combo -$1.500 + pase 20%) = $22.400 → sin pérdida.
-  {name:'ELFBAR ICE KING', price:29500, originalPrice:32000, promo:true, popular:true, puffs:40000, photo:'ice_king_colores', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+  // 12/12: PROMO $28.000 (tachado $32.000, -13%) y llevando 2 $27.000 c/u (combo propio -$2.000).
+  // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
+  {name:'ELFBAR ICE KING', price:28000, originalPrice:32000, promo:true, comboOff:2000, popular:true, puffs:40000, photo:'ice_king_colores', cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:5},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
     {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Tiger Blood 🍓🍉🥥', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:2},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:3},{name:'Mango Magic 🥭❄️', stock:5},
@@ -7817,7 +7830,7 @@ const CATALOG = [
   ]},
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
-  {name:'ELFBAR SUMMER', price:29500, originalPrice:32000, promo:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, flavors:[
+  {name:'ELFBAR SUMMER', price:29500, originalPrice:32000, promo:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, flavors:[
     {name:'Neon Twist 🍋🍊❄️', stock:2}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
@@ -7941,7 +7954,16 @@ const COMBO_DISCOUNT = 3000;
 // no cuentan para el combo (así el total del mensaje de WhatsApp no cambia).
 // Lo de liquidación tampoco cuenta: ya está rebajado.
 function cartVapeCount(items){ return items.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).length; }
-function comboDiscount(items){ return Math.floor(cartVapeCount(items) / COMBO_SIZE) * COMBO_DISCOUNT; }
+function comboHalf(i){ return i.comboHalf != null ? i.comboHalf : COMBO_DISCOUNT / COMBO_SIZE; }
+// 12/12: cada modelo puede tener su propio combo (comboOff, ej. Ice King -$2.000 cada 2).
+// Cada vape aporta la mitad del combo de su modelo; se emparejan los que más descuentan.
+function comboDiscount(items){
+  const halves = items.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance)
+    .map(comboHalf).sort((a, b) => b - a);
+  const paired = Math.floor(halves.length / COMBO_SIZE) * COMBO_SIZE;
+  return halves.slice(0, paired).reduce((a, h) => a + h, 0);
+}
+function productComboOff(p){ return p.comboOff != null ? p.comboOff : COMBO_DISCOUNT; }
 
 /* Descuento de la CUENTA (bienvenida o premio del pase) en la compra que se está armando.
    Compra N° = orders + 1 (si ya mandó un pedido hace menos de ORDER_GAP_MS cuenta como la misma:
@@ -7977,7 +7999,7 @@ function profileDiscount(items, profile){
    que es lo que ya descuenta el carrito al llevar 2) y las unidades que quedan. */
 function favExtrasHTML(p, units){
   const $ = n => '$' + n.toLocaleString('es-AR');
-  const two = p.price - COMBO_DISCOUNT / COMBO_SIZE;
+  const two = p.price - productComboOff(p) / COMBO_SIZE;
   return `<div class="p-fav-prices">${p.originalPrice ? `<span class="p-price-orig">${$(p.originalPrice)}</span>` : ''}
         <div class="p-fav-row"><b>1 x</b><span>${$(p.price)}</span></div>
         <div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div></div>
@@ -8002,7 +8024,7 @@ function renderModalPriceBox(p, oos){
   const $ = n => '$' + n.toLocaleString('es-AR');
   if(p.price == null) return '<div class="pb-top"><span class="modal-price-consult">Consultar precio</span></div>';
   const off = p.originalPrice ? Math.round((p.originalPrice - p.price) / p.originalPrice * 100) : 0;
-  const two = p.price - COMBO_DISCOUNT / COMBO_SIZE;
+  const two = p.price - productComboOff(p) / COMBO_SIZE;
   const combo = !oos && p.category !== 'apple' && p.category !== 'thc' && !p.clearance;
   return (off > 0 ? `<span class="pb-off">-${off}% OFF</span>` : '') +
     `<div class="pb-top">${p.originalPrice ? `<s>${$(p.originalPrice)}</s><span class="pb-ar">→</span>` : ''}<b>${$(p.price)}</b></div>` +
@@ -9172,6 +9194,7 @@ function openModal(index, presetFlavor, sourceEvent){
       : `<img src="${window.__MASCOT__}" alt="" style="width:60%;height:60%;object-fit:contain;">`;
     if(hasPhoto){
       const img = modalGlyph.querySelector('img');
+      if(p.modalScale) img.style.scale = p.modalScale; // fotos sin margen (ej. Summer) se ven más grandes que el resto
       const big = window.__PHOTO_BIG__(window.__PRODUCT_PHOTOS__[key]);
       const hi = new Image();
       hi.decoding = 'async';
@@ -9198,7 +9221,7 @@ function openModal(index, presetFlavor, sourceEvent){
   modalName.textContent = p.name;
   document.getElementById('modalPrice').innerHTML = renderModalPriceBox(p, oos);
   const shipNote = document.getElementById('modalShipNote');
-  shipNote.innerHTML = `🛵 Envío desde <b>${money(SHIP_FROM)}</b> según tu zona · <b>retiro gratis</b>`;
+  shipNote.innerHTML = `🛵 Envío desde <b>${money(SHIP_FROM)}</b> · Retiro <b>gratis</b>`;
   shipNote.classList.toggle('hidden', !!oos);
   // Debajo del nombre, sobre la foto: las pitadas bien grandes (lo primero que
   // mira el cliente). Solo un chip extra si está sin stock / liquidación / reserva.
@@ -9529,7 +9552,8 @@ function paintShipSummary(){
   if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>Tu pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
   rows.push(`<div class="fs-row"><span>🛵 Envío a ${selectedLocality.name}</span><b>${ship != null ? money(ship) : 'A coordinar'}</b></div>`);
   if(pendingOrderTotal != null && ship != null) rows.push(`<div class="fs-row fs-total"><span>Total con envío</span><b>${money(pendingOrderTotal + ship)}</b></div>`);
-  box.innerHTML = rows.join('') + '<p class="fs-pay">💵 El envío se paga aparte: <b>al recibir</b> o <b>junto con el pedido</b>, como te quede más cómodo.</p>';
+  box.innerHTML = rows.join('') + '<div class="fs-pay"><span class="fs-pay-t">💵 El envío lo pagás con:</span>' +
+    '<span class="fs-pay-opts"><b>Transferencia</b> o <b>efectivo</b></span></div>';
   box.classList.remove('hidden');
 }
 function selectLocality(name){
@@ -10185,7 +10209,7 @@ const FLAVOR_ADDED_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentC
 function addProductFlavorToCart(p, flavorName, btnEl, flashHtml){
   const fg = p.category === 'thc' && (p.flavors.find(f => f.name === flavorName) || {}).gen;
   if(fg) flavorName = flavorName + ' (' + fg + ')';
-  cart.push({product:p.name, flavor:flavorName, price:p.price, category:p.category, preorder:!!p.preorder, clearance:!!p.clearance});
+  cart.push({comboHalf: productComboOff(p) / COMBO_SIZE, product:p.name, flavor:flavorName, price:p.price, category:p.category, preorder:!!p.preorder, clearance:!!p.clearance});
   updateCartBadge();
   flashAddedState(btnEl, flashHtml);
 }
@@ -10389,7 +10413,9 @@ function renderCart(){
 
   cartItemsList.innerHTML = cart.map((item, idx)=>{
     const priceText = item.price ? '$' + item.price.toLocaleString('es-AR') : 'Consultar';
-    const photoKey = (CATALOG.find(p => p.name === item.product) || THC_PRODUCTS.find(p => p.name === item.product) || {}).photo;
+    // En el carrito va un solo vape (cartPhoto): la foto del Ice King con varios colores parecía que llevabas muchos.
+    const cartProd = CATALOG.find(p => p.name === item.product) || THC_PRODUCTS.find(p => p.name === item.product) || {};
+    const photoKey = cartProd.cartPhoto || cartProd.photo;
     const photoUrl = photoKey && window.__PRODUCT_PHOTOS__ && window.__PRODUCT_PHOTOS__[photoKey];
     return `
     <div class="cart-item">
@@ -10423,7 +10449,7 @@ function renderCart(){
     if(discount){
       cartItemsList.innerHTML += `
     <div class="cart-total-row cart-total-row--combo">
-      <span class="cart-total-label">🔥 Combo ${COMBO_SIZE} vapes${discount > COMBO_DISCOUNT ? ' (x' + discount / COMBO_DISCOUNT + ')' : ''}</span>
+      <span class="cart-total-label">🔥 Combo ${COMBO_SIZE} vapes${cartVapeCount(cart) >= COMBO_SIZE * 2 ? ' (x' + Math.floor(cartVapeCount(cart) / COMBO_SIZE) + ')' : ''}</span>
       <span class="cart-total-value">-$${discount.toLocaleString('es-AR')}</span>
     </div>`;
     }
@@ -10443,11 +10469,13 @@ function renderCart(){
   // One vape short of the next combo: tell them how much they'd save.
   const vapeCount = cartVapeCount(cart);
   const missing = COMBO_SIZE - vapeCount % COMBO_SIZE;
+  const lastVape = cart.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).slice(-1)[0];
+  const nudgeSave = lastVape ? comboHalf(lastVape) * COMBO_SIZE : COMBO_DISCOUNT;
   if(vapeCount > 0 && missing < COMBO_SIZE){
     cartItemsList.innerHTML += `
     <button class="cart-combo-nudge" type="button">
       <span class="cart-combo-nudge-icon" aria-hidden="true">🔥</span>
-      <span class="cart-combo-nudge-text">+${missing > 1 ? missing + ' vapes' : '1 vape'} y ahorrás <b>$${COMBO_DISCOUNT.toLocaleString('es-AR')}</b></span>
+      <span class="cart-combo-nudge-text">Sumá ${missing} más y ahorrá <b>$${nudgeSave.toLocaleString('es-AR')}</b></span>
       <svg class="cart-combo-nudge-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>`;
   }
@@ -11384,7 +11412,7 @@ function applyWholesaleOrderingState(){
 
 /* ================= CATALOG HINT + WHATSAPP TIP ================= */
 document.getElementById('catalogHint').innerHTML =
-  `Llevando ${COMBO_SIZE} vapes ahorrás <b>$${COMBO_DISCOUNT.toLocaleString('es-AR')}</b>`;
+  `Llevando ${COMBO_SIZE} vapes ahorrás hasta <b>$${COMBO_DISCOUNT.toLocaleString('es-AR')}</b>`;
 
 /* Phones have no hover, so the "¿Dudas? Escribinos" label also pops out by
    itself once per visit, a few seconds after the intro, then tucks away. */
