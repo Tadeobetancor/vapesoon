@@ -6619,6 +6619,122 @@ body{background:#02050b;}
   .modal-media.fav.has-real:not(.real-stock) .modal-media-frame > img{width:67cqw;}
   .modal-media.fav .fav-shine{width:67cqw;}
 }
+
+/* ===== 11/12 · Sección THC rediseñada: título grande, mini grilla, botón animado ===== */
+.thc-hero{text-align:center;margin:26px 0 4px;}
+.thc-hero-kicker{display:block;font:700 12px 'Poppins',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9fc6ee;}
+.thc-hero-title{font-family:'Bungee',cursive;font-size:62px;line-height:1;margin:6px 0 0;
+  background:linear-gradient(180deg,#fff 20%,#8fe3a8 60%,var(--green-thc));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(62,207,110,.35));}
+.thc-hero-leaf{font-size:34px;vertical-align:middle;-webkit-text-fill-color:initial;color:initial;display:inline-block;animation:thcLeaf 3.2s ease-in-out infinite;}
+@keyframes thcLeaf{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg) translateY(-3px)}}
+.thc-disclaimer{text-align:center;margin:16px 0 2px;font-size:11.5px;}
+.thc-carousel-wrap{margin:16px 0 0!important;}
+#thcArrowPrev,#thcArrowNext{display:none!important;}
+#thcCarousel{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;overflow:visible;scroll-snap-type:none;margin:0;padding:4px 0 6px;}
+#thcCarousel .carousel-spacer{display:none;}
+.thc-carousel .p-card{flex:none!important;min-width:0;}
+.thc-carousel .p-glyph{height:190px;margin-top:22px;}
+.thc-carousel .p-puffs{font-size:10px;padding:4px 9px;top:10px;right:10px;}
+.thc-carousel .p-glyph img{height:96%!important;max-height:96%!important;width:auto!important;max-width:100%!important;object-fit:contain;}
+.thc-carousel .p-name-row{flex-direction:column;align-items:flex-start;gap:2px;}
+/* Botón "Ver sabores": azul de la página, brillo que corre y hojitas/flores (u hongos) que suben */
+.p-cta--thc{position:relative;overflow:hidden;color:#fff!important;border:1px solid var(--btn-edge)!important;
+  background:linear-gradient(110deg,#2f7ddf,#4a94ec,#6f6cf0,#2f7ddf)!important;background-size:250% 100%!important;
+  animation:thcBtnFlow 5s linear infinite;box-shadow:0 4px 0 var(--btn-edge),0 12px 24px -10px rgba(47,125,223,.7)!important;}
+.p-card:active .p-cta--thc{box-shadow:0 1px 0 var(--btn-edge)!important;}
+@keyframes thcBtnFlow{to{background-position:-250% 0}}
+.p-cta--thc::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-120%);animation:thcBtnShine 3.2s ease-in-out infinite;}
+@keyframes thcBtnShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.p-cta--thc > span:not(.thc-fx), .p-cta--thc svg{position:relative;z-index:1;}
+.thc-fx{position:absolute;inset:0;pointer-events:none;}
+.thc-fx i{position:absolute;bottom:-14px;font-style:normal;font-size:12px;opacity:0;animation:thcFloat 3.6s ease-in infinite;}
+.thc-fx i:nth-child(1){left:12%;animation-delay:0s}
+.thc-fx i:nth-child(2){left:38%;animation-delay:.9s}
+.thc-fx i:nth-child(3){left:62%;animation-delay:1.8s}
+.thc-fx i:nth-child(4){left:84%;animation-delay:2.7s}
+@keyframes thcFloat{0%{transform:translateY(0) rotate(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-46px) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.p-cta--thc,.p-cta--thc::after,.thc-fx i,.thc-hero-leaf{animation:none!important}}
+
+/* ===== 11/12 · Recuadro del producto THC: oscuro transparente con láseres que caen ===== */
+#thcBack{display:none!important;}          /* un solo "Volver" (el de arriba a la derecha ya vuelve a la lista) */
+.thc-detail-media{background:rgba(3,8,22,.6)!important;border:1px solid rgba(140,190,255,.16)!important;
+  box-shadow:inset 0 0 50px rgba(0,0,0,.45),0 10px 30px -18px rgba(0,0,0,.8);min-height:300px;}
+.thc-detail-media > *:not(.thc-lasers){position:relative;z-index:1;}
+.thc-detail-media .thc-detail-watermark{position:absolute;z-index:2;}
+.thc-lasers{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.thc-lasers i{position:absolute;top:-40%;width:2px;height:38%;border-radius:2px;
+  background:linear-gradient(180deg,transparent,rgba(127,208,255,.15) 40%,rgba(160,225,255,.9) 92%,#fff);
+  box-shadow:0 0 8px rgba(127,208,255,.9),0 0 18px rgba(91,170,255,.6);
+  animation:thcLaser 2.8s cubic-bezier(.55,0,.85,.4) infinite;opacity:0;}
+.thc-lasers i:nth-child(1){left:12%;animation-delay:0s;}
+.thc-lasers i:nth-child(2){left:31%;animation-delay:1.3s;animation-duration:3.4s;}
+.thc-lasers i:nth-child(3){left:58%;animation-delay:.6s;animation-duration:2.4s;
+  background:linear-gradient(180deg,transparent,rgba(167,123,255,.15) 40%,rgba(200,170,255,.9) 92%,#fff);box-shadow:0 0 8px rgba(167,123,255,.9),0 0 18px rgba(167,123,255,.5);}
+.thc-lasers i:nth-child(4){left:76%;animation-delay:2s;animation-duration:3.1s;}
+.thc-lasers i:nth-child(5){left:90%;animation-delay:.9s;animation-duration:3.8s;height:26%;}
+@keyframes thcLaser{0%{transform:translateY(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(380%);opacity:0}}
+@media (prefers-reduced-motion: reduce){.thc-lasers{display:none}}
+
+/* ===== 11/12: detalle de THC (opción B) — escena de los videos + color de cada marca ===== */
+#modalSheet.is-thc{background:linear-gradient(180deg,var(--thc-b1,#13261b),var(--thc-b2,#0a140e))!important}
+#modalSheet.is-thc .modal-media-frame{background:var(--thc-scene) center/cover no-repeat!important;border:0!important;box-shadow:0 14px 40px rgba(0,0,0,.45)!important;aspect-ratio:.85;min-height:0!important;height:auto!important}
+#modalSheet.is-thc .modal-media-frame::before,#modalSheet.is-thc .modal-media-frame::after{display:none!important}
+#modalSheet.is-thc .modal-media-frame > img{opacity:0!important}
+#modalSheet.is-thc .modal-pbox{background:rgba(0,0,0,.28)!important;border-color:var(--thc-acc)!important}
+#modalSheet.is-thc .modal-pbox b{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+#modalSheet.is-thc .flavor-row{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}
+#modalSheet.is-thc .modal-puffs-big b{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+/* Botón grande "Ver info del producto" */
+.thc-info-btn{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:13px 16px;border-radius:16px;
+  border:1.5px solid var(--thc-acc,#3ecf6e);background:rgba(255,255,255,.08);color:#fff;font:700 15px 'Poppins',sans-serif;text-align:left;cursor:pointer;
+  box-shadow:0 0 0 0 var(--thc-acc);animation:thcInfoPulse 2.6s ease-in-out infinite}
+.thc-info-btn .tib-ic{font-size:22px;line-height:1}
+.thc-info-btn .tib-tx{flex:1;display:flex;flex-direction:column}
+.thc-info-btn .tib-tx small{font-weight:500;font-size:12px;opacity:.75}
+.thc-info-btn .tib-go{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--thc-acc,#3ecf6e);color:#1a0f0a}
+.thc-info-btn:active{transform:scale(.98)}
+@keyframes thcInfoPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 5px rgba(255,255,255,.07)}}
+@media (prefers-reduced-motion: reduce){.thc-info-btn{animation:none}}
+/* Cartel en el medio de la pantalla */
+.thc-pop{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,8,16,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.thc-pop.open{opacity:1;pointer-events:auto}
+.thc-pop-card{width:100%;max-width:400px;max-height:88vh;overflow:auto;border-radius:24px;padding:20px 18px 18px;color:#fff;
+  background:linear-gradient(180deg,var(--thc-b1,#13261b),var(--thc-b2,#0a140e));border:1.5px solid var(--thc-acc,#3ecf6e);box-shadow:0 24px 60px rgba(0,0,0,.55);
+  transform:scale(.92) translateY(10px);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.thc-pop.open .thc-pop-card{transform:none}
+.thc-pop-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.thc-pop-head img{width:58px;height:58px;border-radius:14px;object-fit:cover}
+.thc-pop-name{font:400 22px 'Bungee',cursive;line-height:1.1}
+.thc-pop-g{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--thc-acc,#3ecf6e);color:#1a0f0a;font:800 13px 'Poppins',sans-serif}
+.thc-pop-facts{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.thc-fact{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
+.thc-fact i{font-style:normal;font-size:36px;line-height:1}
+.thc-fact b{display:block;font:800 21px 'Poppins',sans-serif;line-height:1.2}
+.thc-fact span{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.thc-fact ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5;opacity:.9}
+.thc-fact li::before{content:'• ';opacity:.6}
+#modalSheet.is-thc .thc-18{margin-top:12px}
+/* Grilla/Deslizar escondido (11/12): queda siempre en grilla */
+.catalog-view-row{display:none!important}
+/* Lista THC: título grande y centrado, sin hoja */
+.thc-hero{margin:34px 0 8px!important;text-align:center}
+.thc-hero-kicker{font-size:14px!important;letter-spacing:5px!important}
+.thc-hero-title{font-size:104px!important;margin:4px 0 0!important;letter-spacing:2px}
+/* Tarjetas de la lista: "Ver sabores" pegado abajo, sin espacio sobrante */
+#thcCarousel .p-card{display:flex;flex-direction:column}
+#thcCarousel .p-cta{margin-top:auto}
+/* "Info del producto": otro color que el precio (blanco/neutro) */
+#modalSheet.is-thc .thc-info-btn{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.10)}
+#modalSheet.is-thc .thc-info-btn .tib-go{background:#fff;color:#14110f}
+.thc-promo-line{display:inline-block;margin:2px 0 8px;padding:4px 10px;border-radius:999px;background:var(--grad-hot);color:#fff;font:800 11.5px 'Poppins',sans-serif}
+.filter-chip--thc{grid-column:1/-1;justify-content:center;padding:12px!important;font-size:15px}
+/* mismo color de letra y fondo que los otros filtros */
+#filterThcBtn{color:var(--ink-dim);font-weight:600;background:linear-gradient(160deg, rgba(18,54,100,.9), rgba(11,38,74,.9));border-color:rgba(140,190,255,.14)}
+.thc-pop-desc{font-size:14px;line-height:1.55;opacity:.92;margin:0 0 12px}
+.thc-pop-18{font-size:12.5px;opacity:.8;margin:0 0 14px}
+.thc-pop-ok{width:100%;padding:13px;border:0;border-radius:14px;background:var(--thc-acc,#3ecf6e);color:#1a0f0a;font:800 15px 'Poppins',sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -6735,6 +6851,9 @@ body{background:#02050b;}
           </button>
           <button class="filter-chip" id="filterPriceBtn" aria-pressed="false">
             <span class="filter-chip-icon">🏷️</span><span class="filter-chip-label">Menor precio</span>
+          </button>
+          <button class="filter-chip filter-chip--thc" id="filterThcBtn" type="button">
+            <span class="filter-chip-icon">🌿</span><span class="filter-chip-label">Vaporizadores con THC</span>
           </button>
           <p class="peek-hint" id="catalogHint"></p>
         </div>
@@ -6904,6 +7023,14 @@ body{background:#02050b;}
 <div class="modal-smoke-transition" id="modalSmokeTransition"></div>
 
 <!-- PRODUCT MODAL -->
+<div class="thc-pop" id="thcPop" aria-hidden="true">
+  <div class="thc-pop-card" role="dialog" aria-modal="true" aria-labelledby="thcPopName">
+    <div class="thc-pop-head"><img id="thcPopImg" alt=""><div><div class="thc-pop-name" id="thcPopName"></div><span class="thc-pop-g" id="thcPopG"></span></div></div>
+    <div class="thc-pop-facts" id="thcPopFacts"></div>
+    <p class="thc-pop-18">🔞 Venta exclusiva para mayores de 18 años.</p>
+    <button class="thc-pop-ok" id="thcPopOk" type="button">Entendido</button>
+  </div>
+</div>
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-sheet" id="modalSheet">
     <button class="modal-close back-btn" id="modalClose" aria-label="Volver">
@@ -6941,6 +7068,11 @@ body{background:#02050b;}
 
         <div class="modal-pbox" id="modalPrice"></div>
         <p class="modal-ship-note" id="modalShipNote"></p>
+        <button class="thc-info-btn hidden" id="thcInfoBtn" type="button">
+          <span class="tib-ic">📋</span>
+          <span class="tib-tx">Info del producto<small>Gramos y sabores</small></span>
+          <span class="tib-go">Ver</span>
+        </button>
 
         <div class="modal-puffs" id="modalPuffs"></div>
 
@@ -7191,9 +7323,10 @@ body{background:#02050b;}
     </button>
 
     <div class="thc-step" id="thcListStep">
-      <div class="modal-eyebrow">Vapesoon</div>
-      <h2 class="modal-name">Vaporizadores con THC 🌿</h2>
-      <p class="thc-disclaimer">Venta exclusiva para mayores de 18 años.</p>
+      <div class="thc-hero">
+        <span class="thc-hero-kicker">Vaporizadores con</span>
+        <h2 class="thc-hero-title">THC</h2>
+      </div>
       <div class="thc-carousel-wrap">
         <button class="arrow prev" id="thcArrowPrev" aria-label="Anterior">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7203,6 +7336,7 @@ body{background:#02050b;}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
+      <p class="thc-disclaimer">🔞 Venta exclusiva para mayores de 18 años.</p>
     </div>
 
     <div class="thc-step hidden" id="thcDetailStep">
@@ -7555,6 +7689,10 @@ window.__PRODUCT_PHOTOS__ = {
   'blacksheep_ice': 'img/productos/sm/blacksheep_ice.webp?v=3',
   'v500': 'img/productos/sm/v500.webp?v=3',
   'phenom': 'img/productos/sm/phenom.webp?v=3',
+  'phenom_escena': 'img/productos/sm/phenom_escena.webp?v=2',
+  'dozo_escena': 'img/productos/sm/dozo_escena.webp?v=2',
+  'dozo_solo': 'img/productos/sm/dozo_solo.webp',
+  'dozo': 'img/productos/sm/dozo.webp',
   'shroomz': 'img/productos/sm/shroomz.webp?v=3',
   'airpods': 'img/productos/sm/airpods.webp?v=3',
   'cargador_apple': 'img/productos/sm/cargador_apple.webp?v=5',
@@ -7760,7 +7898,7 @@ const COMBO_DISCOUNT = 3000;
 // Vapes sumados desde las ofertas del checkout ya vienen con precio especial:
 // no cuentan para el combo (así el total del mensaje de WhatsApp no cambia).
 // Lo de liquidación tampoco cuenta: ya está rebajado.
-function cartVapeCount(items){ return items.filter(i => i.category !== 'apple' && i.price && !i.offer && !i.clearance).length; }
+function cartVapeCount(items){ return items.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).length; }
 function comboDiscount(items){ return Math.floor(cartVapeCount(items) / COMBO_SIZE) * COMBO_DISCOUNT; }
 
 /* Descuento de la CUENTA (bienvenida o premio del pase) en la compra que se está armando.
@@ -7786,7 +7924,7 @@ function profileDiscount(items, profile){
       return {pct:0, amount:0, hint: rem <= 0 ? `Con esta compra, la próxima tiene ${PASS_REWARDS[next]}% OFF`
         : `Con esta compra te ${rem === 1 ? 'falta' : 'faltan'} ${rem} para tu ${PASS_REWARDS[next]}% OFF`};
     }
-    const base = items.filter(i => i.category !== 'apple' && i.price && !i.offer && !i.clearance).reduce((a, i) => a + i.price, 0) - comboDiscount(items);
+    const base = items.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).reduce((a, i) => a + i.price, 0) - comboDiscount(items);
     const amount = Math.floor(Math.max(0, base) * pct / 100 / 100) * 100;
     if(amount <= 0) return null;
     return {pct, welcome, amount, label: welcome ? `Bienvenida ${pct}% OFF` : `Tu descuento ${pct}% OFF`};
@@ -7823,7 +7961,7 @@ function renderModalPriceBox(p, oos){
   if(p.price == null) return '<div class="pb-top"><span class="modal-price-consult">Consultar precio</span></div>';
   const off = p.originalPrice ? Math.round((p.originalPrice - p.price) / p.originalPrice * 100) : 0;
   const two = p.price - COMBO_DISCOUNT / COMBO_SIZE;
-  const combo = !oos && p.category !== 'apple' && !p.clearance;
+  const combo = !oos && p.category !== 'apple' && p.category !== 'thc' && !p.clearance;
   return (off > 0 ? `<span class="pb-off">-${off}% OFF</span>` : '') +
     `<div class="pb-top">${p.originalPrice ? `<s>${$(p.originalPrice)}</s><span class="pb-ar">→</span>` : ''}<b>${$(p.price)}</b></div>` +
     (combo ? `<div class="pb-bot">🔥 Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
@@ -7892,6 +8030,7 @@ function flavorAccent(name){
 /* ================= STATE ================= */
 let currentView = 'grid'; // must match the grid-mode class / active toggle button in the #catalog markup
 let activeProductIndex = null;
+let activeProduct = null; // el producto abierto (vape del CATALOG o vape de THC)
 let selectedFlavor = null;
 /* Timestamp for when the modal actually becomes clickable (see
    playSmokeBurst) — guards modalCta/modalAddCart the same way the flavor
@@ -8154,21 +8293,24 @@ function productCardHTML(p, i, badgeText, showPuffs){
 function thcCardHTML(p){
   return `
     <div class="p-card" data-key="${p.key}" style="--accent:${THC_ACCENT.main};--accent-fade:${THC_ACCENT.fade};--accent-shadow:${THC_ACCENT.shadow}">
-      <div class="p-badge p-badge--thc">🌿 THC</div>
+      ${p.originalPrice
+        ? `<div class="p-badge p-badge--promo">🔥 Lanzamiento -${Math.round((p.originalPrice - p.price) / p.originalPrice * 100)}%</div>`
+        : '<div class="p-badge p-badge--thc">🌿 THC</div>'}
       <div class="p-puffs">${p.grams.toUpperCase()}</div>
       <div class="p-glyph">${productGlyphHTML(p)}</div>
       <div class="p-name-row">
         <div class="p-name">${p.name}</div>
-        ${formatPrice(p.price, null)}
+        ${formatPrice(p.price, p.originalPrice)}
       </div>
       <div class="p-meta">
         <span>${p.flavors.length} sabores</span>
       </div>
       <div class="p-cta p-cta--thc">
+        <span class="thc-fx" aria-hidden="true">${(p.key === 'shroomz' ? ['🍄','✨','🍄','✨'] : ['🌿','🌸','🍃','🌼']).map(e => `<i>${e}</i>`).join('')}</span>
         <span>Ver sabores</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      ${flavorPeekHTML(p.name, 'Sabores', p.flavors)}
+      ${flavorPeekHTML(p.name, 'Sabores', p.flavors.map(f => f.name))}
     </div>`;
 }
 
@@ -8315,7 +8457,7 @@ function renderProducts(){
     const giveBadge = sortMode === null && !p.promo && !p.clearance && !p.preorder && !p.flagship && !popularBadgeGiven;
     if(giveBadge) popularBadgeGiven = true;
     return { html: productCardHTML(p, i, giveBadge ? 'Más pedido' : null, true) };
-  }).concat(thcOrdered.map(p => ({ html: thcCardHTML(p) }))); // THC vapes always last
+  }); // los vapes de THC van solo por el filtro "Vapes con THC" (11/12)
   const cardsHTML = entries.map(e => e.html).join('');
   const cardCount = entries.length;
 
@@ -8960,9 +9102,21 @@ const modalCtaText = document.getElementById('modalCtaText');
 const modalHint = document.getElementById('modalHint');
 
 function openModal(index, presetFlavor, sourceEvent){
-  activeProductIndex = index;
+  // index: posición en CATALOG, o directamente el objeto (los vapes de THC no están en CATALOG).
+  const p = typeof index === 'object' ? index : CATALOG[index];
+  activeProductIndex = typeof index === 'object' ? -1 : index;
+  activeProduct = p;
   selectedFlavor = null;
-  const p = CATALOG[index];
+  const isThc = p.category === 'thc';
+  const modalSheetEl = document.getElementById('modalSheet');
+  modalSheetEl.classList.toggle('is-thc', isThc);
+  if(isThc && p.theme){
+    modalSheetEl.style.setProperty('--thc-scene', `url('${window.__PHOTO_BIG__(window.__PRODUCT_PHOTOS__[p.scene])}')`);
+    modalSheetEl.style.setProperty('--thc-b1', p.theme.b1);
+    modalSheetEl.style.setProperty('--thc-b2', p.theme.b2);
+    modalSheetEl.style.setProperty('--thc-acc', p.theme.acc);
+  }
+  document.getElementById('thcInfoBtn').classList.toggle('hidden', !isThc);
 
   const variantWord = p.variantWord || 'sabor';
   const variantWordPlural = p.variantWordPlural || 'sabores';
@@ -9008,6 +9162,7 @@ function openModal(index, presetFlavor, sourceEvent){
   // mira el cliente). Solo un chip extra si está sin stock / liquidación / reserva.
   const chipTxt = oos ? 'Sin stock por el momento' : (p.clearance || p.preorder) ? modalEyebrow.textContent : '';
   modalHeadEl.querySelector('.modal-chips').innerHTML =
+    (isThc ? `<div class="modal-puffs-big modal-thc-big"><span class="mpb-ic">🌿</span><b>${p.gramsShort}</b><span class="mpb-lb">de THC</span></div>` : '') +
     (p.puffs != null ? `<div class="modal-puffs-big"><span class="mpb-ic">💨</span><b>${p.puffs.toLocaleString('es-AR')}</b><span class="mpb-lb">pitadas</span></div>` : '') +
     (chipTxt ? `<span class="modal-chip${oos ? ' is-oos' : ''}">${chipTxt}</span>` : '');
   const modalPuffsEl = document.getElementById('modalPuffs');
@@ -9026,7 +9181,7 @@ function openModal(index, presetFlavor, sourceEvent){
   const skipPicker = !oos && p.category === 'apple' && p.description;
   document.getElementById('flavorHead').classList.toggle('hidden', skipPicker);
   // "Traducir" sólo tiene sentido con sabores (no en Apple ni sin stock).
-  document.getElementById('trSwitch').classList.toggle('hidden', !!oos || p.category === 'apple');
+  document.getElementById('trSwitch').classList.toggle('hidden', !!oos || p.category === 'apple' || isThc);
   flavorGrid.classList.remove('tr-anim');
   applyFlavorTranslation(false);
   document.getElementById('flavorLegend').classList.toggle('hidden', skipPicker || oos);
@@ -9036,6 +9191,8 @@ function openModal(index, presetFlavor, sourceEvent){
   modalInfoToggle.classList.add('hidden');
   modalDescription.classList.toggle('hidden', !skipPicker);
   modalInfoToggle.classList.remove('open');
+  // THC: descripción plegada con su botón "Descripción".
+
   modalActions.classList.toggle('hidden', !skipPicker);
   modalHint.classList.toggle('hidden', !skipPicker);
 
@@ -9051,7 +9208,7 @@ function openModal(index, presetFlavor, sourceEvent){
       : p.clearance ? `<div class="flavor-note flavor-note--clearance">🔥 <span><b>Precio de liquidación.</b> Son las últimas unidades que nos quedan: cuando se terminan, no vuelven a este precio.</span></div>`
       : p.preorder ? `<div class="flavor-note flavor-note--preorder">📦 <span><b>Llega ${PREORDER_ETA}.</b> Reservalo ahora y te lo guardamos: te avisamos por WhatsApp apenas llegue para coordinar la entrega.</span></div>`
       : '';
-    const infoNote = !oos && p.note ? `<div class="flavor-note flavor-note--info">${p.note}</div>` : '';
+    const infoNote = !isThc && !oos && p.note ? `<div class="flavor-note flavor-note--info">${p.note}</div>` : '';
     flavorGrid.innerHTML = oos
       ? `<div class="flavor-empty">😔 Sin stock por el momento. Escribinos por WhatsApp para avisarte cuando vuelva a estar disponible.</div>`
       : infoNote + stateNote + p.flavors.map(f=>{
@@ -9063,7 +9220,7 @@ function openModal(index, presetFlavor, sourceEvent){
           <div class="flavor-row-main">
             <span class="flavor-dot" style="background:${c}"></span>
             <span class="flavor-text">
-              ${p.category === 'apple' ? `<span class="flavor-name">${f.name}</span>` : flavorNameHTML(f.name)}
+              ${p.category === 'apple' || isThc ? `<span class="flavor-name">${f.name}</span>` : flavorNameHTML(f.name)}
               <span class="flavor-stock"><span class="stock-dot" style="background:${dot}"></span>${stockText}</span>
             </span>
           </div>
@@ -9075,7 +9232,7 @@ function openModal(index, presetFlavor, sourceEvent){
             </button>
           </div>
         </div>`;
-      }).join('');
+      }).join('') + (isThc ? `<div class="flavor-note flavor-note--info thc-18">🔞 Venta exclusiva para mayores de 18 años.</div>` : '');
 
     flavorGrid.querySelectorAll('.flavor-row').forEach(row=>{
       const flavorName = row.dataset.flavor;
@@ -9105,7 +9262,7 @@ function openModal(index, presetFlavor, sourceEvent){
       });
     });
 
-    renderFruitFilter(p, !oos && p.category !== 'apple');
+    renderFruitFilter(p, !oos && p.category !== 'apple' && !isThc);
     fitFlavorNames();
     if(presetFlavor){
       const target = [...flavorGrid.querySelectorAll('.flavor-row')].find(r=>r.dataset.flavor===presetFlavor);
@@ -9163,7 +9320,7 @@ function playSmokeBurst(){
 
 function updateCta(){
   const addCartBtn = document.getElementById('modalAddCart');
-  const p = activeProductIndex!==null ? CATALOG[activeProductIndex] : null;
+  const p = activeProductIndex!==null ? activeProduct : null;
   if(p && isOutOfStock(p)){
     modalCta.classList.remove('ready');
     modalCtaText.textContent = 'Sin stock por el momento';
@@ -9216,7 +9373,7 @@ document.addEventListener('click', (e)=>{
 modalCta.addEventListener('click', ()=>{
   if(Date.now() - modalOpenedAt < 400) return;
   if(!selectedFlavor || activeProductIndex===null) return;
-  buyProductDirect(CATALOG[activeProductIndex], selectedFlavor);
+  buyProductDirect(activeProduct, selectedFlavor);
 });
 
 /* Builds and opens the WhatsApp checkout message for a product + chosen
@@ -9731,12 +9888,30 @@ const THC_PRODUCTS = [
   {
     key:'phenom',
     name:'Phenom',
-    price:65000,
+    price:75000,
     photo:'phenom',
-    outOfStock:true,
+    category:'thc', gramsShort:'6g', scene:'phenom_escena',
+    theme:{b1:'#0f2a1c', b2:'#08140e', acc:'#ffb347'},
+    facts:[['🌿','6 gramos','de THC'], ['🧪','Blend premium','THC-A + THC-M'], ['🔋','Recargable','por USB-C'], ['🍬','3 sabores','intensos']],
     grams:'6g (6000mg)',
     description:'Viene precargado con 6 gramos de un blend premium de THC-A y THC-M, combinados para potenciarse entre sí: un efecto potente, parejo y duradero, con sabor intenso de la primera a la última pitada. Descartable y recargable por USB-C, así lo aprovechás hasta el final. Rinde muchísimo: calidad y duración en un solo equipo.',
-    flavors:['Ice Cream Cake 🍰']
+    // 11/12: stock Green Crack 3 · Ice Cream Cake 6 · Pink Lemonade 2
+    flavors:[{name:'Green Crack 🍏', stock:3}, {name:'Ice Cream Cake 🍰', stock:6}, {name:'Pink Lemonade 🍋', stock:2}]
+  },
+  {
+    key:'dozo',
+    name:'Dozo',
+    // 11/12: promo de lanzamiento. El precio final sigue siendo $69.000 (lo pidió el dueño);
+    // $79.000 es solo el precio tachado de referencia → -13%.
+    price:69000, originalPrice:79000,
+    photo:'dozo_solo', // solo el vape, sin la caja (recortado de dozo.webp)
+    category:'thc', gramsShort:'2,5g', scene:'dozo_escena',
+    theme:{b1:'#3a1f1a', b2:'#1c1012', acc:'#ff9a76'},
+    facts:[['🌿','2,5 gramos','de THC'], ['🍬','Sabores dulces','tipo caramelos'], ['👖','Compacto','entra en el bolsillo'], ['🎯','Ideal','para arrancar']],
+    grams:'2,5g (2500mg)',
+    description:'2,5 gramos de THC con sabores dulces e intensos, inspirados en tus caramelos favoritos. Compacto y discreto: entra en cualquier bolsillo y lo llevás a todos lados. Ideal para arrancar o para tener siempre a mano, con sabor de la primera a la última pitada.',
+    // 11/12: stock Rainbow Ropes 1 · Sour Headbandz 1 · Watermelon Skittlez 2
+    flavors:[{name:'Rainbow Ropes 🌈', stock:1}, {name:'Sour Headbandz 🍬', stock:1}, {name:'Watermelon Skittlez 🍉', stock:2}]
   },
   {
     key:'shroomz',
@@ -9745,9 +9920,11 @@ const THC_PRODUCTS = [
     photo:'shroomz',
     photoScale:1.15,
     outOfStock:true,
+    category:'thc', gramsShort:'8g',
+    facts:[['🌿','8 gramos','Live Resin de THC'], ['🍄','Con hongos','blend único'], ['🔋','Recargable','por USB-C'], ['🎚️','3 efectos','Indica · Sativa · Híbrida']],
     grams:'8g (8000mg)',
     description:'Viví una experiencia de otro nivel: 8 gramos de Live Resin de THC de primera calidad combinados con un blend único de hongos mágicos. Sabor real, efecto intenso y una sensación distinta a cualquier otro vape. Recargable por USB-C y disponible en Indica, Sativa e Híbrida para que elijas tu efecto: relajarte, activarte o el punto justo entre los dos.',
-    flavors:['Pineapple Express 🍍 (Hybrid)', 'Watermelon 🍉 (Indica)']
+    flavors:[{name:'Pineapple Express 🍍 (Hybrid)', stock:0}, {name:'Watermelon 🍉 (Indica)', stock:0}]
   }
 ];
 // THC vapes show up in a random order, shuffled once per page load so the
@@ -9787,16 +9964,23 @@ function renderThcCarousel(){
       <div class="p-glyph">${productGlyphHTML(p)}</div>
       <div class="p-name-row">
         <div class="p-name">${p.name}</div>
-        ${formatPrice(p.price, null)}
+        ${formatPrice(p.price, p.originalPrice)}
       </div>
+
       <div class="p-cta p-cta--thc">
+        <span class="thc-fx" aria-hidden="true">${(p.key === 'shroomz' ? ['🍄','✨','🍄','✨'] : ['🌿','🌸','🍃','🌼']).map(e => `<i>${e}</i>`).join('')}</span>
         <span>Ver sabores</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </div>`).join('') + '<div class="carousel-spacer" aria-hidden="true"></div>';
 
   thcCarousel.querySelectorAll('.p-card').forEach(card=>{
-    card.addEventListener('click', ()=> openThcDetail(card.dataset.key));
+    card.addEventListener('click', ()=>{
+      const tp = THC_PRODUCTS.find(x => x.key === card.dataset.key);
+      if(!tp) return;
+      closeThcModal();
+      openModal(tp);
+    });
   });
 }
 
@@ -9804,6 +9988,9 @@ function renderThcCarousel(){
    the dedicated THC modal straight at the detail step, skipping its list. */
 let thcOpenedDirect = false; // detail opened straight from a catalog card (no list step behind it)
 function openThcProductDirect(key){
+  // 11/12: los vapes de THC se compran igual que los descartables (mismo detalle, carrito y envío).
+  const tp = THC_PRODUCTS.find(x => x.key === key);
+  if(tp){ openModal(tp); return; }
   thcOpenedDirect = true;
   thcOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -9816,7 +10003,8 @@ function openThcDetail(key){
   thcActiveProduct = p;
   thcSelectedFlavor = null;
 
-  document.getElementById('thcDetailMedia').innerHTML = productGlyphHTML(p) +
+  document.getElementById('thcDetailMedia').innerHTML =
+    '<span class="thc-lasers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' + productGlyphHTML(p) +
     `<img class="thc-detail-watermark" src="${brandLogoImg ? brandLogoImg.src : ''}" alt="" aria-hidden="true">`;
   document.getElementById('thcDetailName').textContent = p.name;
   document.getElementById('thcDetailPrice').textContent = '$' + p.price.toLocaleString('es-AR');
@@ -9826,7 +10014,7 @@ function openThcDetail(key){
   thcInfoToggle.classList.remove('open');
 
   const flavorsEl = document.getElementById('thcDetailFlavors');
-  flavorsEl.innerHTML = p.flavors.map(f => `
+  flavorsEl.innerHTML = p.flavors.map(f => f.name || f).map(f => `
     <button class="flavor-pill" data-flavor="${f}">
       <span class="flavor-dot" style="background:var(--green-thc)"></span>
       <span class="flavor-name">${f}</span>
@@ -9895,7 +10083,8 @@ function closeThcModal(){
   thcOverlay.classList.remove('open');
   document.body.style.overflow = '';
 }
-// El filtro "Vapes c/THC" se sacó mientras no haya stock; openThcModal queda para cuando vuelva.
+// 11/12: vuelve el filtro "Vapes con THC": abre la lista de THC; cada vape abre el detalle común.
+document.getElementById('filterThcBtn').addEventListener('click', openThcModal);
 // "Volver": from a product opened via the THC list it returns to that list;
 // otherwise it closes back to the catalog.
 document.getElementById('thcClose').addEventListener('click', ()=>{
@@ -9908,6 +10097,30 @@ document.getElementById('thcClose').addEventListener('click', ()=>{
   closeThcModal();
 });
 thcOverlay.addEventListener('click', (e)=>{ if(e.target === thcOverlay) closeThcModal(); });
+
+/* Cartel "Info del producto" de los vapes de THC: en el medio de la pantalla, con datos en cuadritos. */
+const thcPop = document.getElementById('thcPop');
+function openThcInfo(){
+  const p = activeProduct;
+  if(!p || p.category !== 'thc') return;
+  thcPop.style.setProperty('--thc-b1', p.theme ? p.theme.b1 : '');
+  thcPop.style.setProperty('--thc-b2', p.theme ? p.theme.b2 : '');
+  thcPop.style.setProperty('--thc-acc', p.theme ? p.theme.acc : '');
+  document.getElementById('thcPopImg').src = window.__PRODUCT_PHOTOS__[p.scene || p.photo] || '';
+  document.getElementById('thcPopName').textContent = p.name;
+  document.getElementById('thcPopG').textContent = '🌿 ' + p.gramsShort + ' de THC';
+  // Solo lo esencial: gramos y sabores, grande y fácil de leer.
+  const flavorList = p.flavors.filter(f => f.stock > 0).map(f => `<li>${f.name}</li>`).join('');
+  document.getElementById('thcPopFacts').innerHTML =
+    `<div class="thc-fact"><i>🌿</i><div><b>${p.gramsShort} de THC</b><span>Cantidad que trae el vape</span></div></div>` +
+    `<div class="thc-fact"><i>🍬</i><div><b>${p.flavors.filter(f => f.stock > 0).length} sabores</b><ul>${flavorList}</ul></div></div>`;
+  thcPop.classList.add('open');
+  thcPop.setAttribute('aria-hidden', 'false');
+}
+function closeThcInfo(){ thcPop.classList.remove('open'); thcPop.setAttribute('aria-hidden', 'true'); }
+document.getElementById('thcInfoBtn').addEventListener('click', openThcInfo);
+document.getElementById('thcPopOk').addEventListener('click', closeThcInfo);
+thcPop.addEventListener('click', (e)=>{ if(e.target === thcPop) closeThcInfo(); });
 
 /* ================= CART ================= */
 let cart = [];
@@ -9932,8 +10145,8 @@ function addProductFlavorToCart(p, flavorName, btnEl, flashHtml){
 modalAddCart.addEventListener('click', ()=>{
   if(Date.now() - modalOpenedAt < 400) return;
   if(!selectedFlavor || activeProductIndex===null) return;
-  addProductFlavorToCart(CATALOG[activeProductIndex], selectedFlavor, modalAddCart);
-  addedAndBack(CATALOG[activeProductIndex], selectedFlavor);
+  addProductFlavorToCart(activeProduct, selectedFlavor, modalAddCart);
+  addedAndBack(activeProduct, selectedFlavor);
 });
 
 /* ---- "Sumar" → vuelve al catálogo: la foto vuela al carrito y aparece la
@@ -10129,7 +10342,7 @@ function renderCart(){
 
   cartItemsList.innerHTML = cart.map((item, idx)=>{
     const priceText = item.price ? '$' + item.price.toLocaleString('es-AR') : 'Consultar';
-    const photoKey = (CATALOG.find(p => p.name === item.product) || {}).photo;
+    const photoKey = (CATALOG.find(p => p.name === item.product) || THC_PRODUCTS.find(p => p.name === item.product) || {}).photo;
     const photoUrl = photoKey && window.__PRODUCT_PHOTOS__ && window.__PRODUCT_PHOTOS__[photoKey];
     return `
     <div class="cart-item">
@@ -11174,7 +11387,7 @@ modalMediaArrow.addEventListener('click', (e)=>{
 });
 modalReal.addEventListener('click', (e)=>{
   e.stopPropagation();
-  if(activeProductIndex !== null) openRealPhoto(CATALOG[activeProductIndex]);
+  if(activeProductIndex !== null) openRealPhoto(activeProduct);
 });
 // Swipe the photo sideways to switch between the product and the real photo.
 let mediaSwipe = null;
