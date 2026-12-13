@@ -134,3 +134,7 @@
 ### [funcional] Emojis en todos los sabores (menta 🌿, el hielo no es filtro) y vape siempre por encima de los puffs — index.html
 - Técnico: 🌿 entra en FRUIT_EMOJIS, FRUIT_WORDS (mint/menthol/wintergreen) y FRUITS (filtro "Menta"); los sabores de menta del CATALOG cambian ❄️ por 🌿 (el ❄️ sigue solo como agregado de "Ice/Frost", nunca filtro). Arreglo: "pineapple" ya no suma 🍎. Boost Mix con los emojis de cada mitad al lado de su mitad. `.p-glyph{z-index:2}`: el hover con transform armaba una capa en 0 y el vape pasaba por debajo del cartel de puffs (prueba con mouse: antes 8/8 tarjetas mal, ahora 0/8).
 - En simple: ningún sabor queda sin emoji, las mentas tienen 🌿 y se pueden filtrar, y el vape nunca más se mete por debajo del "40K PUFFS".
+
+### [precios] Promos nuevas: LUMA 40K y EBCREATE primeras; precios según costo S12923 — index.html
+- Técnico: LUMA 40K $24.900 (tachado $27.000) y EBCREATE $19.900 (tachado $23.500) con `promo:true`, primeras en HOME_ORDER. V500 sin promo a $30.000; Boost Mix $28.000; Blacksheep 55K $29.000 (así ninguno pierde con combo + pase 20%). Summer y TE30K sin promo (mismo precio, sin tachado; el TE30K sigue `icy`).
+- En simple: arriba de todo están las 2 ofertas nuevas, y los precios del resto quedan para no perder plata aunque el cliente use todos los descuentos.

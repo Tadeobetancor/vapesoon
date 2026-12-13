@@ -7834,7 +7834,8 @@ const CATALOG = [
   ]},
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
-  {name:'ELFBAR SUMMER', price:29500, originalPrice:32000, promo:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, flavors:[
+  // 13/12: sin promo (mismo precio, sin tachado).
+  {name:'ELFBAR SUMMER', price:29500, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, flavors:[
     {name:'Neon Twist 🍋🍊❄️', stock:2}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
@@ -7851,7 +7852,8 @@ const CATALOG = [
   // Costo USD 10 → $16.600
   // OFERTA (06/12): $22.900, tachado de referencia $28.600 (-20%). Costo (10 + 0,50) × 1660 = $17.430:
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
-  {name:'ELFBAR TE30K', price:22900, originalPrice:28600, promo:true, promoOrder:0, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
+  // 13/12: sin promo (mismo precio, sin tachado); sigue con el brillo helado.
+  {name:'ELFBAR TE30K', price:22900, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:1},
     {name:'Pineapple Mango 🍍🥭', stock:1},
     {name:'Bubbaloo Tutti Frutti 🍭', stock:1}
@@ -7866,8 +7868,8 @@ const CATALOG = [
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
   // 11/12: agotado (se vendieron Pineapple Ice y Mango Ice).
   // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
-  // Precio $27.000 (el último que tuvo). Venta normal (13/12).
-  {name:'LUMA 40K', price:27000, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, reel:'DeSItt6KCpc', flavors:[
+  // 13/12 PROMO: $24.900, tachado $27.000 (-8%). Ganancia $6.640; peor caso (combo -$1.500 + pase 20%) = $18.720 → +$460.
+  {name:'LUMA 40K', price:24900, originalPrice:27000, promo:true, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},{name:'Blue Mint 🫐🌿', stock:1},
     {name:'Cherry Ice 🍒❄️', stock:1},{name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
     {name:'Mango Ice 🥭❄️', stock:1},{name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
@@ -7876,21 +7878,23 @@ const CATALOG = [
   ]},
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   // 12/12: agotado (se vendió Golden Berry).
-  // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). Venta normal (13/12).
-  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.900, tachado $23.500 (-15%).
+  // Ganancia $9.525; peor caso (combo -$1.500 + pase 20%) = $14.720 → +$4.345.
+  {name:'EBCREATE BC PRO', price:19900, originalPrice:23500, promo:true, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐', stock:2},{name:'Black Mint 🌿', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1},
     {name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Sour Fcuking Fab 🍋', stock:1},{name:'Strawberry Blend 🍓', stock:5},{name:'Strawberry Raspberry Frost 🍓❄️', stock:3},
     {name:'Toasted Pineapple 🍍', stock:1},{name:'Triple Berry 🫐🍓', stock:2},{name:'Tropical Baja 🍍🥭', stock:1},
     {name:'Watermelon Peach Frost 🍉🍑❄️', stock:4},{name:'Winter Mint 🌿', stock:1}
   ]},
-  // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). Venta normal (13/12).
-  {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', modalScale:0.8, flavors:[
+  // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). Sin promo, $30.000: peor caso $22.800 → +$390.
+  {name:'IGNITE V500', price:30000, puffs:50000, photo:'v500', modalScale:0.8, flavors:[
     {name:'Cool Menthol 🌿', stock:1},{name:'Green Apple Peach Kiwi 🍏🍑🥝', stock:2},{name:'Watermelon Mix 🍉', stock:2}
   ]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   // 13/12: entra con S12923 (en la cotización figura como "IGNITE VMIX 40K NEW"; costo USD 12 + 0,50 → $20.750).
-  {name:'IGNITE BOOST MIX', price:27000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
+  // 13/12: $28.000 (antes $27.000): peor caso $21.200 → +$450.
+  {name:'IGNITE BOOST MIX', price:28000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
     {name:'Banana Cherry 🍌🍒 + Grape Ice 🍇', stock:1},{name:'Kiwi Passion Guava Ice 🥝 + Strawberry Ice 🍓', stock:2},
     {name:'Pineapple 🍍 + Coconut 🥥', stock:1},{name:'Strawberry Grape Ice 🍓🍇 + Kiwi Watermelon Ice 🥝🍉', stock:3},
@@ -7909,8 +7913,8 @@ const CATALOG = [
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
      + ~$9.250 de margen → $30.000; en oferta a $28.000 (tachado $35.000, -20%). */
-  // 13/12: entra con S12923 (costo USD 12,50 + 0,50 → $21.580). Venta normal (13/12).
-  {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
+  // 13/12: entra con S12923 (costo USD 12,50 + 0,50 → $21.580). $29.000: peor caso $22.000 → +$420.
+  {name:'BLACKSHEEP 55K', price:29000, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
     {name:'Aloe Grape 🍇', stock:2},{name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Blueberry Watermelon 🫐🍉', stock:4},
     {name:'Cool Mint 🌿', stock:2},{name:'Miami Mint 🌿', stock:1},{name:'Mixed Berry 🫐🍓', stock:1},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:1}
@@ -7951,7 +7955,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'ELFBAR ICE KING', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'LUMA 40K', 'IGNITE V400 ICE', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'EBCREATE BC PRO', 'LUMA 20K', 'ELFBAR SWEET KING', 'MIBO 35K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
+  'LUMA 40K', 'EBCREATE BC PRO', 'ELFBAR ICE KING', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'IGNITE V400 ICE', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'LUMA 20K', 'ELFBAR SWEET KING', 'MIBO 35K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
