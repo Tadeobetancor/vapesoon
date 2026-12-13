@@ -7871,8 +7871,8 @@ const CATALOG = [
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
   // 11/12: agotado (se vendieron Pineapple Ice y Mango Ice).
   // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
-  // 13/12 PROMO: $24.500, tachado $27.000 (-9%). Ganancia $6.240; peor caso (combo -$1.500 + pase 20%) = $18.400 → +$140.
-  {name:'LUMA 40K', price:24500, originalPrice:27000, promo:true, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, reel:'DeSItt6KCpc', flavors:[
+  // 14/12: sale de promo, $27.000. Ganancia $8.740; peor caso (combo -$1.500 + pase 20%) = $20.400 → +$2.140.
+  {name:'LUMA 40K', price:27000, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},{name:'Blue Mint 🫐🌿', stock:1},
     {name:'Cherry Ice 🍒❄️', stock:1},{name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
     {name:'Mango Ice 🥭❄️', stock:1},{name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
@@ -7896,8 +7896,9 @@ const CATALOG = [
   ]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   // 13/12: entra con S12923 (en la cotización figura como "IGNITE VMIX 40K NEW"; costo USD 12 + 0,50 → $20.750).
-  // 13/12: $28.500 (antes $27.000): peor caso $21.600 → +$850.
-  {name:'IGNITE BOOST MIX', price:28500, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
+  // 14/12 PROMO: $26.000, tachado $28.500 (-9%), SIN combo de 2 (comboOff:0): con el combo perdería.
+  // Ganancia $5.250; peor caso (pase 20%) = $20.800 → +$50.
+  {name:'IGNITE BOOST MIX', price:26000, originalPrice:28500, promo:true, comboOff:0, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
     {name:'Banana Cherry 🍌🍒 + Grape Ice 🍇', stock:1},{name:'Kiwi Passion Guava Ice 🥝 + Strawberry Ice 🍓', stock:2},
     {name:'Pineapple 🍍 + Coconut 🥥', stock:1},{name:'Strawberry Grape Ice 🍓🍇 + Kiwi Watermelon Ice 🥝🍉', stock:3},
@@ -7955,11 +7956,11 @@ const CATALOG = [
     ]}
 ];
 
-/* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
-   esta lista va después; lo de liquidación siempre al final. */
-const HOME_ORDER = [
-  'ELFBAR ICE KING', 'LUMA 40K', 'EBCREATE BC PRO', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'IGNITE V400 ICE', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'LUMA 20K', 'ELFBAR SWEET KING', 'MIBO 35K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
-];
+/* Orden por defecto del catálogo (14/12): arriba el "Más pedido" (`popular`, hoy el Ice King,
+   tarjeta ancha); después los que tienen MÁS sabores con stock, bajando hasta los que tienen menos
+   (empate: más unidades primero). Lo de liquidación siempre al final. */
+function availFlavors(p){ return p.flavors.filter(f => f.stock > 0).length; }
+function availUnits(p){ return p.flavors.reduce((a, f) => a + (f.stock > 0 ? f.stock : 0), 0); }
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
    que no figuran acá (p.ej. sin stock suficiente para tener un lugar fijo)
@@ -8069,7 +8070,7 @@ function renderModalPriceBox(p, oos){
   if(p.price == null) return '<div class="pb-top"><span class="modal-price-consult">Consultar precio</span></div>';
   const off = p.originalPrice ? Math.round((p.originalPrice - p.price) / p.originalPrice * 100) : 0;
   const two = p.price - productComboOff(p) / COMBO_SIZE;
-  const combo = !oos && p.category !== 'apple' && p.category !== 'thc' && !p.clearance;
+  const combo = !oos && p.category !== 'apple' && p.category !== 'thc' && !p.clearance && productComboOff(p) > 0;
   return (off > 0 ? `<span class="pb-off">-${off}% OFF</span>` : '') +
     `<div class="pb-top">${p.originalPrice ? `<s>${$(p.originalPrice)}</s><span class="pb-ar">→</span>` : ''}<b>${$(p.price)}</b></div>` +
     (combo ? `<div class="pb-bot">🔥 Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
@@ -8327,6 +8328,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
   // Halo helado que respira + gotitas sobre la foto (.p-card--icy): desde el 13/12 lo llevan
   // TODOS los vapes en promo (`promo:true`, no Apple); `icy:true` lo fuerza en uno que no esté en promo.
   const icy = !oos && (!!p.icy || (!!p.promo && p.category !== 'apple'));
+  // 14/12: las promos llevan solo el halo; las burbujitas/destellos (.p-frost) solo con `icy:true`.
   const acc = clearance ? CLEARANCE_ACCENT : promo ? PROMO_ACCENT : ACCENTS[i % ACCENTS.length];
   const variantWordPlural = p.variantWordPlural || 'sabores';
   const units = totalStock(p);
@@ -8372,7 +8374,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
     <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${!oos && p.popular ? ' p-card--fav' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
       ${oos ? '<div class="p-badge p-badge--oos">Sin stock</div>' : (promo || flagship || preorder) ? '' : (badgeText ? `<div class="p-badge${badgeText === 'Más pedido' ? ' p-badge--popular' : ''}">${badgeText}</div>` : '')}
       ${promo ? '<span class="p-shine" aria-hidden="true"></span>' : ''}
-      ${icy ? '<span class="p-frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></span>' : ''}
+      ${icy && p.icy ? '<span class="p-frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></span>' : ''}
       ${showPuffs && p.puffs != null ? `<div class="p-puffs">${formatPuffs(p.puffs)}${realChip}</div>` : ''}
       <div class="p-glyph">${glyphTags}${productGlyphHTML(p)}${realHTML}</div>
       <div class="p-name-row">
@@ -8531,14 +8533,8 @@ function renderProducts(){
   // how many flavors they have available, most first. An explicit sort ("Más
   // pitadas"/"Más vendidos") is the customer's own choice, so it isn't overridden.
   // `pinFirst`: va primero después de las ofertas (ej. Elfbar Trio).
-  // HOME_ORDER fija el orden de arriba; lo que no figura ahí va después
-  // (ofertas, pinFirst, flagship, resto) y la liquidación queda al final.
-  const defaultRank = p => {
-    if(p.clearance) return 1000;
-    const i = HOME_ORDER.indexOf(p.name);
-    if(i !== -1) return i;
-    return 100 + (p.promo ? (p.promoOrder || 0) - 10 : p.pinFirst ? 0 : p.flagship ? 1 : 2);
-  };
+  // 14/12: "Más pedido" primero, liquidación al final y el resto por sabores disponibles (ver availFlavors).
+  const defaultRank = p => p.clearance ? 2 : p.popular ? 0 : 1;
   const inStockVapeIndices = vapeIndices.filter(i => !isOutOfStock(CATALOG[i])).sort((a, b) => {
     const pa = CATALOG[a], pb = CATALOG[b];
     if(sortMode === 'puffs') return (pb.puffs||0) - (pa.puffs||0);
@@ -8548,7 +8544,7 @@ function renderProducts(){
       return ra === rb ? 0 : ra - rb; // models not in the ranking (Infinity) keep their order, last
     }
     if(sortMode === null){
-      return (defaultRank(pa) - defaultRank(pb)) || (pb.flavors.length - pa.flavors.length);
+      return (defaultRank(pa) - defaultRank(pb)) || (availFlavors(pb) - availFlavors(pa)) || (availUnits(pb) - availUnits(pa));
     }
     return 0;
   });
@@ -10515,7 +10511,8 @@ function renderCart(){
   const vapeCount = cartVapeCount(cart);
   const missing = COMBO_SIZE - vapeCount % COMBO_SIZE;
   const lastVape = cart.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).slice(-1)[0];
-  const nudgeSave = lastVape ? comboHalf(lastVape) * COMBO_SIZE : COMBO_DISCOUNT;
+  // Si el último no tiene combo (comboOff:0, ej. Boost Mix en promo), lo que se ahorra es la mitad del otro vape.
+  const nudgeSave = lastVape && comboHalf(lastVape) > 0 ? comboHalf(lastVape) * COMBO_SIZE : COMBO_DISCOUNT / COMBO_SIZE;
   if(vapeCount > 0 && missing < COMBO_SIZE){
     cartItemsList.innerHTML += `
     <button class="cart-combo-nudge" type="button">
