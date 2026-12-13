@@ -154,3 +154,7 @@
 ### [precios/orden] Boost Mix en promo (sin combo), LUMA 40K a precio normal, promos sin burbujitas y catálogo por cantidad de sabores — index.html
 - Técnico: Boost Mix $26.000 (tachado $28.500, -9%) con `comboOff:0` (con combo perdería: costo $20.750); el detalle oculta "Llevando 2" si el combo del modelo es 0 y el aviso del carrito no dice "ahorrá $0". LUMA 40K $27.000 sin promo. `.p-frost` (gotitas/destellos) solo con `icy:true`: las promos quedan con el halo. Se elimina HOME_ORDER: orden por defecto = `popular` (Ice King) primero, después más sabores con stock (`availFlavors`), empate por unidades, liquidación al final.
 - En simple: arriba el Ice King y después los vapes con más sabores; las ofertas brillan sin burbujas; el Boost Mix pasa a estar en oferta y la LUMA vuelve a su precio.
+
+### [precios/orden] Promos primero (Ice King → Boost Mix → EBCREATE), después por sabores; Boost Mix $27.000 y LUMA 40K $26.000 — index.html
+- Técnico: `defaultRank` = promo → `promoOrder` (Ice King 1, Boost Mix 2, EBCREATE 3), resto 100 ordenado por `availFlavors`/`availUnits`, liquidación 1000. Boost Mix $27.000 (tachado $28.500, -5%) con combo propio `comboOff:1000` (2 × $26.500; peor caso +$450). LUMA 40K $26.000 sin promo (peor caso +$1.340).
+- En simple: arriba de todo las 3 ofertas en ese orden, y debajo los vapes de más sabores a menos.
