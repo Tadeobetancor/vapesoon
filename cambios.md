@@ -146,3 +146,7 @@
 ### [precios] Precios redondos (terminados en 000 o 500, por el pago en efectivo) — index.html
 - Técnico: Ice King/Summer/Sweet King $28.500 (Ice King 2 × $27.500), V400 $27.500, Boost Mix $28.500, V500 y Blacksheep 55K $30.000, TE30K y Mibo $24.000, promos LUMA 40K $24.500 y EBCREATE $19.500. Ninguno pierde con combo + pase 20% (Ice King queda justo en $0).
 - En simple: todos los precios se pueden pagar en efectivo sin vueltos raros.
+
+### [estética] Foto nueva del V400 Ice, brillo helado en las promos e Ice King primero — index.html, img/productos/v400.webp
+- Técnico: foto de `fotos/ignite-ice.png` recortada solo al vape (sin el logo de otra tienda del original), fondo quitado (flood fill desde los bordes + contorno relleno), exportada a 1000px y 480px de alto con el mismo aire que la anterior; `?v=4`, `photoScale` 0.92 y `modalScale` 0.95 para que quede parejo con V500 y Boost Mix. El halo helado (`.p-card--icy`) ahora sale solo en todo vape con `promo:true` (no Apple); el TE30K pierde `icy` y queda normal. HOME_ORDER: Ice King primero (tarjeta ancha arriba de todo), después LUMA 40K y EBCREATE.
+- En simple: el V400 tiene foto nueva plateada, las ofertas brillan como hielo y el Ice King vuelve a estar arriba de todo.

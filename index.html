@@ -7734,7 +7734,7 @@ window.__PRODUCT_PHOTOS__ = {
   'bc': 'img/productos/sm/bc.webp?v=3',
   'v300': 'img/productos/sm/v300.webp?v=3',
   'v400_ultra_slim': 'img/productos/sm/v400_ultra_slim.webp?v=2',
-  'v400': 'img/productos/sm/v400.webp?v=3',
+  'v400': 'img/productos/sm/v400.webp?v=4',
   'vmix': 'img/productos/sm/vmix.webp?v=3',
   'ice_king': 'img/productos/sm/ice_king.webp?v=4',
   'ice_king_colores': 'img/productos/sm/ice_king_colores.webp?v=1',
@@ -7854,8 +7854,8 @@ const CATALOG = [
   // Costo USD 10 → $16.600
   // OFERTA (06/12): $22.900, tachado de referencia $28.600 (-20%). Costo (10 + 0,50) × 1660 = $17.430:
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
-  // 13/12: sin promo (mismo precio, sin tachado); sigue con el brillo helado.
-  {name:'ELFBAR TE30K', price:24000, icy:true, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
+  // 13/12: sin promo y sin brillo helado: tarjeta normal.
+  {name:'ELFBAR TE30K', price:24000, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
     {name:'Peach Mango Watermelon 🍑🥭🍉', stock:1},
     {name:'Pineapple Mango 🍍🥭', stock:1},
     {name:'Bubbaloo Tutti Frutti 🍭', stock:1}
@@ -7909,7 +7909,7 @@ const CATALOG = [
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
   // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). Venta normal (13/12).
-  {name:'IGNITE V400 ICE', price:27500, puffs:40000, photo:'v400', photoScale:1.08, modalScale:1.12, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:27500, puffs:40000, photo:'v400', photoScale:0.92, modalScale:0.95, realPhoto:'v400', flavors:[
     {name:'Strawberry Apple Water 🍓🍏', stock:3},{name:'Strawberry Watermelon 🍓🍉', stock:3}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
@@ -7958,7 +7958,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'LUMA 40K', 'EBCREATE BC PRO', 'ELFBAR ICE KING', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'IGNITE V400 ICE', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'LUMA 20K', 'ELFBAR SWEET KING', 'MIBO 35K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
+  'ELFBAR ICE KING', 'LUMA 40K', 'EBCREATE BC PRO', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'IGNITE V400 ICE', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'LUMA 20K', 'ELFBAR SWEET KING', 'MIBO 35K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
@@ -8324,8 +8324,9 @@ function productCardHTML(p, i, badgeText, showPuffs){
   // happens to land on (see the `flagship` flag in CATALOG and the skip for
   // it in renderProducts' badge assignment).
   const flagship = !oos && !!p.flagship;
-  // `icy:true` en CATALOG: halo helado que respira + gotitas sobre la foto (.p-card--icy).
-  const icy = !oos && !!p.icy;
+  // Halo helado que respira + gotitas sobre la foto (.p-card--icy): desde el 13/12 lo llevan
+  // TODOS los vapes en promo (`promo:true`, no Apple); `icy:true` lo fuerza en uno que no esté en promo.
+  const icy = !oos && (!!p.icy || (!!p.promo && p.category !== 'apple'));
   const acc = clearance ? CLEARANCE_ACCENT : promo ? PROMO_ACCENT : ACCENTS[i % ACCENTS.length];
   const variantWordPlural = p.variantWordPlural || 'sabores';
   const units = totalStock(p);
