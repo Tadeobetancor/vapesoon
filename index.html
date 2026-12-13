@@ -7814,7 +7814,8 @@ const CLEARANCE_ACCENT = {main:'#a39bff', fade:'rgba(130,116,255,.30)', shadow:'
      es lo que viene en camino. Cuando llegue la mercadería, sacale el
      `preorder:true` al modelo y queda como stock normal.
 */
-const PREORDER_ETA = 'la semana que viene';
+// 13/12: cotización S12923 (89 vapes) llega el lunes 14/12 → todo en reserva hasta que llegue.
+const PREORDER_ETA = 'el lunes 14/12';
 
 const CATALOG = [
   // 07/12: llegó stock. PRIMERO del inicio, con etiqueta "Más pedido" (popular) y oferta:
@@ -7861,10 +7862,29 @@ const CATALOG = [
   // PROMO (03/12): primera del inicio. $19.500 con tachado de referencia -15%. Peor caso
   // (combo -$1.500 por vape + pase 20%) = $14.400 → sigue sin pérdida.
   // 11/12: agotado (se vendieron Pineapple Ice y Mango Ice).
+  // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
+  // Precio $27.000 (el último que tuvo). RESERVA hasta el 14/12.
+  {name:'LUMA 40K', price:27000, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, reel:'DeSItt6KCpc', preorder:true, flavors:[
+    {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},
+    {name:'Cherry Ice 🍒❄️', stock:1},{name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
+    {name:'Mango Ice 🥭❄️', stock:1},{name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
+    {name:'Sour Mango Pineapple 🥭🍍🍋', stock:1},{name:'Sour Strawberry Ice 🍓🍋❄️', stock:2},
+    {name:'Strawberry Ice 🍓❄️', stock:5},{name:'Watermelon Ice 🍉❄️', stock:5}
+  ]},
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   // 12/12: agotado (se vendió Golden Berry).
-  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', outOfStock:true, flavors:[]},
-  {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', outOfStock:true, flavors:[]},
+  // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). RESERVA hasta el 14/12.
+  {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', realPhoto:'ebcreate', preorder:true, flavors:[
+    {name:'Aurora Berries 🫐', stock:2},{name:'Black Mint ❄️', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1},
+    {name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
+    {name:'Sour Fcuking Fab 🍋', stock:1},{name:'Strawberry Blend 🍓', stock:5},{name:'Strawberry Raspberry Frost 🍓❄️', stock:3},
+    {name:'Toasted Pineapple 🍍', stock:1},{name:'Triple Berry 🫐🍓', stock:2},{name:'Tropical Baja 🍍🥭', stock:1},
+    {name:'Watermelon Peach Frost 🍉🍑❄️', stock:4},{name:'Winter Mint ❄️', stock:1}
+  ]},
+  // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). RESERVA hasta el 14/12.
+  {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', preorder:true, flavors:[
+    {name:'Cool Menthol ❄️', stock:1},{name:'Green Apple Peach Kiwi 🍏🍑🥝', stock:2},{name:'Watermelon Mix 🍉', stock:2}
+  ]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   {name:'IGNITE BOOST MIX', price:27000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', outOfStock:true, flavors:[]},
@@ -7872,12 +7892,20 @@ const CATALOG = [
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
-  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:1.08, realPhoto:'v400', outOfStock:true, flavors:[]},
+  // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). RESERVA hasta el 14/12.
+  {name:'IGNITE V400 ICE', price:27000, puffs:40000, photo:'v400', photoScale:1.08, realPhoto:'v400', preorder:true, flavors:[
+    {name:'Icy Strawberry Apple Water 🍓🍏❄️', stock:3},{name:'Icy Strawberry Watermelon 🍓🍉❄️', stock:3}
+  ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
      + ~$9.250 de margen → $30.000; en oferta a $28.000 (tachado $35.000, -20%). */
-  {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', realPhoto:'blacksheep_55k', outOfStock:true, flavors:[]},
+  // 13/12: entra con S12923 (costo USD 12,50 + 0,50 → $21.580). RESERVA hasta el 14/12.
+  {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', realPhoto:'blacksheep_55k', preorder:true, flavors:[
+    {name:'Aloe Grape 🍇', stock:2},{name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Blueberry Watermelon 🫐🍉', stock:4},
+    {name:'Cool Mint ❄️', stock:2},{name:'Miami Mint ❄️', stock:1},{name:'Mixed Berry 🫐🍓', stock:1},
+    {name:'Sour Apple Ice 🍏🍋❄️', stock:1}
+  ]},
   {name:'BLACKSHEEP 40K', price:29000, puffs:40000, photo:'blacksheep', outOfStock:true, flavors:[]},
   {name:'BLACKSHEEP ICE 40K', price:29000, puffs:40000, photo:'blacksheep_ice', outOfStock:true, flavors:[]},
   {name:'NIKBAR 10K', price:19000, puffs:10000, photo:'nikbar10', photoScale:1.18, outOfStock:true, flavors:[]},
@@ -7888,7 +7916,14 @@ const CATALOG = [
      + $10.000 de margen = $21.620 → redondeado a $22.000. */
   {name:'LOST MARY MT20000', price:17500, originalPrice:22000, clearance:true, puffs:20000, photo:'lost_mary_mt20000', outOfStock:true, flavors:[]},
   {name:'NIKBAR 30K', price:22500, puffs:30000, photo:'nikbar30', outOfStock:true, flavors:[]},
-  {name:'IGNITE VMIX', price:28000, puffs:40000, photo:'vmix', reel:'DYNEbu7Kt5Y', outOfStock:true, flavors:[]},
+  // 13/12: entra con S12923 (costo USD 12 + 0,50 → $20.750). RESERVA hasta el 14/12.
+  {name:'IGNITE VMIX', price:28000, puffs:40000, photo:'vmix', reel:'DYNEbu7Kt5Y', preorder:true,
+    note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
+    {name:'Banana Cherry + Grape Ice 🍌🍒🍇', stock:1},{name:'Kiwi Passion Guava Ice + Strawberry Ice 🥝🍓', stock:2},
+    {name:'Pineapple + Coconut 🍍🥥', stock:1},{name:'Strawberry Grape Ice + Kiwi Watermelon Ice 🍓🍇🥝🍉', stock:3},
+    {name:'Strawberry Kiwi Ice + Grape Kiwi Ice 🍓🥝🍇', stock:3},{name:'Triple Berry Ice + Grape Ice 🫐🍇', stock:1},
+    {name:'Watermelon Ice + Grape Ice 🍉🍇', stock:3}
+  ]},
   {name:'HOOKALIT', price:24000, puffs:40000, photo:'hookalit', outOfStock:true, flavors:[]},
   /* APPLE: precio final = `price`; tachado (`originalPrice`) = precio de lista anterior.
      07/12: bajados ~15% porque no se vendían (antes $26.000 / $29.000 / $16.000). `realPhoto` + `stockPhoto:true` = segunda foto deslizable (PNG sin fondo), sin el
@@ -7914,7 +7949,7 @@ const CATALOG = [
 /* Orden por defecto del catálogo (de arriba hacia abajo). Lo que no esté en
    esta lista va después; lo de liquidación siempre al final. */
 const HOME_ORDER = [
-  'ELFBAR ICE KING', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'LUMA 20K', 'IGNITE V400 ICE', 'ELFBAR SWEET KING', 'MIBO 35K', 'EBCREATE BC PRO', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
+  'ELFBAR ICE KING', 'ELFBAR TE30K', 'ELFBAR SUMMER', 'LUMA 40K', 'IGNITE V400 ICE', 'IGNITE V500', 'IGNITE VMIX', 'BLACKSHEEP 55K', 'EBCREATE BC PRO', 'LUMA 20K', 'ELFBAR SWEET KING', 'MIBO 35K', 'IGNITE BOOST MIX', 'IGNITE ICE ULTRA SLIM', 'ELFBAR TRIO', 'ELFBAR BC'
 ];
 
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
@@ -7922,7 +7957,7 @@ const HOME_ORDER = [
    quedan relegados al final de ese orden. */
 const POPULARITY_ORDER = [
   'ELFBAR SWEET KING', 'ELFBAR ICE KING', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'BLVK JUST JUICE',
-  'ELFBAR DUKE', 'LUMA', 'BLACKSHEEP 40K', 'EBCREATE BC PRO', 'IGNITE ICE ULTRA SLIM',
+  'ELFBAR DUKE', 'LUMA 40K', 'BLACKSHEEP 40K', 'EBCREATE BC PRO', 'IGNITE ICE ULTRA SLIM',
   'IGNITE VMIX', 'IGNITE V400 ICE', 'BLACKSHEEP ICE 40K', 'ELFBAR BC', 'IGNITE V150',
   'ELFBAR TRIO', 'IGNITE V300 ULTRA SLIM', 'NIKBAR 10K'
 ];

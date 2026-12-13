@@ -122,3 +122,7 @@
 ### [estética] Foto nueva del TE30K (azul con gotitas) — img/productos/elfbar_te30k.webp
 - Técnico: recorte del vape de la derecha de `fotos/elfbar te30k.webp` con cv2.grabCut + máscara rellenada; la esquina inferior izquierda (tapada por un arándano) se reconstruyó copiando la franja inferior del mismo cuerpo, y la boquilla con umbral propio para conservar el filo de luz. Exportado a 1000px y 480px de alto (webp con transparencia), `?v=3` en `__PRODUCT_PHOTOS__`. Se mantiene `photoScale:0.85`. Fotos anteriores respaldadas fuera del proyecto.
 - En simple: el TE30K ahora se ve azul, con gotitas, igual que la publicidad que te gustó, y combina con el brillo helado.
+
+### [stock] Cotización S12923: 89 vapes en reserva (llegan el lunes 14/12) — index.html
+- Técnico: `preorder:true` + sabores/stock en EBCREATE BC PRO (28), IGNITE V500 (5), IGNITE V400 ICE (6), BLACKSHEEP 55K (13), IGNITE VMIX (14, con nota "2 sabores en 1") y modelo nuevo LUMA 40K (23, $27.000, foto `dinner_lady_luma`). `PREORDER_ETA = 'el lunes 14/12'`. HOME_ORDER: los nuevos van después de Ice King, TE30K y Summer.
+- En simple: lo que llega mañana ya se puede reservar desde la página. Cuando llegue, se saca `preorder:true` y queda como stock normal.
