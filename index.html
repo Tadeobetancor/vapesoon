@@ -1943,7 +1943,10 @@ main{position:relative;z-index:1;}
 }
 .fz-item:last-child{border-bottom:none;}
 .fz-item:hover, .fz-item:active{background:rgba(91,170,255,.1);}
-.fz-item-name{font-size:13.5px;color:var(--white-glove);}
+.fz-item-name{font-size:13.5px;color:var(--white-glove);min-width:0;}
+.fz-item-partido{display:block;margin-top:1px;font-size:10.5px;color:var(--ink-dim);}
+.fz-item--custom{justify-content:flex-start;text-align:left;}
+.fz-item--custom .fz-item-name{color:var(--blue-bright);font-weight:600;}
 .fz-item-badge{flex:none;font-size:9px;font-weight:700;letter-spacing:.2px;padding:3px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap;}
 .fz-item-badge.same-day{background:rgba(62,207,110,.16);color:var(--green-thc);}
 .fz-item-badge.next-day{background:rgba(91,170,255,.16);color:var(--blue-bright);}
@@ -9514,6 +9517,47 @@ const DELIVERY_ZONES = [
   {region:'La Plata / Gran La Plata', localities:['La Plata','Berisso','Ensenada']},
   {region:'CABA', localities:['Agronomía','Almagro','Balvanera','Barracas','Belgrano','Boedo','Caballito','Chacarita','Coghlan','Colegiales','Constitución','Flores','Floresta','La Boca','La Paternal','Liniers','Mataderos','Monte Castro','Monserrat','Nueva Pompeya','Núñez','Palermo','Parque Avellaneda','Parque Chacabuco','Parque Chas','Parque Patricios','Puerto Madero','Recoleta','Retiro','Saavedra','San Cristóbal','San Nicolás','San Telmo','Vélez Sarsfield','Versalles','Villa Crespo','Villa del Parque','Villa Devoto','Villa General Mitre','Villa Lugano','Villa Luro','Villa Ortúzar','Villa Pueyrredón','Villa Real','Villa Riachuelo','Villa Santa Rita','Villa Soldati','Villa Urquiza']},
 ];
+/* 14/12: LOCALIDADES de cada partido (Ramos Mejía, Castelar, Caseros...). La clave es un nombre que
+   ya está en DELIVERY_ZONES: cada localidad hereda su región, su costo de envío y si es "en el día".
+   En la lista se muestra el nombre de la localidad con el partido chiquito abajo.
+   Si un nombre aparece en dos partidos (Canning, Gerli...) va una sola vez. */
+const LOCALITY_PARENT_LIST = {
+  // Zona Oeste
+  'Villa Tesei':['Villa Santos Tesei'],
+  'William Morris':['William C. Morris'],
+  'Morón':['Castelar','Haedo','El Palomar','Villa Sarmiento'],
+  'Ituzaingó':['Villa Udaondo','Parque Leloir'],
+  'Merlo':['San Antonio de Padua','Parque San Martín','Libertad','Mariano Acosta','Pontevedra','Agustín Ferrari'],
+  'Moreno':['Paso del Rey','La Reja','Francisco Álvarez','Trujui','Cuartel V'],
+  'La Matanza':['Ramos Mejía','Lomas del Mirador','Villa Luzuriaga','La Tablada','Tapiales','Aldo Bonzi','Villa Madero','Ciudad Madero','Isidro Casanova','Rafael Castillo','Gregorio de Laferrere','Laferrere','González Catán','Ciudad Evita','Virrey del Pino','20 de Junio'],
+  'Tres de Febrero':['Caseros','Ciudadela','Santos Lugares','Sáenz Peña','Martín Coronado','Ciudad Jardín Lomas del Palomar','Villa Bosch','Loma Hermosa','Pablo Podestá','Churruca','El Libertador','José Ingenieros','Once de Septiembre','Villa Raffo'],
+  'Rodríguez':['General Rodríguez'],
+  'Luján':['Open Door','Torres','Jáuregui'],
+  // Zona Norte
+  'General San Martín':['San Martín','Villa Ballester','José León Suárez','San Andrés','Villa Lynch','Billinghurst','Villa Maipú','Chilavert'],
+  'Vicente López':['Olivos','Florida','Florida Oeste','Munro','Villa Martelli','Carapachay','La Lucila','Villa Adelina'],
+  'San Isidro':['Martínez','Acassuso','Beccar','Boulogne','Boulogne Sur Mer'],
+  'San Fernando':['Victoria','Virreyes'],
+  'Tigre':['Don Torcuato','General Pacheco','El Talar','Benavídez','Rincón de Milberg','Troncos del Talar','Ricardo Rojas','Dique Luján'],
+  'Malvinas Argentinas':['Grand Bourg','Los Polvorines','Pablo Nogués','Tortuguitas','Ingeniero Adolfo Sourdeaux','Villa de Mayo','Tierras Altas'],
+  'José C. Paz':['Sol y Verde'],
+  'San Miguel':['Muñiz','Santa María'],
+  'Pilar':['Presidente Derqui','Manzanares','Fátima','La Lonja','Manuel Alberti','Pilar Centro'],
+  'Escobar':['Belén de Escobar','Ingeniero Maschwitz','Matheu','Loma Verde'],
+  // Zona Sur
+  'Avellaneda':['Dock Sud','Sarandí','Wilde','Villa Domínico','Gerli','Piñeyro','Crucecita'],
+  'Lanús':['Lanús Este','Lanús Oeste','Remedios de Escalada','Valentín Alsina','Monte Chingolo','Villa Caraza'],
+  'Lomas de Zamora':['Banfield','Temperley','Turdera','Llavallol','Ingeniero Budge','Villa Fiorito','Villa Centenario'],
+  'Quilmes':['Bernal','Don Bosco','Ezpeleta','San Francisco Solano','Quilmes Oeste'],
+  'Berazategui':['Hudson','Ranelagh','Plátanos','Sourigues','Juan María Gutiérrez','El Pato'],
+  'Florencio Varela':['Bosques','Zeballos','Villa Vatteone','Ingeniero Allan'],
+  'Almirante Brown':['Adrogué','Burzaco','Rafael Calzada','Claypole','José Mármol','Longchamps','Glew','San José','Ministro Rivadavia'],
+  'Esteban Echeverría':['Monte Grande','Luis Guillón','El Jagüel','9 de Abril','Canning'],
+  'Ezeiza':['Tristán Suárez','Carlos Spegazzini','La Unión'],
+  // Gran La Plata
+  'La Plata':['City Bell','Gonnet','Villa Elisa','Tolosa','Los Hornos','Ringuelet','Gorina','Abasto','Melchor Romero'],
+};
+const LOCALITY_PARENT = {};   // localidad (normalizada) -> nombre de DELIVERY_ZONES
 const SAME_DAY_LOCALITIES = ['Hurlingham','Villa Tesei','Morón','Tres de Febrero','José C. Paz','San Miguel','Bella Vista','William Morris'];
 
 /* ---- 11/12: COSTO DE ENVÍO por localidad. Cerca de casa va en Uber moto
@@ -9528,7 +9572,10 @@ const SHIP_CORDON = {
   3:['Escobar','Garín','Maschwitz','Del Viso','Villa Rosa','Derqui','Pilar','Zárate','Campana','Marcos Paz','Rodríguez','Luján','Cañuelas','Alejandro Korn','San Vicente','Guernica','Presidente Perón','La Plata','Berisso','Ensenada'],
 };
 const SHIP_FROM = Math.min(...Object.values(SHIP_NEAR));
+function localityParent(name){ return LOCALITY_PARENT[normalize(name)] || null; }
 function shippingPrice(name){
+  const parent = localityParent(name);
+  if(parent) return shippingPrice(parent);
   const n = normalize(name);
   for(const [k, v] of Object.entries(SHIP_NEAR)) if(normalize(k) === n) return v;
   const caba = DELIVERY_ZONES.find(z => z.region === 'CABA');
@@ -9539,11 +9586,27 @@ function shippingPrice(name){
 let pendingOrderTotal = null; // total del pedido (sin envío) para mostrar "Total con envío"
 // Lista completa en orden alfabético (sin importar acentos: "Núñez" va con la N).
 const LOCALITY_INDEX = DELIVERY_ZONES
-  .flatMap(z => z.localities.map(name => ({name, region:z.region})))
-  .sort((a, b) => a.name.localeCompare(b.name, 'es', {sensitivity:'base'}));
+  .flatMap(z => z.localities.map(name => ({name, region:z.region, partido:null})));
+(() => {
+  const seen = new Set(LOCALITY_INDEX.map(l => normalize(l.name)));
+  for(const [parent, list] of Object.entries(LOCALITY_PARENT_LIST)){
+    const zone = DELIVERY_ZONES.find(z => z.localities.includes(parent));
+    list.forEach(name => {
+      const n = normalize(name);
+      if(seen.has(n)) return;
+      seen.add(n);
+      LOCALITY_PARENT[n] = parent;
+      LOCALITY_INDEX.push({name, region: zone ? zone.region : '', partido: parent});
+    });
+  }
+  LOCALITY_INDEX.sort((a, b) => a.name.localeCompare(b.name, 'es', {sensitivity:'base'}));
+})();
 function isSameDayLocality(name){
+  const parent = localityParent(name);
+  if(parent) return isSameDayLocality(parent);
   return SAME_DAY_LOCALITIES.some(l => normalize(l) === normalize(name));
 }
+function escapeAttr(t){ return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 let selectedLocality = null; // {name, sameDay} — sólo se completa eligiendo una sugerencia de la lista
 const fulfillZoneInput = document.getElementById('fulfillZoneInput');
@@ -9556,30 +9619,33 @@ function renderZoneSuggestions(query){
   // elegir sin tipear, tipear filtra al toque (el "acortador" pedido).
   // Las que EMPIEZAN con lo tipeado van primero (y entre ellas, alfabético);
   // las que sólo contienen la letra en el medio quedan después.
+  // 14/12: también busca por partido ("matanza" trae Ramos Mejía, San Justo...), después de las del nombre.
   const results = q
-    ? LOCALITY_INDEX.filter(l => normalize(l.name).includes(q)).sort((a, b) => {
+    ? LOCALITY_INDEX.filter(l => normalize(l.name).includes(q) || (l.partido && normalize(l.partido).includes(q))).sort((a, b) => {
         const an = normalize(a.name), bn = normalize(b.name);
-        const aStarts = an.startsWith(q) ? 0 : 1;
-        const bStarts = bn.startsWith(q) ? 0 : 1;
-        return aStarts !== bStarts ? aStarts - bStarts : an.localeCompare(bn, 'es');
+        const rank = n => n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2;
+        return (rank(an) - rank(bn)) || an.localeCompare(bn, 'es');
       })
     : LOCALITY_INDEX;
-
-  if(results.length === 0){
-    fulfillZoneSuggestions.innerHTML = '<div class="fz-empty">No encontramos esa localidad</div>';
-  } else {
-    fulfillZoneSuggestions.innerHTML = results.map(l=>{
-      const sameDay = isSameDayLocality(l.name);
-      return `
-      <div class="fz-item" data-name="${l.name}">
-        <span class="fz-item-name">${l.name}</span>
-        <span class="fz-item-badge ${sameDay ? 'same-day' : 'next-day'}">${(p => p ? money(p) + ' · ' : '')(shippingPrice(l.name))}${sameDay ? 'En el día' : '24hs'}</span>
-      </div>`;
-    }).join('');
-    fulfillZoneSuggestions.querySelectorAll('.fz-item').forEach(item=>{
-      item.addEventListener('click', ()=> selectLocality(item.dataset.name));
-    });
-  }
+  const typed = query.trim();
+  // Nunca trabar el pedido: si lo que escribió no está tal cual en la lista, se puede usar igual
+  // (envío a coordinar por WhatsApp).
+  const exact = typed && results.some(l => normalize(l.name) === q);
+  const custom = typed && !exact
+    ? `<div class="fz-item fz-item--custom" data-name="${escapeAttr(typed)}" data-custom="1">
+        <span class="fz-item-name">📍 Usar “${escapeAttr(typed)}”<small class="fz-item-partido">${results.length ? '¿No está en la lista? ' : ''}El envío lo coordinamos por WhatsApp</small></span>
+      </div>` : '';
+  fulfillZoneSuggestions.innerHTML = results.map(l=>{
+    const sameDay = isSameDayLocality(l.name);
+    return `
+    <div class="fz-item" data-name="${escapeAttr(l.name)}">
+      <span class="fz-item-name">${l.name}${l.partido ? `<small class="fz-item-partido">${l.partido}</small>` : ''}</span>
+      <span class="fz-item-badge ${sameDay ? 'same-day' : 'next-day'}">${(p => p ? money(p) + ' · ' : '')(shippingPrice(l.name))}${sameDay ? 'En el día' : '24hs'}</span>
+    </div>`;
+  }).join('') + custom;
+  fulfillZoneSuggestions.querySelectorAll('.fz-item').forEach(item=>{
+    item.addEventListener('click', ()=> selectLocality(item.dataset.name, !!item.dataset.custom));
+  });
   fulfillZoneSuggestions.classList.add('open');
 }
 
@@ -9597,9 +9663,12 @@ function paintShipSummary(){
     '<span class="fs-pay-opts"><b>Transferencia</b> o <b>efectivo</b></span></div>';
   box.classList.remove('hidden');
 }
-function selectLocality(name){
-  const sameDay = isSameDayLocality(name);
-  selectedLocality = {name, sameDay, ship: shippingPrice(name)};
+function selectLocality(name, custom){
+  // Si lo escrito coincide con una de la lista (sin importar acentos), se usa esa.
+  const known = LOCALITY_INDEX.find(l => normalize(l.name) === normalize(name));
+  if(known){ name = known.name; custom = false; } else custom = true;   // fuera de la lista: envío a coordinar
+  const sameDay = !custom && isSameDayLocality(name);
+  selectedLocality = {name, sameDay, custom: !!custom, partido: known ? known.partido : null, ship: custom ? null : shippingPrice(name)};
   paintShipSummary();
   fulfillZoneInput.value = name;
   // after the hint reset below
@@ -9612,6 +9681,9 @@ function selectLocality(name){
     // Todo el pedido es reserva: no tiene sentido prometer "en el día".
     fulfillZoneNote.classList.add('next-day');
     fulfillZoneNote.textContent = `📦 Es una reserva: te lo enviamos apenas llegue (${PREORDER_ETA}).`;
+  } else if(custom){
+    fulfillZoneNote.classList.add('next-day');
+    fulfillZoneNote.textContent = `📍 Anotamos ${name}: te confirmamos el día y el costo del envío por WhatsApp.`;
   } else if(sameDay){
     fulfillZoneNote.classList.add('same-day');
     fulfillZoneNote.textContent = `✅ En ${name} entregamos en el día.`;
@@ -9953,6 +10025,8 @@ fulfillAddressInput.addEventListener('input', ()=>{
 });
 fulfillAddressOk.addEventListener('click', ()=>{
   const address = fulfillAddressInput.value.trim();
+  // 14/12: si escribió la localidad pero no tocó ninguna opción, se usa lo escrito (no se traba).
+  if(!selectedLocality && fulfillZoneInput.value.trim()) selectLocality(fulfillZoneInput.value.trim(), true);
   if(!selectedLocality){
     fulfillAddressHint.textContent = 'Elegí tu localidad de la lista para continuar';
     fulfillAddressHint.classList.add('error');
@@ -9965,13 +10039,15 @@ fulfillAddressOk.addEventListener('click', ()=>{
     fulfillAddressInput.focus();
     return;
   }
-  const deliveryNote = selectedLocality.sameDay ? 'envío en el día' : 'envío al día siguiente, 17 a 22hs';
+  const deliveryNote = selectedLocality.custom ? 'fuera de la lista: coordinar día y envío'
+    : selectedLocality.sameDay ? 'envío en el día' : 'envío al día siguiente, 17 a 22hs';
+  const localityText = stripEmoji(selectedLocality.name) + (selectedLocality.partido ? `, ${selectedLocality.partido}` : '');
   rememberDeliveryAddress(selectedLocality.name, stripEmoji(address));
   const ship = selectedLocality.ship;
   const shipLines = ship != null
     ? `\n*Envío:* ${money(ship)} (lo pago al recibir o junto con el pedido)` + (pendingOrderTotal != null ? `\n*Total con envío:* ${money(pendingOrderTotal + ship)}` : '')
     : `\n*Envío:* a coordinar`;
-  sendWhatsAppOrder(`\n\n*Modalidad:* Envío a domicilio\n*Localidad:* ${stripEmoji(selectedLocality.name)} (${deliveryNote})\n*Dirección:* ${stripEmoji(address)}${shipLines}`);
+  sendWhatsAppOrder(`\n\n*Modalidad:* Envío a domicilio\n*Localidad:* ${localityText} (${deliveryNote})\n*Dirección:* ${stripEmoji(address)}${shipLines}`);
 });
 fulfillAddressInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter') fulfillAddressOk.click();

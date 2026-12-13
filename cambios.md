@@ -158,3 +158,8 @@
 ### [precios/orden] Promos primero (Ice King → Boost Mix → EBCREATE), después por sabores; Boost Mix $27.000 y LUMA 40K $26.000 — index.html
 - Técnico: `defaultRank` = promo → `promoOrder` (Ice King 1, Boost Mix 2, EBCREATE 3), resto 100 ordenado por `availFlavors`/`availUnits`, liquidación 1000. Boost Mix $27.000 (tachado $28.500, -5%) con combo propio `comboOff:1000` (2 × $26.500; peor caso +$450). LUMA 40K $26.000 sin promo (peor caso +$1.340).
 - En simple: arriba de todo las 3 ofertas en ese orden, y debajo los vapes de más sabores a menos.
+
+### [funcional] Todas las localidades del Conurbano y Gran La Plata, y el envío nunca se traba — index.html
+- Técnico: `LOCALITY_PARENT_LIST` suma ~200 localidades (Ramos Mejía, Castelar, Caseros, Olivos, Banfield, Adrogué, City Bell...) colgadas de un nombre de DELIVERY_ZONES; heredan región, costo (`shippingPrice`) y "en el día" (`isSameDayLocality`) de su partido. La lista muestra el partido chiquito abajo y se puede buscar por partido ("matanza"). Si lo escrito no está en la lista aparece "📍 Usar “X”" (envío a coordinar), y si confirma sin tocar ninguna opción se usa lo escrito. WhatsApp: "Localidad: Ramos Mejía, La Matanza (...)".
+- En simple: cualquier persona encuentra su barrio, ve cuánto le sale el envío, y si su localidad no está igual puede mandar el pedido.
+- Pasos: antes, localidad fuera de la lista = pedido trabado → ahora siempre se puede seguir.
