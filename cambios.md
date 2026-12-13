@@ -138,3 +138,7 @@
 ### [precios] Promos nuevas: LUMA 40K y EBCREATE primeras; precios según costo S12923 — index.html
 - Técnico: LUMA 40K $24.900 (tachado $27.000) y EBCREATE $19.900 (tachado $23.500) con `promo:true`, primeras en HOME_ORDER. V500 sin promo a $30.000; Boost Mix $28.000; Blacksheep 55K $29.000 (así ninguno pierde con combo + pase 20%). Summer y TE30K sin promo (mismo precio, sin tachado; el TE30K sigue `icy`).
 - En simple: arriba de todo están las 2 ofertas nuevas, y los precios del resto quedan para no perder plata aunque el cliente use todos los descuentos.
+
+### [precios] Precios parejos para todo el stock (nunca perder con combo + pase 20%) — index.html
+- Técnico: regla precio ≥ costo/0,8 + combo por vape, terminados en .900. Elfbar 40K (Ice King promo, Summer, Sweet King) $28.900 (Ice King 2 × $27.900); V400 Ice $27.900; Boost Mix $28.900; V500 y Blacksheep 55K $29.900; TE30K y Mibo $23.900; promos LUMA 40K $24.900 y EBCREATE $19.900 sin cambios. Ganancia si se vende todo: ~$1.030.000.
+- En simple: todos los vapes dejan ganancia aunque el cliente use el combo y el 20% del pase, y los del mismo tipo cuestan lo mismo.
