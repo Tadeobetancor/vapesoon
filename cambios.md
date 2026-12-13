@@ -126,3 +126,7 @@
 ### [stock] Cotización S12923: 89 vapes en reserva (llegan el lunes 14/12) — index.html
 - Técnico: `preorder:true` + sabores/stock en EBCREATE BC PRO (28), IGNITE V500 (5), IGNITE V400 ICE (6), BLACKSHEEP 55K (13), IGNITE VMIX (14, con nota "2 sabores en 1") y modelo nuevo LUMA 40K (23, $27.000, foto `dinner_lady_luma`). `PREORDER_ETA = 'el lunes 14/12'`. HOME_ORDER: los nuevos van después de Ice King, TE30K y Summer.
 - En simple: lo que llega mañana ya se puede reservar desde la página. Cuando llegue, se saca `preorder:true` y queda como stock normal.
+
+### [stock] S12923 a venta normal, VMIX → Boost Mix y fotos del detalle parejas — index.html
+- Técnico: se saca `preorder:true` de los 6 modelos (`PREORDER_ETA` vuelve a 'la semana que viene'). Los sabores "IGNITE VMIX 40K NEW" de la cotización son el IGNITE BOOST MIX: pasan a ese modelo (14) y el VMIX vuelve a agotado; HOME_ORDER usa BOOST MIX en su lugar. V400 sin "Icy" en los sabores. `modalScale` (solo foto del detalle): Blacksheep 55K 1.4, EBCREATE 1.15, V400 1.12, V500 0.8, LUMA 40K 0.78.
+- En simple: lo de la cotización ya se compra como cualquier vape, el Boost Mix tiene sus sabores y en el detalle todas las fotos se ven del mismo tamaño.
