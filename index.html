@@ -1024,6 +1024,10 @@ main{position:relative;z-index:1;}
 }
 .p-glyph{
   position:relative;
+  /* 13/12: TODA la foto va en una capa por encima del cartel de puffs (z-index:1).
+     Antes solo la imagen tenía z-index:2, pero cuando .p-glyph se mueve (hover con
+     transform) arma su propia capa en 0 y el vape pasaba POR DEBAJO del cartel. */
+  z-index:2;
   height:280px;
   display:flex;
   align-items:center;
@@ -7824,7 +7828,7 @@ const CATALOG = [
   // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
   {name:'ELFBAR ICE KING', price:28000, originalPrice:32000, promo:true, comboOff:2000, popular:true, puffs:40000, photo:'ice_king_colores', cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:2},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
-    {name:'Melon Grape Menthol 🍈🍇❄️', stock:2},{name:'Baja Splash 🍍🥭🍊', stock:2},
+    {name:'Melon Grape Menthol 🍈🍇🌿', stock:2},{name:'Baja Splash 🍍🥭🍊', stock:2},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:3},{name:'Mango Magic 🥭❄️', stock:3},
     {name:'Watermelon Ice 🍉❄️', stock:9},{name:'Strawberry Ice 🍓❄️', stock:4}
   ]},
@@ -7864,7 +7868,7 @@ const CATALOG = [
   // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
   // Precio $27.000 (el último que tuvo). Venta normal (13/12).
   {name:'LUMA 40K', price:27000, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, reel:'DeSItt6KCpc', flavors:[
-    {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},
+    {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},{name:'Blue Mint 🫐🌿', stock:1},
     {name:'Cherry Ice 🍒❄️', stock:1},{name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
     {name:'Mango Ice 🥭❄️', stock:1},{name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
     {name:'Sour Mango Pineapple 🥭🍍🍋', stock:1},{name:'Sour Strawberry Ice 🍓🍋❄️', stock:2},
@@ -7874,24 +7878,24 @@ const CATALOG = [
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). Venta normal (13/12).
   {name:'EBCREATE BC PRO', price:23500, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
-    {name:'Aurora Berries 🫐', stock:2},{name:'Black Mint ❄️', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1},
+    {name:'Aurora Berries 🫐', stock:2},{name:'Black Mint 🌿', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1},
     {name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Sour Fcuking Fab 🍋', stock:1},{name:'Strawberry Blend 🍓', stock:5},{name:'Strawberry Raspberry Frost 🍓❄️', stock:3},
     {name:'Toasted Pineapple 🍍', stock:1},{name:'Triple Berry 🫐🍓', stock:2},{name:'Tropical Baja 🍍🥭', stock:1},
-    {name:'Watermelon Peach Frost 🍉🍑❄️', stock:4},{name:'Winter Mint ❄️', stock:1}
+    {name:'Watermelon Peach Frost 🍉🍑❄️', stock:4},{name:'Winter Mint 🌿', stock:1}
   ]},
   // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). Venta normal (13/12).
   {name:'IGNITE V500', price:29000, originalPrice:32000, promo:true, promoOrder:1, puffs:50000, photo:'v500', modalScale:0.8, flavors:[
-    {name:'Cool Menthol ❄️', stock:1},{name:'Green Apple Peach Kiwi 🍏🍑🥝', stock:2},{name:'Watermelon Mix 🍉', stock:2}
+    {name:'Cool Menthol 🌿', stock:1},{name:'Green Apple Peach Kiwi 🍏🍑🥝', stock:2},{name:'Watermelon Mix 🍉', stock:2}
   ]},
   // `note`: aclaración que se muestra arriba de los sabores en el detalle.
   // 13/12: entra con S12923 (en la cotización figura como "IGNITE VMIX 40K NEW"; costo USD 12 + 0,50 → $20.750).
   {name:'IGNITE BOOST MIX', price:27000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
-    {name:'Banana Cherry + Grape Ice 🍌🍒🍇', stock:1},{name:'Kiwi Passion Guava Ice + Strawberry Ice 🥝🍓', stock:2},
-    {name:'Pineapple + Coconut 🍍🥥', stock:1},{name:'Strawberry Grape Ice + Kiwi Watermelon Ice 🍓🍇🥝🍉', stock:3},
-    {name:'Strawberry Kiwi Ice + Grape Kiwi Ice 🍓🥝🍇', stock:3},{name:'Triple Berry Ice + Grape Ice 🫐🍇', stock:1},
-    {name:'Watermelon Ice + Grape Ice 🍉🍇', stock:3}
+    {name:'Banana Cherry 🍌🍒 + Grape Ice 🍇', stock:1},{name:'Kiwi Passion Guava Ice 🥝 + Strawberry Ice 🍓', stock:2},
+    {name:'Pineapple 🍍 + Coconut 🥥', stock:1},{name:'Strawberry Grape Ice 🍓🍇 + Kiwi Watermelon Ice 🥝🍉', stock:3},
+    {name:'Strawberry Kiwi Ice 🍓🥝 + Grape Kiwi Ice 🍇🥝', stock:3},{name:'Triple Berry Ice 🫐🍓 + Grape Ice 🍇', stock:1},
+    {name:'Watermelon Ice 🍉 + Grape Ice 🍇', stock:3}
   ]},
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
@@ -7908,7 +7912,7 @@ const CATALOG = [
   // 13/12: entra con S12923 (costo USD 12,50 + 0,50 → $21.580). Venta normal (13/12).
   {name:'BLACKSHEEP 55K', price:28000, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
     {name:'Aloe Grape 🍇', stock:2},{name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Blueberry Watermelon 🫐🍉', stock:4},
-    {name:'Cool Mint ❄️', stock:2},{name:'Miami Mint ❄️', stock:1},{name:'Mixed Berry 🫐🍓', stock:1},
+    {name:'Cool Mint 🌿', stock:2},{name:'Miami Mint 🌿', stock:1},{name:'Mixed Berry 🫐🍓', stock:1},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:1}
   ]},
   {name:'BLACKSHEEP 40K', price:29000, puffs:40000, photo:'blacksheep', outOfStock:true, flavors:[]},
@@ -9023,7 +9027,7 @@ const flavorGrid = document.getElementById('flavorGrid');
 const FLAVOR_ES = {
   'sour apple ice':['Manzana ácida helada','🍏'],
   'green apple ice':['Manzana verde helada','🍏'],
-  'miami mint':['Menta tropical','🍍'],
+  'miami mint':['Menta tropical','🍍🌿'],
   'baja splash':['Frutas tropicales con lima','🍍🍋'],
   'strawberry watermelon':['Frutilla y sandía','🍓🍉'],
   'tiger blood':['Sandía, frutilla y coco','🍉🍓🥥'],
@@ -9052,7 +9056,7 @@ const FLAVOR_ES = {
   'strawberry kiwi':['Frutilla y kiwi','🍓🥝'],
   'aloe grape':['Uva y aloe','🍇'],
   'lemon heads':['Limón dulce','🍋'],
-  'wintergreen savers':['Menta dulce y refrescante','🌿❄️'],
+  'wintergreen savers':['Menta dulce y refrescante','🌿'],
   'raspberry orange':['Frambuesa y naranja','🍒🍊'],
   'bubbaloo tutti frutti':['Chicle tutti frutti','🍬🍒'],
   'blueberry pom slushy':['Arándano y granada helado','🫐🍒'],
@@ -9087,12 +9091,12 @@ function translateFlavor(name){
 }
 // Emojis: siempre frutas. Si el sabor está en FLAVOR_ES se usan esos; si no,
 // los frutales que ya traiga el nombre; si no, se deducen de las palabras.
-const FRUIT_EMOJIS = ['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝'];
+const FRUIT_EMOJIS = ['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🌿'];  // 🌿 = menta (sí es sabor; el hielo ❄️ no)
 const FRUIT_WORDS = [
-  [/strawberr/,'🍓'], [/watermelon/,'🍉'], [/(green|sour) apple/,'🍏'], [/apple/,'🍎'], [/grape/,'🍇'],
+  [/strawberr/,'🍓'], [/watermelon/,'🍉'], [/(green|sour) apple/,'🍏'], [/(?<!pine)apple/,'🍎'], [/grape/,'🍇'],
   [/(blue|black)berr|razz/,'🫐'], [/(rasp|cherr|pom)/,'🍒'], [/peach/,'🍑'], [/mango/,'🥭'], [/banana/,'🍌'],
   [/kiwi/,'🥝'], [/pineapple/,'🍍'], [/coconut/,'🥥'], [/(lemon|lime)/,'🍋'], [/orange/,'🍊'], [/(melon|honeydew)/,'🍈'],
-  [/pear/,'🍐'], [/berr/,'🫐'],
+  [/pear/,'🍐'], [/berr/,'🫐'], [/(mint|menthol|wintergreen)/,'🌿'],
 ];
 function partEmojis(part, rawPart){
   const key = part.toLowerCase().replace(/\s*\([^)]*\)/g, '');
@@ -9136,7 +9140,7 @@ trToggle.addEventListener('change', ()=>{
 });
 /* FILTRO DE FRUTAS (07/12): en cada vape salen solo las frutas de SUS sabores
    (sacadas de los emojis del nombre). Aparece en todos los vapes que tengan alguna fruta. */
-const FRUITS = {'🍓':'Frutilla','🍉':'Sandía','🍒':'Cereza','🍋':'Limón','🍏':'Manzana verde','🍎':'Manzana','🍇':'Uva','🍈':'Melón','🥭':'Mango','🍍':'Ananá','🍊':'Naranja','🍑':'Durazno','🫐':'Arándano','🥥':'Coco','🍌':'Banana','🥝':'Kiwi','🍐':'Pera'};  // solo frutas: el hielo ❄️, jugos, caramelos, etc. no son filtro
+const FRUITS = {'🍓':'Frutilla','🍉':'Sandía','🍒':'Cereza','🍋':'Limón','🍏':'Manzana verde','🍎':'Manzana','🍇':'Uva','🍈':'Melón','🥭':'Mango','🍍':'Ananá','🍊':'Naranja','🍑':'Durazno','🫐':'Arándano','🥥':'Coco','🍌':'Banana','🥝':'Kiwi','🍐':'Pera','🌿':'Menta'};  // frutas y menta: el hielo ❄️ NO es un sabor, nunca es filtro; jugos, caramelos, etc. tampoco
 const fruitFilter = document.getElementById('fruitFilter');
 let ffNames = [], ffSel = [];
 function fruitCounts(names){

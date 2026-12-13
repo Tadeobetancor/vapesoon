@@ -130,3 +130,7 @@
 ### [stock] S12923 a venta normal, VMIX → Boost Mix y fotos del detalle parejas — index.html
 - Técnico: se saca `preorder:true` de los 6 modelos (`PREORDER_ETA` vuelve a 'la semana que viene'). Los sabores "IGNITE VMIX 40K NEW" de la cotización son el IGNITE BOOST MIX: pasan a ese modelo (14) y el VMIX vuelve a agotado; HOME_ORDER usa BOOST MIX en su lugar. V400 sin "Icy" en los sabores. `modalScale` (solo foto del detalle): Blacksheep 55K 1.4, EBCREATE 1.15, V400 1.12, V500 0.8, LUMA 40K 0.78.
 - En simple: lo de la cotización ya se compra como cualquier vape, el Boost Mix tiene sus sabores y en el detalle todas las fotos se ven del mismo tamaño.
+
+### [funcional] Emojis en todos los sabores (menta 🌿, el hielo no es filtro) y vape siempre por encima de los puffs — index.html
+- Técnico: 🌿 entra en FRUIT_EMOJIS, FRUIT_WORDS (mint/menthol/wintergreen) y FRUITS (filtro "Menta"); los sabores de menta del CATALOG cambian ❄️ por 🌿 (el ❄️ sigue solo como agregado de "Ice/Frost", nunca filtro). Arreglo: "pineapple" ya no suma 🍎. Boost Mix con los emojis de cada mitad al lado de su mitad. `.p-glyph{z-index:2}`: el hover con transform armaba una capa en 0 y el vape pasaba por debajo del cartel de puffs (prueba con mouse: antes 8/8 tarjetas mal, ahora 0/8).
+- En simple: ningún sabor queda sin emoji, las mentas tienen 🌿 y se pueden filtrar, y el vape nunca más se mete por debajo del "40K PUFFS".
