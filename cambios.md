@@ -142,3 +142,7 @@
 ### [precios] Precios parejos para todo el stock (nunca perder con combo + pase 20%) — index.html
 - Técnico: regla precio ≥ costo/0,8 + combo por vape, terminados en .900. Elfbar 40K (Ice King promo, Summer, Sweet King) $28.900 (Ice King 2 × $27.900); V400 Ice $27.900; Boost Mix $28.900; V500 y Blacksheep 55K $29.900; TE30K y Mibo $23.900; promos LUMA 40K $24.900 y EBCREATE $19.900 sin cambios. Ganancia si se vende todo: ~$1.030.000.
 - En simple: todos los vapes dejan ganancia aunque el cliente use el combo y el 20% del pase, y los del mismo tipo cuestan lo mismo.
+
+### [precios] Precios redondos (terminados en 000 o 500, por el pago en efectivo) — index.html
+- Técnico: Ice King/Summer/Sweet King $28.500 (Ice King 2 × $27.500), V400 $27.500, Boost Mix $28.500, V500 y Blacksheep 55K $30.000, TE30K y Mibo $24.000, promos LUMA 40K $24.500 y EBCREATE $19.500. Ninguno pierde con combo + pase 20% (Ice King queda justo en $0).
+- En simple: todos los precios se pueden pagar en efectivo sin vueltos raros.
