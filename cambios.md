@@ -191,3 +191,7 @@
 ### [fotos] Segunda foto (foto real) en IGNITE V500 y LUMA 40K — index.html, img/reales/
 - Técnico: `img/reales/v500.webp` y `img/reales/luma_40k.webp` (900×1200) + `img/reales/sm/` (400×533), recortadas a 3:4 desde `fotos productos/`; claves nuevas en `__REAL_PHOTOS__` y `realPhoto` en los dos modelos del CATALOG.
 - En simple: igual que el resto, al pasar el dedo/mouse por la tarjeta o con la flechita del detalle se ve la caja en la mano.
+
+### [stock] Recuento 14/12 — index.html
+- Técnico: Ice King Melon Grape Menthol 2→1 y Strawberry Ice 4→2 (26 u.); Summer Neon Twist 2→3; Phenom Green Crack 3→2. Sweet King, TE30K, Mibo, Dozo y Apple sin cambios.
+- En simple: la página muestra lo que hay en casa después del recuento.
