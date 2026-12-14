@@ -175,3 +175,7 @@
 ### [estética] Ficha del producto casi negra y frutas transparentes — index.html
 - Técnico: `html.tema-azul #modalOverlay/#modalSheet` con fondo casi negro (#040c1a → #01050c), marco de la foto y filas de sabor más transparentes; `.ff-chip` sin elegir en vidrio oscuro (rgba(120,170,255,.05)) y sin escalón. La ficha del THC conserva su fondo verde.
 - En simple: al entrar a un vape el fondo es oscuro como la página, y los botones de frutas no tapan tanto.
+
+### [estética] Filtros en "vidrio oscuro" (F1) — index.html
+- Técnico: `html.tema-azul .catalog-filters .filter-chip`, `#filterThcBtn` y `.fruit-filter .ff-chip`: fondo casi transparente (rgba(120,180,255,.07) → rgba(4,14,32,.35)), `backdrop-filter:blur(10px)`, borde fino y brillo arriba, sin el escalón 3D. Elegido: azul translúcido con borde de hielo. En `html.lite` sin difuminado (fondo oscuro fijo).
+- En simple: los botones de filtro ya no son bloques azules; son vidrio oscuro que deja ver el fondo, y el que está elegido brilla en azul.
