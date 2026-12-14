@@ -195,3 +195,11 @@
 ### [stock] Recuento 14/12 — index.html
 - Técnico: Ice King Melon Grape Menthol 2→1 y Strawberry Ice 4→2 (26 u.); Summer Neon Twist 2→3; Phenom Green Crack 3→2. Sweet King, TE30K, Mibo, Dozo y Apple sin cambios.
 - En simple: la página muestra lo que hay en casa después del recuento.
+
+### [contenido] Phenom: modo de uso propio en "Info del producto" — index.html
+- Técnico: `THC_PRODUCTS` → Phenom con `usage:[[título, texto]…]` (encendido/apagado con 5 toques, precalentamiento con 2 toques, inhalación de 3 a 5 s). `openThcInfo` lo usa en vez de los 3 pasos generales (los demás THC siguen igual). Pasos: título en el color del producto (`.thc-use-t`), negrita en línea y sin el "•" encima del número.
+- En simple: al tocar "Info del producto" en el Phenom se ve cómo prenderlo, precalentarlo y pitarlo bien.
+
+### [estética] Foto nueva del V400 Ice (celeste, ya no gris) — img/productos
+- Técnico: recorte de `fotos/ignite v400.webp` (solo el vape, sin la caja ni el fondo blanco), sin el texto "Strawberry Kiwi" impreso (sabor que no hay). 445×1000 y 214×480, `?v=5`; `modalScale` .95 → 1.1.
+- En simple: el V400 se ve celeste como el real, y en la ficha un poco más grande.
