@@ -203,3 +203,7 @@
 ### [estética] Foto nueva del V400 Ice (celeste, ya no gris) — img/productos
 - Técnico: recorte de `fotos/ignite v400.webp` (solo el vape, sin la caja ni el fondo blanco), sin el texto "Strawberry Kiwi" impreso (sabor que no hay). 445×1000 y 214×480, `?v=5`; `modalScale` .95 → 1.1.
 - En simple: el V400 se ve celeste como el real, y en la ficha un poco más grande.
+
+### [contenido] Phenom: "Modo automático" y "Consejo amable" — index.html
+- Técnico: `usage` del Phenom: el paso 2 se titula "Modo automático" (antes "Precalentamiento (pre-heat)"); el paso 3 pasa a "Consejo amable: caladas de no más de 3 a 5 segundos para no sobrecalentar la resistencia" (antes "Inhalación").
+- En simple: los pasos dicen lo que pidió el dueño.
