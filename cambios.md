@@ -183,3 +183,7 @@
 ### [estética] Carrito, envío/pago y THC también casi negros — index.html
 - Técnico: el fondo oscuro de `#modalSheet` se extiende a `#cartSheet`, `#fulfillSheet`, `#thcSheet` (y sus overlays). Productos THC (`#modalSheet.is-thc`, `.thc-pop-card`): su color propio mezclado al ~40% con casi negro (`color-mix`, con respaldo oscuro fijo). Línea "Combo 2 vapes" del carrito en celeste hielo y con 🎁 en vez de 🔥 (`TEMA_AZUL`).
 - En simple: todo lo que se abre arriba de la página es oscuro como ella; los THC siguen con su tono verde/rojizo pero mucho más oscuro, y el carrito ya no tiene naranja.
+
+### [stock] Boost Mix: salen 3 sabores vendidos — index.html
+- Técnico: CATALOG → IGNITE BOOST MIX sin Banana Cherry + Grape Ice, Pineapple + Coconut y Triple Berry Ice + Grape Ice (1 c/u). Quedan 4 sabores, 11 unidades; total S12923 en la página: 86.
+- En simple: esos tres sabores ya no aparecen para comprar.
