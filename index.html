@@ -6859,9 +6859,15 @@ html.tema-azul .offer-slide--vape .offer-card-price-now{color:#d9f0ff;}
 html.tema-azul .review-stars svg{filter:drop-shadow(0 0 4px rgba(160,215,255,.55));}
 /* Fondo un poco más quieto: menos manchas de luz, el contenido resalta más */
 html.tema-azul .nebula-bg{filter:saturate(.85) brightness(.92);}
-/* Ficha del producto más oscura (casi negra, como el fondo de la página); la del THC tiene su propio fondo */
-html.tema-azul #modalOverlay{background:rgba(1,5,12,.72);}
-html.tema-azul #modalSheet{
+/* Ficha del producto, carrito, envío/pago y lista THC: casi negros, como el fondo de la página */
+html.tema-azul #modalOverlay,
+html.tema-azul #cartOverlay,
+html.tema-azul #fulfillOverlay,
+html.tema-azul #thcOverlay{background:rgba(1,5,12,.72);}
+html.tema-azul #modalSheet,
+html.tema-azul #cartSheet,
+html.tema-azul #fulfillSheet,
+html.tema-azul #thcSheet{
   background:
     radial-gradient(110% 35% at 50% 0%, rgba(70,150,255,.06), transparent 70%),
     linear-gradient(175deg, rgba(4,12,26,.98) 0%, rgba(2,8,18,.99) 55%, rgba(1,5,12,.99) 100%);
@@ -6873,6 +6879,14 @@ html.tema-azul #modalSheet .modal-media-frame{
     radial-gradient(60% 55% at 50% 42%, rgba(110,175,255,.12), transparent 70%),
     linear-gradient(160deg, rgba(60,120,220,.07), rgba(20,60,140,.04) 60%, rgba(10,40,110,.06));
   border-color:rgba(150,200,255,.10);
+}
+/* Carrito: la línea del combo en celeste hielo (antes naranja) */
+html.tema-azul .cart-total-row--combo .cart-total-label{color:#bfe6ff;}
+/* Productos THC: mantienen su color propio (verde, rojizo…) pero mucho más oscuro, casi negro */
+html.tema-azul #modalSheet.is-thc,
+html.tema-azul .thc-pop-card{
+  background:linear-gradient(180deg,#07100b,#020504)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--thc-b1,#13261b) 42%,#010304),color-mix(in srgb,var(--thc-b2,#0a140e) 38%,#010203))!important;
 }
 html.tema-azul #modalSheet .flavor-row{background:rgba(120,170,255,.035);border-color:rgba(150,200,255,.09);}
 html.tema-azul #modalSheet .flavor-row:hover{border-color:rgba(150,200,255,.26);}
@@ -10678,7 +10692,7 @@ function renderCart(){
     if(discount){
       cartItemsList.innerHTML += `
     <div class="cart-total-row cart-total-row--combo">
-      <span class="cart-total-label">🔥 Combo ${COMBO_SIZE} vapes${cartVapeCount(cart) >= COMBO_SIZE * 2 ? ' (x' + Math.floor(cartVapeCount(cart) / COMBO_SIZE) + ')' : ''}</span>
+      <span class="cart-total-label">${TEMA_AZUL ? '🎁' : '🔥'} Combo ${COMBO_SIZE} vapes${cartVapeCount(cart) >= COMBO_SIZE * 2 ? ' (x' + Math.floor(cartVapeCount(cart) / COMBO_SIZE) + ')' : ''}</span>
       <span class="cart-total-value">-$${discount.toLocaleString('es-AR')}</span>
     </div>`;
     }

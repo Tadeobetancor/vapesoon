@@ -179,3 +179,7 @@
 ### [estética] Filtros en "vidrio oscuro" (F1) — index.html
 - Técnico: `html.tema-azul .catalog-filters .filter-chip`, `#filterThcBtn` y `.fruit-filter .ff-chip`: fondo casi transparente (rgba(120,180,255,.07) → rgba(4,14,32,.35)), `backdrop-filter:blur(10px)`, borde fino y brillo arriba, sin el escalón 3D. Elegido: azul translúcido con borde de hielo. En `html.lite` sin difuminado (fondo oscuro fijo).
 - En simple: los botones de filtro ya no son bloques azules; son vidrio oscuro que deja ver el fondo, y el que está elegido brilla en azul.
+
+### [estética] Carrito, envío/pago y THC también casi negros — index.html
+- Técnico: el fondo oscuro de `#modalSheet` se extiende a `#cartSheet`, `#fulfillSheet`, `#thcSheet` (y sus overlays). Productos THC (`#modalSheet.is-thc`, `.thc-pop-card`): su color propio mezclado al ~40% con casi negro (`color-mix`, con respaldo oscuro fijo). Línea "Combo 2 vapes" del carrito en celeste hielo y con 🎁 en vez de 🔥 (`TEMA_AZUL`).
+- En simple: todo lo que se abre arriba de la página es oscuro como ella; los THC siguen con su tono verde/rojizo pero mucho más oscuro, y el carrito ya no tiene naranja.
