@@ -360,22 +360,55 @@ a{color:inherit;text-decoration:none;}
   width:min(46vw, 180px);
   height:2px;
   border-radius:999px;
-  overflow:hidden;
+  overflow:visible;   /* the tip spark glows past the 2px line; the fill clips itself */
   background:rgba(255,255,255,.1);
   opacity:0;
-  animation:introFadeIn .5s ease .5s forwards;
+  /* Fill: 1.1s from .45s (was 1.6s from .55s); when full, a short glow pulse. */
+  animation:introFadeIn .4s ease .4s forwards, introBarDone .55s ease 1.55s;
 }
 .intro-bar span{
   position:absolute;
   inset:0;
   border-radius:inherit;
+  overflow:hidden;
   background:linear-gradient(90deg, rgba(176,217,255,.35), var(--blue-bright));
   box-shadow:0 0 8px rgba(176,217,255,.45);
   transform:scaleX(0);
   transform-origin:left;
-  animation:introLoad 1.6s cubic-bezier(.45,0,.2,1) .55s forwards;
+  animation:introLoad 1.1s cubic-bezier(.5,0,.2,1) .45s forwards;
+}
+/* A light that keeps sweeping along the filled part. */
+.intro-bar span::after{
+  content:"";
+  position:absolute;
+  top:0; bottom:0; left:0;
+  width:40%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
+  animation:introShine .55s linear .45s infinite;
+}
+/* The spark riding the tip of the line (same timing/easing as the fill). */
+.intro-bar::after{
+  content:"";
+  position:absolute;
+  top:50%; left:0;
+  width:12px; height:12px;
+  margin:-6px 0 0 -6px;
+  border-radius:50%;
+  background:radial-gradient(circle, #fff 0 18%, rgba(176,217,255,.85) 32%, rgba(91,170,255,0) 70%);
+  opacity:0;
+  animation:introSpark 1.1s cubic-bezier(.5,0,.2,1) .45s forwards;
 }
 @keyframes introLoad{to{transform:scaleX(1);}}
+@keyframes introShine{from{transform:translateX(-100%);}to{transform:translateX(250%);}}
+@keyframes introSpark{
+  0%{left:0;opacity:0;}
+  12%{opacity:1;}
+  90%{opacity:1;}
+  100%{left:100%;opacity:0;}
+}
+@keyframes introBarDone{
+  40%{box-shadow:0 0 14px 2px rgba(176,217,255,.75);background:rgba(176,217,255,.35);}
+}
 @keyframes introFadeIn{to{opacity:1;}}
 /* Reduced motion: no zoom, blur or sliding — the logo fades in and the whole
    intro fades out (these override the global "kill all animations" rule). */
@@ -383,6 +416,7 @@ a{color:inherit;text-decoration:none;}
   #intro .intro-logo{animation:introFadeIn 1s ease .15s forwards !important;}
   #intro .intro-bar{animation:introFadeIn .6s ease .5s forwards !important;}
   #intro .intro-bar span{animation:none !important;transform:scaleX(1);}
+  #intro .intro-bar::after,#intro .intro-bar span::after{display:none;}
   #intro .intro-mark::before{display:none;}
   #intro .intro-curtain .nebula-bg{animation:none !important;opacity:1;}
   #intro{transition:opacity .7s ease !important;}
@@ -6825,6 +6859,26 @@ html.tema-azul .offer-slide--vape .offer-card-price-now{color:#d9f0ff;}
 html.tema-azul .review-stars svg{filter:drop-shadow(0 0 4px rgba(160,215,255,.55));}
 /* Fondo un poco más quieto: menos manchas de luz, el contenido resalta más */
 html.tema-azul .nebula-bg{filter:saturate(.85) brightness(.92);}
+/* Ficha del producto más oscura (casi negra, como el fondo de la página); la del THC tiene su propio fondo */
+html.tema-azul #modalOverlay{background:rgba(1,5,12,.72);}
+html.tema-azul #modalSheet{
+  background:
+    radial-gradient(110% 35% at 50% 0%, rgba(70,150,255,.06), transparent 70%),
+    linear-gradient(175deg, rgba(4,12,26,.98) 0%, rgba(2,8,18,.99) 55%, rgba(1,5,12,.99) 100%);
+  border-color:rgba(150,200,255,.10);
+}
+html.tema-azul #modalSheet .modal-media-frame{
+  background:
+    radial-gradient(45% 12% at 50% 86%, rgba(150,200,255,.16), transparent 75%),
+    radial-gradient(60% 55% at 50% 42%, rgba(110,175,255,.12), transparent 70%),
+    linear-gradient(160deg, rgba(60,120,220,.07), rgba(20,60,140,.04) 60%, rgba(10,40,110,.06));
+  border-color:rgba(150,200,255,.10);
+}
+html.tema-azul #modalSheet .flavor-row{background:rgba(120,170,255,.035);border-color:rgba(150,200,255,.09);}
+html.tema-azul #modalSheet .flavor-row:hover{border-color:rgba(150,200,255,.26);}
+/* Círculos de frutas: vidrio oscuro y transparente; el elegido sigue en azul */
+html.tema-azul .ff-chip:not(.active){background:rgba(120,170,255,.05);border-color:rgba(150,200,255,.12);box-shadow:none;}
+html.tema-azul .ff-chip:not(.active) .ff-count{background:#06122a;border-color:rgba(150,200,255,.22);}
 </style>
 </head>
 <body>
@@ -10812,7 +10866,7 @@ searchClear.addEventListener('click', ()=>{
 /* ================= INTRO ANIMATION ================= */
 const intro = document.getElementById('intro');
 
-const INTRO_HOLD_MS = 2300;  // logo + loading bar on screen
+const INTRO_HOLD_MS = 1800;  // logo + loading bar on screen (bar fills by 1.55s)
 const INTRO_EXIT_MS = 1300;  // light seam + curtain opening (see .intro-curtain)
 
 function dismissIntro(){

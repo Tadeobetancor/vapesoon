@@ -167,3 +167,11 @@
 ### [estética] Paleta "solo azules" — index.html
 - Técnico: capa `html.tema-azul` (al final del `<style>`, siempre activa; `?tema=viejo` muestra la anterior): `--grad-hot` hielo para las etiquetas % OFF (letra azul oscuro), "Más pedido" (`--fav-*`) en azul/celeste/blanco, `--gold`/`--orange-pulp` pasan a celestes, `--ink-dim` más claro, fondo con menos saturación. `stockDotColor` blanco/celeste/azul y sin 🔥 en la etiqueta de oferta ni en "Llevando 2" (`TEMA_AZUL`). Quedan verde (WhatsApp/THC/en el día) y rojo (errores).
 - En simple: la página es toda azul galaxia; las ofertas se destacan con brillo de hielo en vez de naranja, y se lee mejor.
+
+### [estética] Intro: barrita de carga más corta y animada — index.html
+- Técnico: `.intro-bar span` llena en 1,1 s desde .45 s (antes 1,6 s desde .55 s); `INTRO_HOLD_MS` 2300 → 1800. Chispa en la punta (`.intro-bar::after`, `introSpark`), brillo que la recorre (`span::after`, `introShine`) y pulso de luz al llenarse (`introBarDone`). La barra pasa a `overflow:visible` para que la chispa brille afuera de la línea de 2px. Con movimiento reducido no hay chispa ni brillo.
+- En simple: la intro termina medio segundo antes y la línea de carga tiene vida: una chispita la va llenando y al final da un destello.
+
+### [estética] Ficha del producto casi negra y frutas transparentes — index.html
+- Técnico: `html.tema-azul #modalOverlay/#modalSheet` con fondo casi negro (#040c1a → #01050c), marco de la foto y filas de sabor más transparentes; `.ff-chip` sin elegir en vidrio oscuro (rgba(120,170,255,.05)) y sin escalón. La ficha del THC conserva su fondo verde.
+- En simple: al entrar a un vape el fondo es oscuro como la página, y los botones de frutas no tapan tanto.
