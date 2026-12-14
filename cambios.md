@@ -187,3 +187,7 @@
 ### [stock] Boost Mix: salen 3 sabores vendidos — index.html
 - Técnico: CATALOG → IGNITE BOOST MIX sin Banana Cherry + Grape Ice, Pineapple + Coconut y Triple Berry Ice + Grape Ice (1 c/u). Quedan 4 sabores, 11 unidades; total S12923 en la página: 86.
 - En simple: esos tres sabores ya no aparecen para comprar.
+
+### [fotos] Segunda foto (foto real) en IGNITE V500 y LUMA 40K — index.html, img/reales/
+- Técnico: `img/reales/v500.webp` y `img/reales/luma_40k.webp` (900×1200) + `img/reales/sm/` (400×533), recortadas a 3:4 desde `fotos productos/`; claves nuevas en `__REAL_PHOTOS__` y `realPhoto` en los dos modelos del CATALOG.
+- En simple: igual que el resto, al pasar el dedo/mouse por la tarjeta o con la flechita del detalle se ve la caja en la mano.
