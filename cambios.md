@@ -163,3 +163,7 @@
 - Técnico: `LOCALITY_PARENT_LIST` suma ~200 localidades (Ramos Mejía, Castelar, Caseros, Olivos, Banfield, Adrogué, City Bell...) colgadas de un nombre de DELIVERY_ZONES; heredan región, costo (`shippingPrice`) y "en el día" (`isSameDayLocality`) de su partido. La lista muestra el partido chiquito abajo y se puede buscar por partido ("matanza"). Si lo escrito no está en la lista aparece "📍 Usar “X”" (envío a coordinar), y si confirma sin tocar ninguna opción se usa lo escrito. WhatsApp: "Localidad: Ramos Mejía, La Matanza (...)".
 - En simple: cualquier persona encuentra su barrio, ve cuánto le sale el envío, y si su localidad no está igual puede mandar el pedido.
 - Pasos: antes, localidad fuera de la lista = pedido trabado → ahora siempre se puede seguir.
+
+### [estética] Paleta "solo azules" — index.html
+- Técnico: capa `html.tema-azul` (al final del `<style>`, siempre activa; `?tema=viejo` muestra la anterior): `--grad-hot` hielo para las etiquetas % OFF (letra azul oscuro), "Más pedido" (`--fav-*`) en azul/celeste/blanco, `--gold`/`--orange-pulp` pasan a celestes, `--ink-dim` más claro, fondo con menos saturación. `stockDotColor` blanco/celeste/azul y sin 🔥 en la etiqueta de oferta ni en "Llevando 2" (`TEMA_AZUL`). Quedan verde (WhatsApp/THC/en el día) y rojo (errores).
+- En simple: la página es toda azul galaxia; las ofertas se destacan con brillo de hielo en vez de naranja, y se lee mejor.

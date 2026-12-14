@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
+<script>/* Paleta "solo azules" (elegida 14/12): fija. Para ver la paleta vieja: ?tema=viejo */var TEMA_AZUL=!/[?&]tema=viejo\b/.test(location.search);if(TEMA_AZUL)document.documentElement.classList.add('tema-azul');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vapesoon | Página Oficial</title>
@@ -6795,6 +6796,35 @@ body{background:#02050b;}
 /* 12/12: el aviso del combo del carrito nunca se corta con "...": letra que se adapta y, si no entra, baja de renglón */
 .cart-combo-nudge-text{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(13px,3.9vw,16.5px)!important}
 .cart-combo-nudge-text b{white-space:nowrap}
+
+/* ============ PALETA "SOLO AZULES" (elegida 14/12; ?tema=viejo muestra la anterior) ============
+   Un solo color: azul galaxia. Las ofertas se destacan con BRILLO (hielo/blanco), no con otro
+   color. Afuera: naranja de los % OFF, dorado/rosa/violeta del "Más pedido", dorado de textos,
+   naranja/rojo de los puntitos de stock. Quedan: verde de WhatsApp/THC y rojo de errores. */
+html.tema-azul{
+  --orange-pulp:#7cc4ff;
+  --gold:#cdeaff;
+  --gold-dim:#9fd0f5;
+  --ink-dim:#bcd6ee;                 /* texto secundario un poco más claro: se lee mejor */
+  --grad-hot:linear-gradient(135deg,#f4fbff 0%,#bfe6ff 55%,#8fcbff 100%);
+  --fav-glow:conic-gradient(from 210deg, #2f7fe0, #8fd0ff, #ffffff, #5baaff, #2f7fe0);
+  --fav-ring:conic-gradient(from var(--spin), rgba(255,255,255,.12), #4aa1ff, #bfe6ff, #ffffff, #7abbff, rgba(255,255,255,.12) 70%);
+  --fav-rib:linear-gradient(90deg,#1c64c8,#3f95f5 60%,#6fb6ff);
+  --fav-soft:rgba(90,170,255,.55);
+  --fav-tint:rgba(120,190,255,.18);
+  --fav-label:#bfe3ff;
+}
+/* Etiquetas "% OFF": hielo claro con letra azul oscuro (antes naranja-rojo) */
+html.tema-azul .p-badge--promo{color:#0a2c57;box-shadow:0 4px 14px -4px rgba(120,200,255,.75);}
+html.tema-azul .modal-pbox .pb-off{background:var(--grad-hot);color:#0a2c57;box-shadow:0 4px 14px -4px rgba(120,200,255,.7);}
+html.tema-azul .p-badge--flagship{background:var(--grad-hot);box-shadow:0 2px 10px -2px rgba(120,200,255,.6);}
+html.tema-azul .catalog.grid-mode .p-card--fav .p-fav-stock{color:#bfe6ff;}
+html.tema-azul .p-card.p-card--fav::before{text-shadow:0 1px 2px rgba(5,20,50,.5);}
+html.tema-azul .offer-card-badge{color:#9fd8ff;}
+html.tema-azul .offer-slide--vape .offer-card-price-now{color:#d9f0ff;}
+html.tema-azul .review-stars svg{filter:drop-shadow(0 0 4px rgba(160,215,255,.55));}
+/* Fondo un poco más quieto: menos manchas de luz, el contenido resalta más */
+html.tema-azul .nebula-bg{filter:saturate(.85) brightness(.92);}
 </style>
 </head>
 <body>
@@ -8076,7 +8106,7 @@ function renderModalPriceBox(p, oos){
   const combo = !oos && p.category !== 'apple' && p.category !== 'thc' && !p.clearance && productComboOff(p) > 0;
   return (off > 0 ? `<span class="pb-off">-${off}% OFF</span>` : '') +
     `<div class="pb-top">${p.originalPrice ? `<s>${$(p.originalPrice)}</s><span class="pb-ar">→</span>` : ''}<b>${$(p.price)}</b></div>` +
-    (combo ? `<div class="pb-bot">🔥 Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
+    (combo ? `<div class="pb-bot">${TEMA_AZUL ? '' : '🔥 '}Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
 }
 function renderModalPrice(price, originalPrice){
   if(price == null) return '<span class="modal-price-consult">Consultar precio</span>';
@@ -8102,6 +8132,7 @@ function getDisplayPhotoKey(product, flavorName){
 }
 
 function stockDotColor(stock){
+  if(TEMA_AZUL) return stock === 1 ? '#ffffff' : stock <= 3 ? '#9fd8ff' : '#3d8de0';
   if(stock === 1) return '#e8433a';
   if(stock <= 3) return '#ff9130';
   return '#5baaff';
@@ -8336,7 +8367,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
   const variantWordPlural = p.variantWordPlural || 'sabores';
   const units = totalStock(p);
   const glyphBadge = clearance ? `<div class="p-badge p-badge--promo p-badge--clearance">🔥 Liquidación${p.originalPrice ? ' -' + discountPct(p) + '%' : ''}</div>`
-    : promo ? `<div class="p-badge p-badge--promo">🔥 ${p.originalPrice ? '-' + discountPct(p) + '% OFF' : 'Oferta'}</div>`
+    : promo ? `<div class="p-badge p-badge--promo">${TEMA_AZUL ? '' : '🔥 '}${p.originalPrice ? '-' + discountPct(p) + '% OFF' : 'Oferta'}</div>`
     : preorder ? '<div class="p-badge p-badge--preorder">📦 Reservá</div>'
     : flagship ? '<div class="p-badge p-badge--flagship">⭐ Favorito</div>' : '';
   // `popular:true` en CATALOG: etiqueta fija "Más pedido" al lado de la de
