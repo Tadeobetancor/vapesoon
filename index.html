@@ -2362,6 +2362,8 @@ main{position:relative;z-index:1;}
   .modal-media{
     flex:0 0 42%;
     max-width:340px;
+    /* arriba y fija mientras se recorren los sabores (antes: centrada en toda la lista → caía abajo) */
+    align-self:flex-start;position:sticky;top:30px;
   }
 }
 /* Product photo tile: light, translucent and calm — a soft spotlight, a
@@ -7852,7 +7854,7 @@ window.__PRODUCT_PHOTOS__ = {
   'lost_mary_mt20000': 'img/productos/sm/lost_mary_mt20000.webp?v=3',
   'elfbar_gh_23000': 'img/productos/sm/elfbar_gh_23000.webp?v=3',
   'elfbar_disp_te30k': 'img/productos/sm/elfbar_disp_te30k.webp?v=3',
-  'dinner_lady_luma': 'img/productos/sm/dinner_lady_luma.webp?v=3',
+  'dinner_lady_luma': 'img/productos/sm/dinner_lady_luma.webp?v=4',
   'elfbar_te30k': 'img/productos/sm/elfbar_te30k.webp?v=3',
   'luma_20k': 'img/productos/sm/luma_20k.webp?v=2',
   'maskking_mibo': 'img/productos/sm/maskking_mibo.webp?v=3',

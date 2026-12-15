@@ -207,3 +207,7 @@
 ### [contenido] Phenom: "Modo automático" y "Consejo amable" — index.html
 - Técnico: `usage` del Phenom: el paso 2 se titula "Modo automático" (antes "Precalentamiento (pre-heat)"); el paso 3 pasa a "Consejo amable: caladas de no más de 3 a 5 segundos para no sobrecalentar la resistencia" (antes "Inhalación").
 - En simple: los pasos dicen lo que pidió el dueño.
+
+### [estética] Foto nueva del LUMA 40K (rojo, Cherry Ice) — img/productos, index.html
+- Técnico: recorte de `fotos/luma 40k 1.webp` (solo el vape, sin fondo blanco ni cartel naranja), agrandado ×4 con Real-ESRGAN local y letras "CHERRY ICE" rehechas. 432×1400 y 197×640, `?v=4`. En ≥820px `.modal-media` pasa a `align-self:flex-start; position:sticky; top:30px`.
+- En simple: el LUMA se ve rojo y más nítido; en la compu la foto del detalle queda arriba y acompaña al bajar por los sabores (antes caía abajo en los vapes con muchos sabores).
