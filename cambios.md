@@ -215,3 +215,7 @@
 ### [stock] Recuento 16/12 — index.html
 - Técnico: bajan Ice King (Cherry Fuse 1, Sour Apple Ice 2, Strawberry Ice 1), EBCREATE (Strawberry Raspberry Frost 1) y Boost Mix (Strawberry Grape + Kiwi Watermelon 1, Watermelon + Grape 1). Salen: TE30K Peach Mango Watermelon; LUMA Blue Mint, Cherry Ice e Icy Melon; EBCREATE Blue Razz Ice y Winter Mint; Boost Mix Kiwi Passion Guava + Strawberry; V500 Cool Menthol; Dozo Sour Headbandz. Phenom: Green Crack 1, Ice Cream Cake 5.
 - En simple: la página muestra lo que hay en casa después del recuento.
+
+### [precios] Promo Blacksheep 55K y LUMA 40K; Boost Mix sale de promo — index.html
+- Técnico: Blacksheep $30.000 → $28.500 (2 × $27.000), `promoOrder:2`; LUMA $26.000 → $24.500 (2 × $23.000), `promoOrder:3`; EBCREATE pasa a 4; Boost Mix $27.000 → $28.500 sin tachado y con el combo normal (2 × $27.000).
+- En simple: las promos son Ice King, Blacksheep, LUMA y EBCREATE. Ninguna pierde plata con combo + 20% del pase.

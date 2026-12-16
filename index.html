@@ -8008,7 +8008,8 @@ const CATALOG = [
   // 11/12: agotado (se vendieron Pineapple Ice y Mango Ice).
   // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
   // 14/12: sin promo, $26.000. Ganancia $7.740; peor caso (combo -$1.500 + pase 20%) = $19.600 → +$1.340.
-  {name:'LUMA 40K', price:26000, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
+  // 17/12 PROMO: $24.500, tachado $26.000 (-6%), 2 × $23.000. Costo $18.260: peor caso (2 + pase 20%) = $18.400 → +$140.
+  {name:'LUMA 40K', price:24500, originalPrice:26000, promo:true, promoOrder:3, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},
     {name:'Grape Ice 🍇❄️', stock:1},
     {name:'Mango Ice 🥭❄️', stock:1},{name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
@@ -8019,7 +8020,7 @@ const CATALOG = [
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
-  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:3, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:4, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐', stock:2},{name:'Black Mint 🌿', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1},
     {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Sour Fcuking Fab 🍋', stock:1},{name:'Strawberry Blend 🍓', stock:5},{name:'Strawberry Raspberry Frost 🍓❄️', stock:1},
@@ -8034,7 +8035,8 @@ const CATALOG = [
   // 13/12: entra con S12923 (en la cotización figura como "IGNITE VMIX 40K NEW"; costo USD 12 + 0,50 → $20.750).
   // 14/12 PROMO: $27.000, tachado $28.500 (-5%), combo propio -$1.000 cada 2 (2 × $26.500):
   // con el combo normal (-$1.500 c/u) perdería. Ganancia $6.250; peor caso (2 + pase 20%) = $21.200 → +$450.
-  {name:'IGNITE BOOST MIX', price:27000, originalPrice:28500, promo:true, promoOrder:2, comboOff:1000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
+  // 17/12: fuera de promo, $28.500 con el combo normal (2 × $27.000): peor caso $21.600 → +$850.
+  {name:'IGNITE BOOST MIX', price:28500, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
     // 14/12: vendidos Banana Cherry + Grape Ice, Pineapple + Coconut y Triple Berry Ice + Grape Ice (1 c/u).
     {name:'Strawberry Grape Ice 🍓🍇 + Kiwi Watermelon Ice 🥝🍉', stock:1},
@@ -8054,7 +8056,8 @@ const CATALOG = [
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
      + ~$9.250 de margen → $30.000; en oferta a $28.000 (tachado $35.000, -20%). */
   // 13/12: entra con S12923 (costo USD 12,50 + 0,50 → $21.580). $30.000: peor caso $22.800 → +$1.220.
-  {name:'BLACKSHEEP 55K', price:30000, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
+  // 17/12 PROMO: $28.500, tachado $30.000 (-5%), 2 × $27.000. Costo $21.580: peor caso (2 + pase 20%) = $21.600 → +$20.
+  {name:'BLACKSHEEP 55K', price:28500, originalPrice:30000, promo:true, promoOrder:2, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
     {name:'Aloe Grape 🍇', stock:2},{name:'Blue Razz Ice 🫐❄️', stock:2},{name:'Blueberry Watermelon 🫐🍉', stock:4},
     {name:'Cool Mint 🌿', stock:2},{name:'Miami Mint 🌿', stock:1},{name:'Mixed Berry 🫐🍓', stock:1},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:1}
