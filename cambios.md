@@ -211,3 +211,7 @@
 ### [estética] Foto nueva del LUMA 40K (rojo, Cherry Ice) — img/productos, index.html
 - Técnico: recorte de `fotos/luma 40k 1.webp` (solo el vape, sin fondo blanco ni cartel naranja), agrandado ×4 con Real-ESRGAN local y letras "CHERRY ICE" rehechas. 432×1400 y 197×640, `?v=4`. En ≥820px `.modal-media` pasa a `align-self:flex-start; position:sticky; top:30px`.
 - En simple: el LUMA se ve rojo y más nítido; en la compu la foto del detalle queda arriba y acompaña al bajar por los sabores (antes caía abajo en los vapes con muchos sabores).
+
+### [stock] Recuento 16/12 — index.html
+- Técnico: bajan Ice King (Cherry Fuse 1, Sour Apple Ice 2, Strawberry Ice 1), EBCREATE (Strawberry Raspberry Frost 1) y Boost Mix (Strawberry Grape + Kiwi Watermelon 1, Watermelon + Grape 1). Salen: TE30K Peach Mango Watermelon; LUMA Blue Mint, Cherry Ice e Icy Melon; EBCREATE Blue Razz Ice y Winter Mint; Boost Mix Kiwi Passion Guava + Strawberry; V500 Cool Menthol; Dozo Sour Headbandz. Phenom: Green Crack 1, Ice Cream Cake 5.
+- En simple: la página muestra lo que hay en casa después del recuento.
