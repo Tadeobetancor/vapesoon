@@ -239,3 +239,6 @@
 ### [estética] Liquidación en índigo apagado (modelo D)
 - Tarjeta de liquidación más oscura y azulada en lugar del violeta fuerte.
 - Botón "Ver sabores" transparente con borde claro, para que combine.
+
+### [estética] Envíos: "Llega al día siguiente" en azul lavanda
+- Antes era naranja y se veía amarillo; ahora combina con la liquidación.
