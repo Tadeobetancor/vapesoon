@@ -9981,7 +9981,7 @@ function paintShipSummary(){
   if(!selectedLocality){ box.classList.add('hidden'); box.innerHTML = ''; return; }
   const ship = selectedLocality.ship;
   const rows = [];
-  if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>Tu pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
+  if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>🛍️ Tu pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
   rows.push(`<div class="fs-row"><span>🛵 Envío a ${selectedLocality.name}</span><b>${ship != null ? money(ship) : 'A coordinar'}</b></div>`);
   if(pendingOrderTotal != null && ship != null) rows.push(`<div class="fs-row fs-total"><span>Total con envío</span><b>${money(pendingOrderTotal + ship)}</b></div>`);
   box.innerHTML = rows.join('') + '<div class="fs-pay"><span class="fs-pay-t">💵 El envío lo pagás con:</span>' +
@@ -10729,7 +10729,9 @@ function flyToCart(fromRect, src, done){
   // (offsetLeft/Top ignoran transforms).
   const tx = cartBar.offsetLeft + cartBarIcon.offsetLeft + cartBarIcon.offsetWidth / 2;
   const ty = cartBar.offsetTop + cartBarIcon.offsetTop + cartBarIcon.offsetHeight / 2;
-  const size = Math.min(fromRect.width, fromRect.height, 220);
+  // 18/12: se veía muy chiquita → más grande, con un "salto" al principio y
+  // achicándose menos, para que se vea bien que cae al carrito.
+  const size = Math.max(220, Math.min(fromRect.width, fromRect.height, 320));
   const img = document.createElement('img');
   img.className = 'fly-img';
   img.src = src;
@@ -10739,12 +10741,13 @@ function flyToCart(fromRect, src, done){
   const sy = fromRect.top + fromRect.height / 2 - size / 2;
   const ex = tx - size / 2, ey = ty - size / 2;
   // Arco: sube un poco y después cae al carrito.
-  const mx = sx + (ex - sx) * .5, my = Math.min(sy, ey) - 60;
+  const mx = sx + (ex - sx) * .5, my = Math.max(20, Math.min(sy, ey) - 90);
   const anim = img.animate([
     {transform:`translate(${sx}px,${sy}px) scale(1) rotate(0deg)`, opacity:1},
-    {transform:`translate(${mx}px,${my}px) scale(.55) rotate(-12deg)`, opacity:1, offset:.45},
-    {transform:`translate(${ex}px,${ey}px) scale(.12) rotate(8deg)`, opacity:.6}
-  ], {duration:820, easing:'cubic-bezier(.45,0,.25,1)', fill:'forwards'});
+    {transform:`translate(${sx}px,${sy - 14}px) scale(1.15) rotate(-4deg)`, opacity:1, offset:.16},
+    {transform:`translate(${mx}px,${my}px) scale(.9) rotate(-12deg)`, opacity:1, offset:.5},
+    {transform:`translate(${ex}px,${ey}px) scale(.32) rotate(8deg)`, opacity:.9}
+  ], {duration:1050, easing:'cubic-bezier(.45,0,.25,1)', fill:'forwards'});
   anim.onfinish = ()=>{ img.remove(); done && done(); };
 }
 

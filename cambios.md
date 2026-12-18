@@ -242,3 +242,7 @@
 
 ### [estética] Envíos: "Llega al día siguiente" en azul lavanda
 - Antes era naranja y se veía amarillo; ahora combina con la liquidación.
+
+### [estética] Carrito: animación más grande y 🛍️ en "Tu pedido"
+- La foto que cae al carrito es más grande, da un saltito y se achica menos.
+- En el resumen del envío, "Tu pedido" lleva 🛍️ como el envío lleva 🛵.
