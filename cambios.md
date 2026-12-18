@@ -249,3 +249,7 @@
 
 ### [estética] Ice King: un solo vape en el detalle y en la animación
 - La foto de varios colores queda solo en la cartelera.
+
+### [stock] Recuento 18/12 — index.html
+- Técnico: 21 unidades menos que el recuento del 16/12. Bajan LUMA (Peach Mango Watermelon 1, Sour Strawberry 1, Strawberry Ice 4, Watermelon Ice 3), EBCREATE (Triple Berry 1), Blacksheep (Blue Razz Ice 1) y Phenom (Ice Cream Cake 4). Salen: Ice King Cherry Fuse, Melon Grape Menthol y Strawberry Ice; LUMA Banana, Grape y Mango Ice; EBCREATE Blackberry Grape, Strawberry Raspberry Frost y Tropical Baja; V500 Green Apple Peach Kiwi; Dozo completo (`outOfStock:true`, no vino en la lista).
+- En simple: la página muestra lo que hay en casa después del recuento.
