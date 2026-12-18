@@ -1136,6 +1136,13 @@ main{position:relative;z-index:1;}
   box-shadow:0 18px 40px -12px rgba(232,67,58,.35);
 }
 .p-card--oos .p-cta{color:var(--red-cap);}
+/* Agotado que se sigue mostrando (`showSoldOut`, ej. Dozo): todo en gris, con su cartel. */
+.p-card.p-card--gris, .p-card.p-card--gris.reveal{filter:grayscale(1);opacity:.78;border-color:rgba(255,255,255,.18);}
+.p-card.p-card--gris:hover{border-color:rgba(255,255,255,.3);box-shadow:none;}
+.p-card--gris .p-glyph{opacity:.6;}
+.p-sinstock{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-6deg);z-index:4;padding:9px 20px;border-radius:10px;
+  background:#5a5f66;border:1.5px solid #aab0b8;color:#fff;font:800 16px/1 'Poppins',sans-serif;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 20px -8px #000;}
+.p-card.p-card--gris .p-cta--gris{background:#3a3e45;border:1px solid #5a5f66;color:#d5d8dc;box-shadow:none;justify-content:center;}
 
 /* Promo cards (LUMA, IGNITE V500): a richer cobalt-to-
    violet card with a spotlight behind the photo, a slowly spinning gradient
@@ -10409,7 +10416,7 @@ const THC_PRODUCTS = [
     // 11/12: promo de lanzamiento. El precio final sigue siendo $69.000 (lo pidió el dueño);
     // $79.000 es solo el precio tachado de referencia → -13%.
     price:69000, originalPrice:79000,
-    outOfStock:true, // 18/12: no está en el recuento
+    outOfStock:true, showSoldOut:true, // 18/12: sin stock, pero se sigue viendo en gris con el cartel "Sin stock" (al volver: sacar las dos)
     photo:'dozo_solo', // solo el vape, sin la caja (recortado de dozo.webp)
     category:'thc', gramsShort:'2,5g', scene:'dozo_escena',
     theme:{b1:'#3a1f1a', b2:'#1c1012', acc:'#ff9a76'},
@@ -10464,20 +10471,21 @@ let thcActiveProduct = null;
 let thcDetailOpenedAt = 0;
 
 function renderThcCarousel(){
-  thcCarousel.innerHTML = '<div class="carousel-spacer" aria-hidden="true"></div>' + THC_SHUFFLED.filter(p => !p.outOfStock).map(p => `
-    <div class="p-card reveal" data-key="${p.key}" style="--accent:${THC_ACCENT.main};--accent-fade:${THC_ACCENT.fade};--accent-shadow:${THC_ACCENT.shadow}">
+  thcCarousel.innerHTML = '<div class="carousel-spacer" aria-hidden="true"></div>' + THC_SHUFFLED.filter(p => !p.outOfStock || p.showSoldOut).sort((a, b) => !!a.outOfStock - !!b.outOfStock).map(p => `
+    <div class="p-card reveal${p.outOfStock ? ' p-card--oos p-card--gris' : ''}" data-key="${p.key}" style="--accent:${THC_ACCENT.main};--accent-fade:${THC_ACCENT.fade};--accent-shadow:${THC_ACCENT.shadow}">
+      ${p.outOfStock ? '<div class="p-sinstock">Sin stock</div>' : ''}
       <div class="p-puffs">${p.grams.toUpperCase()}</div>
       <div class="p-glyph">${productGlyphHTML(p)}</div>
       <div class="p-name-row">
         <div class="p-name">${p.name}</div>
-        ${formatPrice(p.price, p.originalPrice)}
+        ${formatPrice(p.price, p.outOfStock ? null : p.originalPrice)}
       </div>
 
-      <div class="p-cta p-cta--thc">
+      ${p.outOfStock ? '<div class="p-cta p-cta--gris"><span>Ver más</span></div>' : `<div class="p-cta p-cta--thc">
         <span class="thc-fx" aria-hidden="true">${(p.key === 'shroomz' ? ['🍄','✨','🍄','✨'] : ['🌿','🌸','🍃','🌼']).map(e => `<i>${e}</i>`).join('')}</span>
         <span>Ver sabores</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      </div>`}
     </div>`).join('') + '<div class="carousel-spacer" aria-hidden="true"></div>';
 
   thcCarousel.querySelectorAll('.p-card').forEach(card=>{
