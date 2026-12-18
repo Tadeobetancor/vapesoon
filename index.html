@@ -1986,6 +1986,19 @@ main{position:relative;z-index:1;}
 .fz-item-badge.same-day{background:rgba(62,207,110,.16);color:var(--green-thc);}
 .fz-item-badge.next-day{background:rgba(91,170,255,.16);color:var(--blue-bright);}
 .fz-empty{padding:16px 14px;text-align:center;color:var(--ink-dim);font-size:13px;}
+/* 17/12: lista de localidades más clara — fondo oscuro, nombre grande a la izquierda y, a la
+   derecha, el precio grande con "Llega en el día" (verde) o "Llega al día siguiente" (naranja). */
+#fulfillZoneSuggestions{background:#0b1a33;border-color:rgba(140,190,255,.22);max-height:162px;text-align:left;}
+#fulfillZoneSuggestions .fz-item{position:relative;padding:11px 14px 11px 18px;border-bottom:1px solid rgba(255,255,255,.07);}
+#fulfillZoneSuggestions .fz-item::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--fz-c,transparent);}
+#fulfillZoneSuggestions .fz-hoy{--fz-c:#3ecf6e;}
+#fulfillZoneSuggestions .fz-sig{--fz-c:#ffae42;}
+#fulfillZoneSuggestions .fz-item:hover, #fulfillZoneSuggestions .fz-item:active{background:rgba(91,170,255,.12);}
+#fulfillZoneSuggestions .fz-item-name{font-size:15.5px;font-weight:600;color:#fff;text-align:left;line-height:1.2;}
+#fulfillZoneSuggestions .fz-item-partido{font-size:12px;font-weight:500;color:#8fb0d8;margin-top:2px;text-align:left;}
+.fz-item-ship{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;}
+.fz-item-ship b{font:800 16px/1 'Poppins',sans-serif;color:#fff;letter-spacing:-.2px;}
+.fz-item-ship small{font:600 11px/1.1 'Poppins',sans-serif;color:var(--fz-c,#8fb0d8);white-space:nowrap;}
 .fulfill-zone-note{
   margin-top:10px;
   padding:10px 13px;
@@ -6431,6 +6444,25 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
 }
 .p-card.p-card--fav{box-shadow:0 22px 46px -20px rgba(0,0,0,.9), 0 12px 32px -16px var(--fav-soft);}
 
+/* CARTELERA (17/12): Ice King y EBCREATE en grande, una al lado de la otra; pasan solas
+   cada 4 s (startCartel). También están en el catálogo de abajo; fuera de la grilla no se muestra. */
+.cartel-foot{display:none;}
+.catalog:not(.grid-mode) .cartel{display:none!important;}
+.catalog.grid-mode .cartel{display:block;grid-column:1/-1;min-width:0;margin:0 -16px;}
+.catalog.grid-mode .cartel-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:4px 16px 18px;scroll-padding:0 16px;overscroll-behavior-x:contain;}
+.catalog.grid-mode .cartel-track::-webkit-scrollbar{display:none;}
+.catalog.grid-mode .cartel .p-card{flex:0 0 100%;scroll-snap-align:start;opacity:1;transform:none;}
+@media(min-width:640px){
+  .catalog.grid-mode .cartel{margin:0 -24px;}
+  .catalog.grid-mode .cartel-track{padding:4px 24px 18px;scroll-padding:0 24px;}
+}
+.p-card.p-card--fav[data-rib]::before{content:attr(data-rib);}
+.catalog.grid-mode .cartel-foot{display:flex;justify-content:center;margin:-6px 0 8px;}
+.cartel-dots{display:flex;gap:6px;}
+.cartel-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.25);transition:width .35s var(--ease), background .35s;}
+.cartel-dots i.on{width:18px;background:rgba(255,255,255,.9);}
+
 @media (prefers-reduced-motion: reduce){
   .p-card--fav .p-glyph::before, .modal-media.fav .modal-media-frame::before{animation:none;}
   .fav-shine{display:none!important;}
@@ -7153,7 +7185,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
       </div>
       <div class="footer-col">
         <h3 class="footer-col-title">Hablemos</h3>
-        <a class="footer-link footer-link--wpp" href="https://wa.me/5491131635898?text=%C2%A1Hola%20Vapesoon!%20Quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">
+        <a class="footer-link footer-link--wpp" href="https://wa.me/5491131635898?text=Hola%20Vapesoon!%20Tengo%20una%20consulta%3A%20" target="_blank" rel="noopener">
           <span class="footer-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.71 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.65.5.24.56.8 1.94.87 2.08.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13.99 2.07 1.31 2.36 1.46.29.15.46.13.63-.05.17-.19.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.72-.17 1.4z"/></svg></span>
           <span><b>WhatsApp</b><small>Respondemos rápido</small></span>
         </a>
@@ -7443,7 +7475,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         <button class="acct-btn acct-btn--alt" id="acctToRegister" type="button">Crear cuenta</button>
         <button class="acct-btn acct-btn--main" id="acctLoginBtn" type="submit">Ingresar</button>
       </div>
-      <a class="acct-forgot" href="https://wa.me/5491131635898?text=%C2%A1Hola%20Vapesoon!%20No%20me%20acuerdo%20con%20qu%C3%A9%20n%C3%BAmero%20me%20registr%C3%A9" target="_blank" rel="noopener">¿Olvidaste tu cuenta?</a>
+      <a class="acct-forgot" href="https://wa.me/5491131635898?text=Hola%20Vapesoon!%20No%20me%20acuerdo%20con%20qu%C3%A9%20n%C3%BAmero%20me%20registr%C3%A9%20en%20la%20p%C3%A1gina." target="_blank" rel="noopener">¿Olvidaste tu cuenta?</a>
     </form>
 
     <!-- Crear cuenta -->
@@ -7728,7 +7760,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="cart-badge" id="wholesaleCartFabBadge">0</span>
   </button>
-  <a class="fab wholesale-fab-wpp" href="https://wa.me/5491151244554?text=%C2%A1Hola!%20Quiero%20hacer%20una%20consulta%20sobre%20el%20cat%C3%A1logo%20mayorista." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+  <a class="fab wholesale-fab-wpp" href="https://wa.me/5491151244554?text=Hola%20Fran!%20Tengo%20una%20consulta%20sobre%20el%20cat%C3%A1logo%20mayorista%3A%20" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.71 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.65.5.24.56.8 1.94.87 2.08.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13.99 2.07 1.31 2.36 1.46.29.15.46.13.63-.05.17-.19.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.72-.17 1.4z"/></svg>
   </a>
   </div>
@@ -7819,7 +7851,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="cart-badge" id="cartBadge">0</span>
   </button>
-  <a class="fab fab-wpp" id="fabWpp" href="https://wa.me/5491131635898?text=%C2%A1Hola%20Vapesoon!%20Quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="¿Dudas? Escribinos por WhatsApp">
+  <a class="fab fab-wpp" id="fabWpp" href="https://wa.me/5491131635898?text=Hola%20Vapesoon!%20Tengo%20una%20consulta%3A%20" target="_blank" rel="noopener" aria-label="¿Dudas? Escribinos por WhatsApp">
     <span class="fab-tip" aria-hidden="true">¿Dudas? <b>Escribinos</b> 💬</span>
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.71 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.65.5.24.56.8 1.94.87 2.08.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13.99 2.07 1.31 2.36 1.46.29.15.46.13.63-.05.17-.19.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.72-.17 1.4z"/></svg>
   </a>
@@ -7873,6 +7905,7 @@ window.__PRODUCT_PHOTOS__ = {
   'vmix': 'img/productos/sm/vmix.webp?v=3',
   'ice_king': 'img/productos/sm/ice_king.webp?v=4',
   'ice_king_colores': 'img/productos/sm/ice_king_colores.webp?v=1',
+  'ebcreate_grupo': 'img/productos/sm/ebcreate_grupo.webp?v=1',
   'elfbar_summer': 'img/productos/sm/elfbar_summer.webp?v=1',
   'sweet_king': 'img/productos/sm/sweet_king.webp?v=3',
   'blvk': 'img/productos/sm/blvk.webp?v=3',
@@ -7964,7 +7997,7 @@ const CATALOG = [
   // 12/12: PROMO $28.000 (tachado $32.000, -13%) y llevando 2 $27.000 c/u (combo propio -$2.000).
   // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
   // 13/12: $28.500 (2 x $27.500 c/u): peor caso 27.500 × 0,8 = $22.000 → sin pérdida (antes −$400).
-  {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:1, comboOff:2000, popular:true, puffs:40000, photo:'ice_king_colores', cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+  {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:3, cartel:{order:1, listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king_colores', cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:1},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
     {name:'Melon Grape Menthol 🍈🍇🌿', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:2},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:2},{name:'Mango Magic 🥭❄️', stock:3},
@@ -7973,14 +8006,16 @@ const CATALOG = [
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
   // 13/12: sin promo (mismo precio, sin tachado).
-  {name:'ELFBAR SUMMER', price:28500, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, flavors:[
+  // 17/12: LIQUIDACIÓN (se venden poco) a $26.500, tachado $28.500. Sin combo ni pase: +$8.240 c/u.
+  {name:'ELFBAR SUMMER', price:26500, originalPrice:28500, clearance:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, flavors:[
     {name:'Neon Twist 🍋🍊❄️', stock:3}
   ]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
   // 05/12: sin promo, precio normal $27.000. Costo (10,5 + 0,50) × 1660 = $18.260;
   // peor caso (combo -$1.500 + pase 20%) = $20.400 → sin pérdida.
   // 13/12: $28.500, igual que Ice King y Summer: peor caso +$3.340.
-  {name:'ELFBAR SWEET KING', price:28500, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
+  // 17/12: LIQUIDACIÓN a $25.000, tachado $28.500. Sin combo ni pase: +$6.740 c/u.
+  {name:'ELFBAR SWEET KING', price:25000, originalPrice:28500, clearance:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
     {name:'Raspberry Orange 🍓🍊', stock:3},{name:'Lemon Heads 🍋', stock:1}
   ]},
   /* Cotización Italia Shop S12767 (25/11/2026), costo = (USD + pase 0,50) × 1660.
@@ -7998,7 +8033,8 @@ const CATALOG = [
   ]},
   // Costo USD 8,10 → $13.450
   // 13/12: $24.000: peor caso +$3.720.
-  {name:'MIBO 35K', price:24000, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
+  // 17/12: LIQUIDACIÓN a $21.000, tachado $24.000. Sin combo ni pase: +$7.550.
+  {name:'MIBO 35K', price:21000, originalPrice:24000, clearance:true, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
     {name:'Mango Peach Ice 🥭🍑❄️', stock:1}
   ]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
@@ -8009,7 +8045,7 @@ const CATALOG = [
   // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
   // 14/12: sin promo, $26.000. Ganancia $7.740; peor caso (combo -$1.500 + pase 20%) = $19.600 → +$1.340.
   // 17/12 PROMO: $24.500, tachado $26.000 (-6%), 2 × $23.000. Costo $18.260: peor caso (2 + pase 20%) = $18.400 → +$140.
-  {name:'LUMA 40K', price:24500, originalPrice:26000, promo:true, promoOrder:3, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
+  {name:'LUMA 40K', price:24500, originalPrice:26000, promo:true, promoOrder:1, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Banana Ice 🍌❄️', stock:1},
     {name:'Grape Ice 🍇❄️', stock:1},
     {name:'Mango Ice 🥭❄️', stock:1},{name:'Peach Mango Watermelon 🍑🥭🍉', stock:2},{name:'Pineapple Ice 🍍❄️', stock:1},
@@ -8020,7 +8056,7 @@ const CATALOG = [
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
-  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:4, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:4, cartel:{order:2, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐', stock:2},{name:'Black Mint 🌿', stock:1},{name:'Blackberry Grape 🫐🍇', stock:1},
     {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Sour Fcuking Fab 🍋', stock:1},{name:'Strawberry Blend 🍓', stock:5},{name:'Strawberry Raspberry Frost 🍓❄️', stock:1},
@@ -8367,13 +8403,19 @@ const arrowNextBtn = document.getElementById('arrowNext');
 
 function totalStock(p){ return p.flavors.reduce((s,f)=>s+f.stock,0); }
 
-function productGlyphHTML(p){
-  const scaleStyle = p.photoScale ? ` style="--photo-scale:${p.photoScale}"` : '';
-  if(p.photo && window.__PRODUCT_PHOTOS__ && window.__PRODUCT_PHOTOS__[p.photo]){
-    const src = window.__PRODUCT_PHOTOS__[p.photo];
+function productGlyphHTML(p, wide, plain){
+  // Cartelera (17/12): en la tarjeta ancha va la foto de a varios (`cartel.photo`).
+  const cp = wide && p.cartel && p.cartel.photo;
+  const lp = !cp && plain && p.cartel && p.cartel.listPhoto;
+  const scale = cp ? p.cartel.scale : lp ? p.cartel.listScale : p.photoScale;
+  const scaleStyle = scale ? ` style="--photo-scale:${scale}"` : '';
+  // Abajo, como producto común, puede ir otra foto (`cartel.listPhoto`: el Ice King solo).
+  const photoKey = cp || (plain && p.cartel && p.cartel.listPhoto) || p.photo;
+  if(photoKey && window.__PRODUCT_PHOTOS__ && window.__PRODUCT_PHOTOS__[photoKey]){
+    const src = window.__PRODUCT_PHOTOS__[photoKey];
     const img = `<img class="mascot-hero product-photo" loading="lazy" decoding="async" src="${src}" alt="${p.name}"${scaleStyle}>`;
     // "Más pedido": la foto lleva encima un reflejo de luz con la misma forma (.fav-shine).
-    return p.popular ? `<span class="fav-ph">${img}<span class="fav-shine" style="--src:url('${src}')"></span></span>` : img;
+    return wide ? `<span class="fav-ph">${img}<span class="fav-shine" style="--src:url('${src}')"></span></span>` : img;
   }
   return `<img class="mascot-hero" loading="lazy" decoding="async" src="${window.__MASCOT__}" alt=""${scaleStyle}>`;
 }
@@ -8454,12 +8496,19 @@ function cartConfirmHTML(){
    card via "Comprar ahora" / "Agregar al carrito". Vapes always keep
    the "Ver sabores" picker regardless of how many flavors are left, so the
    catalog reads consistently even when a vape happens to be down to one. */
-function productCardHTML(p, i, badgeText, showPuffs){
+let cartelOn = false; // la cartelera está armada (orden de siempre, vista grilla)
+function productCardHTML(p, i, badgeText, showPuffs, inCartel){
   const oos = isOutOfStock(p);
+  // Tarjeta ancha: la del "Más pedido" y las de la cartelera.
+  const wide = !oos && (!!inCartel || (!!p.popular && !cartelOn));
+  const cartelVars = inCartel && p.cartel && p.cartel.glow ? `;--fav-glow:conic-gradient(from 210deg, ${p.cartel.glow}, ${p.cartel.glow.split(',')[0]});--fav-tint:${p.cartel.tint}` : '';
+  const cartelRib = inCartel && p.cartel && p.cartel.rib ? ` data-rib="${p.cartel.rib}"` : '';
   const clearance = !oos && !!p.clearance;
   const preorder = !oos && !!p.preorder;
   // Liquidación reusa el look de oferta (borde que gira, brillo) en índigo.
-  const promo = !oos && (!!p.promo || clearance);
+  // 17/12: con la cartelera armada, sus productos se ven abajo como comunes (sin look de oferta).
+  const plain = cartelOn && !!p.cartel && !inCartel;
+  const promo = !oos && !plain && (!!p.promo || clearance);
   // Elfbar Ice King's permanent "⭐ Favorito" tag — a fixed flagship marker,
   // independent of sort order or which card the dynamic "Más pedido" badge
   // happens to land on (see the `flagship` flag in CATALOG and the skip for
@@ -8467,7 +8516,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
   const flagship = !oos && !!p.flagship;
   // Halo helado que respira + gotitas sobre la foto (.p-card--icy): desde el 13/12 lo llevan
   // TODOS los vapes en promo (`promo:true`, no Apple); `icy:true` lo fuerza en uno que no esté en promo.
-  const icy = !oos && (!!p.icy || (!!p.promo && p.category !== 'apple'));
+  const icy = !oos && !plain && (!!p.icy || (!!p.promo && p.category !== 'apple'));
   // 14/12: las promos llevan solo el halo; las burbujitas/destellos (.p-frost) solo con `icy:true`.
   const acc = clearance ? CLEARANCE_ACCENT : promo ? PROMO_ACCENT : ACCENTS[i % ACCENTS.length];
   const variantWordPlural = p.variantWordPlural || 'sabores';
@@ -8511,15 +8560,15 @@ function productCardHTML(p, i, badgeText, showPuffs){
       </div>`;
 
   return `
-    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${!oos && p.popular ? ' p-card--fav' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}">
+    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${wide ? ' p-card--fav' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}${cartelVars}"${cartelRib}>
       ${oos ? '<div class="p-badge p-badge--oos">Sin stock</div>' : (promo || flagship || preorder) ? '' : (badgeText ? `<div class="p-badge${badgeText === 'Más pedido' ? ' p-badge--popular' : ''}">${badgeText}</div>` : '')}
       ${promo ? '<span class="p-shine" aria-hidden="true"></span>' : ''}
       ${icy && p.icy ? '<span class="p-frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></span>' : ''}
       ${showPuffs && p.puffs != null ? `<div class="p-puffs">${formatPuffs(p.puffs)}${realChip}</div>` : ''}
-      <div class="p-glyph">${glyphTags}${productGlyphHTML(p)}${realHTML}</div>
+      <div class="p-glyph">${glyphTags}${productGlyphHTML(p, wide, plain)}${realHTML}</div>
       <div class="p-name-row">
         <div class="p-name">${p.name}</div>
-        ${formatPrice(p.price, p.originalPrice)}
+        ${formatPrice(p.price, plain ? null : p.originalPrice)}
       </div>
       <div class="p-meta">
         <span>${oos ? 'Sin stock por el momento'
@@ -8528,7 +8577,7 @@ function productCardHTML(p, i, badgeText, showPuffs){
           : p.flavors.length + ' ' + variantCountWord}</span>
       </div>
       ${actionsHTML}
-      ${!oos && p.popular ? favExtrasHTML(p, units) : ''}
+      ${wide ? favExtrasHTML(p, units) : ''}
       ${oos || singleVariant ? '' : flavorPeekHTML(p.name, variantWordPlural.charAt(0).toUpperCase() + variantWordPlural.slice(1), p.flavors.map(f => f.name))}
     </div>`;
 }
@@ -8674,7 +8723,9 @@ function renderProducts(){
   // pitadas"/"Más vendidos") is the customer's own choice, so it isn't overridden.
   // `pinFirst`: va primero después de las ofertas (ej. Elfbar Trio).
   // 14/12: promos primero (por promoOrder), liquidación al final y el resto por sabores disponibles (ver availFlavors).
-  const defaultRank = p => p.clearance ? 1000 : p.promo ? (p.promoOrder || 99) : 100;
+  // Los de la cartelera ya están arriba en grande: abajo se ordenan como uno más.
+  const cartelReady = sortMode === null && vapeIndices.filter(i => CATALOG[i].cartel && !isOutOfStock(CATALOG[i])).length > 1;
+  const defaultRank = p => p.clearance ? 1000 : (p.promo && !(cartelReady && p.cartel)) ? (p.promoOrder || 99) : 100;
   const inStockVapeIndices = vapeIndices.filter(i => !isOutOfStock(CATALOG[i])).sort((a, b) => {
     const pa = CATALOG[a], pb = CATALOG[b];
     if(sortMode === 'puffs') return (pb.puffs||0) - (pa.puffs||0);
@@ -8697,13 +8748,25 @@ function renderProducts(){
   // sort position), landing on the first regular card instead.
   // Si algún modelo tiene `popular:true`, la etiqueta es suya y no se reparte.
   let popularBadgeGiven = CATALOG.some(p => p.popular && !isOutOfStock(p));
-  const entries = inStockVapeIndices.map((i) => {
+  // CARTELERA (17/12): en el orden de siempre, las promos con `cartel` van juntas arriba,
+  // en grande, y pasan solas cada 4 s (ver startCartel). Con otro orden se ven como siempre.
+  const cartelIdx = sortMode === null ? inStockVapeIndices.filter(i => CATALOG[i].cartel).sort((a, b) => CATALOG[a].cartel.order - CATALOG[b].cartel.order) : [];
+  const useCartel = cartelIdx.length > 1;
+  cartelOn = useCartel;
+  // 17/12: los de la cartelera también siguen en el catálogo de abajo (hay quien baja sin mirarla).
+  const listIdx = inStockVapeIndices;
+  const entries = listIdx.map((i) => {
     const p = CATALOG[i];
     const giveBadge = sortMode === null && !p.promo && !p.clearance && !p.preorder && !p.flagship && !popularBadgeGiven;
     if(giveBadge) popularBadgeGiven = true;
     return { html: productCardHTML(p, i, giveBadge ? 'Más pedido' : null, true) };
   }); // los vapes de THC van solo por el filtro "Vapes con THC" (11/12)
-  const cardsHTML = entries.map(e => e.html).join('');
+  const cartelCards = useCartel ? cartelIdx.map(i => productCardHTML(CATALOG[i], i, null, true, true)) : [];
+  const cartelHTML = useCartel ? `<div class="cartel" aria-roledescription="carrusel">
+      <div class="cartel-track">${cartelCards.join('')}${cartelCards[0].replace('<div class="p-card', '<div aria-hidden="true" class="cartel-clone p-card')}</div>
+      <div class="cartel-foot"><div class="cartel-dots">${cartelIdx.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div></div>
+    </div>` : '';
+  const cardsHTML = cartelHTML + entries.map(e => e.html).join('');
   const cardCount = entries.length;
 
   productCarousel.innerHTML = '<div class="carousel-spacer" aria-hidden="true"></div>' +
@@ -8711,8 +8774,11 @@ function renderProducts(){
     '<div class="carousel-spacer" aria-hidden="true"></div>';
 
   wireProductCards(productCarousel);
-  watchOffscreen(productCarousel, '.p-card');
-  revealOnScroll(productCarousel, '.p-card');
+  // Solo las tarjetas sueltas: las de la cartelera no "suben" al aparecer ni se pausan al salir
+  // (si no, la copia y la original quedaban desfasadas y la foto pegaba un saltito al volver a empezar).
+  watchOffscreen(productCarousel, ':scope > .p-card, .cartel');
+  revealOnScroll(productCarousel, ':scope > .p-card');
+  startCartel(productCarousel.querySelector('.cartel'));
   if(!gridVisible) gridVisible = gridColumns() * GRID_ROWS_PER_STEP;
   applyGridLimit();
   renderCarouselDots(productDots, productCarousel, cardCount);
@@ -8720,6 +8786,65 @@ function renderProducts(){
     updateActiveDot(productCarousel, productDots);
     updateCarouselArrows(productCarousel, arrowPrevBtn, arrowNextBtn);
   });
+}
+
+/* ---- CARTELERA: cada 4 s (contados desde que está a la vista) pasa a la siguiente con un
+   deslizamiento lento; después de la última vuelve a empezar (la copia de la primera al final
+   hace que no se note el salto). Se frena mientras la tocan, si no se ve o hay un detalle abierto. ---- */
+const CARTEL_WAIT = 4000, CARTEL_SLIDE = 1100;
+let cartelTimer = null, cartelIO = null;
+function startCartel(el){
+  clearTimeout(cartelTimer); cartelTimer = null;
+  if(cartelIO){ cartelIO.disconnect(); cartelIO = null; }
+  if(!el) return;
+  const track = el.querySelector('.cartel-track');
+  const dots = [...el.querySelectorAll('.cartel-dots i')];
+  const n = dots.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false, sliding = false;
+  const step = () => (track.children[1].offsetLeft - track.children[0].offsetLeft) || track.clientWidth;
+  const pos = () => Math.round(track.scrollLeft / step());
+  const paint = () => { const k = pos() % n; dots.forEach((d, j) => d.classList.toggle('on', j === k)); };
+  const wrap = () => { if(pos() >= n){ track.style.scrollSnapType = 'none'; track.scrollLeft -= n * step(); track.style.scrollSnapType = ''; } paint(); };
+  const wait = (ms = CARTEL_WAIT) => { clearTimeout(cartelTimer); cartelTimer = setTimeout(tick, ms); };
+  function slide(){
+    const from = track.scrollLeft, to = (pos() + 1) * step();
+    if(reduce){ track.scrollLeft = to; wrap(); return wait(); }
+    sliding = true; track.style.scrollSnapType = 'none';
+    const t0 = performance.now();
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    (function frame(now){
+      if(!sliding) return; // la tocaron a mitad de camino: se la dejamos a ella
+      const k = Math.min(1, (now - t0) / CARTEL_SLIDE);
+      track.scrollLeft = from + (to - from) * ease(k);
+      if(k < 1) return requestAnimationFrame(frame);
+      track.style.scrollSnapType = ''; sliding = false; wrap(); wait();
+    })(t0);
+  }
+  // Mientras está la intro de la página o un detalle abierto, no cuenta: al irse, la primera
+  // se muestra los 4 s completos.
+  let blocked = false;
+  function tick(){
+    if(document.getElementById('intro') || document.querySelector('.modal-overlay.open')){ blocked = true; return wait(400); }
+    if(blocked){ blocked = false; return wait(); }
+    if(!visible || document.hidden || !document.getElementById('catalog').classList.contains('grid-mode')) return wait(1000);
+    slide();
+  }
+  let settle = null;
+  track.addEventListener('scroll', () => { if(sliding) return; paint(); clearTimeout(settle); settle = setTimeout(wrap, 150); }, {passive:true});
+  // Si la tocan, se queda quieta y vuelve a contar los 4 s después de soltarla (con margen).
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, () => {
+    if(sliding){ sliding = false; track.style.scrollSnapType = ''; }
+    wait(CARTEL_WAIT + 3000);
+  }, {passive:true}));
+  if('IntersectionObserver' in window){
+    cartelIO = new IntersectionObserver(es => {
+      const was = visible; visible = es[0].isIntersecting;
+      // recién aparece: muestra la primera los 4 s completos (si todavía está la intro, espera a que se vaya)
+      if(visible && !was){ if(document.getElementById('intro')){ blocked = true; wait(400); } else wait(); }
+    }, {threshold:.6});
+    cartelIO.observe(el);
+  } else { visible = true; wait(); }
 }
 
 /* ---- "Ver más" in grid view ---- */
@@ -8730,11 +8855,13 @@ let gridVisible = 0; // how many cards the grid shows; set on first render, grow
 // matchMedia instead of innerWidth: reading innerWidth mid-render forced a layout. Matches .catalog.grid-mode .carousel.
 function gridColumns(){ return matchMedia('(min-width:1024px)').matches ? 4 : matchMedia('(min-width:640px)').matches ? 3 : 2; }
 function applyGridLimit(){
-  const cards = productCarousel.querySelectorAll('.p-card');
+  const cards = productCarousel.querySelectorAll('.p-card:not(.cartel-clone)');
   // Less than a full row left: just show them, a button for 1 card is silly.
   if(cards.length - gridVisible < gridColumns()) gridVisible = cards.length;
   // La tarjeta ancha (.p-card--fav) ocupa una fila entera: se muestran (columnas − 1) tarjetas menos.
-  const wide = productCarousel.querySelector('.p-card--fav') ? gridColumns() - 1 : 0;
+  // La cartelera ocupa una fila con varias tarjetas adentro.
+  const cartelN = productCarousel.querySelectorAll('.cartel-track > .p-card:not(.cartel-clone)').length;
+  const wide = cartelN ? gridColumns() - cartelN : productCarousel.querySelector('.p-card--fav') ? gridColumns() - 1 : 0;
   const limit = gridVisible >= cards.length ? cards.length : Math.max(0, gridVisible - wide);
   cards.forEach((card, i) => card.classList.toggle('p-card--more', i >= limit));
   const left = Math.max(0, cards.length - limit);
@@ -9627,15 +9754,68 @@ modalCta.addEventListener('click', ()=>{
    variant — used by the modal's buy button and by single-variant cards
    that skip the modal entirely. */
 function buyProductDirect(p, flavorName){
-  const priceLine = p.price != null ? ` — $${p.price.toLocaleString('es-AR')}` : '';
-  const msg = p.preorder
-    ? `¡Hola Vapesoon! Quiero *reservar* un *${p.name}* ${p.variantWord || 'sabor'} *${stripEmoji(flavorName)}*${priceLine} (llega ${PREORDER_ETA}). ¿Me confirmás la reserva?`
-    : `¡Hola Vapesoon! Quiero comprar un *${p.name}* ${p.variantWord || 'sabor'} *${stripEmoji(flavorName)}*${priceLine} ¿Me confirmás disponibilidad?`;
-  openFulfillmentChoice(msg, [{product: p.name, category: p.category, preorder: !!p.preorder}], p.price);
+  const order = newOrder([{product: p.name, flavor: flavorName, price: p.price, preorder: !!p.preorder}]);
+  openFulfillmentChoice(order, [{product: p.name, category: p.category, preorder: !!p.preorder}], p.price);
+}
+
+/* ================= MENSAJE DE PEDIDO PARA WHATSAPP (17/12, modelo "A") =================
+   Siempre igual: Producto(s) → Entrega → Cuenta → Total → pregunta. Los productos y la cuenta
+   van en letra de ticket (```monoespaciada``` de WhatsApp) y hay UN solo total, al final, que ya
+   incluye descuentos y envío. Sin emojis (algunos WhatsApp los muestran como "?"). */
+let pendingOrder = null; // {items:[{product, flavor, price, preorder}], adjustments:[[texto, monto]], reserve}
+function newOrder(items, adjustments){
+  return {
+    items: items.map(i => ({product: stripEmoji(i.product), flavor: stripEmoji(i.flavor || ''), price: i.price != null ? i.price : null, preorder: !!i.preorder})),
+    adjustments: adjustments || [],
+    reserve: items.length > 0 && items.every(i => i.preorder),
+  };
+}
+// Tabla de ticket: texto a la izquierda, monto alineado a la derecha.
+function waTable(rows){
+  const w = Math.max(...rows.map(r => r[0].length));
+  const aw = Math.max(...rows.map(r => r[1].length));
+  return '```' + rows.map(([l, a]) => l.padEnd(w + 2) + a.padStart(aw)).join('\n') + '```';
+}
+function moneyAR(n){ return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('es-AR'); }
+// entrega: {pickup:true} o {note, place, ship} (ship null = a coordinar)
+function buildOrderMessage(o, entrega){
+  // Agrupado por modelo y, dentro, por sabor (con cantidad).
+  const groups = new Map();
+  o.items.forEach(i => {
+    if(!groups.has(i.product)) groups.set(i.product, {preorder: i.preorder, flavors: new Map(), amount: 0, qty: 0, priced: true});
+    const g = groups.get(i.product);
+    const f = g.flavors.get(i.flavor) || 0;
+    g.flavors.set(i.flavor, f + 1);
+    g.qty++;
+    if(i.price == null) g.priced = false; else g.amount += i.price;
+  });
+  const units = o.items.length;
+  let m = o.reserve ? `Hola Vapesoon! Quiero *reservar* ${units > 1 ? 'estos vapes' : 'un vape'}.\n\n` : 'Hola Vapesoon! Quiero hacer un pedido.\n\n';
+  const lines = [];
+  groups.forEach((g, name) => {
+    lines.push(name);
+    g.flavors.forEach((q, f) => lines.push(` ${q} x ${f || 'sin sabor'}`));
+    if(g.preorder) lines.push(` (llega ${PREORDER_ETA})`);
+  });
+  m += `*${units > 1 ? 'Productos' : 'Producto'}*\n` + '```' + lines.join('\n') + '```\n\n';
+  m += '*Entrega*\n' + (entrega.pickup ? 'Retiro en Hurlingham (sin cargo)' : `Envío a domicilio, ${entrega.note}\n${entrega.place}`) + '\n\n';
+  // Una sola cuenta al final.
+  const priced = o.items.every(i => i.price != null);
+  if(priced){
+    const rows = [];
+    groups.forEach((g, name) => rows.push([`${name} x${g.qty}`, moneyAR(g.amount)]));
+    o.adjustments.forEach(([t, a]) => rows.push([t, moneyAR(-a)]));
+    const ship = !entrega.pickup && entrega.ship != null ? entrega.ship : 0;
+    if(ship) rows.push(['Envío', moneyAR(ship)]);
+    const total = o.items.reduce((s, i) => s + i.price, 0) - o.adjustments.reduce((s, a) => s + a[1], 0) + ship;
+    if(rows.length > 1) m += '*Cuenta*\n' + waTable(rows) + '\n';
+    m += `*Total: ${moneyAR(total)}*` + (!entrega.pickup && entrega.ship == null ? ' + envío (a coordinar)' : '') + '\n\n';
+  }
+  m += o.reserve ? '¿Me confirmás la reserva?' : '¿Me confirmás si hay stock?';
+  return m;
 }
 
 /* ================= FULFILLMENT (retiro / envío) ================= */
-let pendingCheckoutMessage = null;
 const fulfillOverlay = document.getElementById('fulfillOverlay');
 const fulfillChoiceStep = document.getElementById('fulfillChoiceStep');
 const fulfillAddressStep = document.getElementById('fulfillAddressStep');
@@ -9775,9 +9955,9 @@ function renderZoneSuggestions(query){
   fulfillZoneSuggestions.innerHTML = results.map(l=>{
     const sameDay = isSameDayLocality(l.name);
     return `
-    <div class="fz-item" data-name="${escapeAttr(l.name)}">
+    <div class="fz-item ${sameDay ? 'fz-hoy' : 'fz-sig'}" data-name="${escapeAttr(l.name)}">
       <span class="fz-item-name">${l.name}${l.partido ? `<small class="fz-item-partido">${l.partido}</small>` : ''}</span>
-      <span class="fz-item-badge ${sameDay ? 'same-day' : 'next-day'}">${(p => p ? money(p) + ' · ' : '')(shippingPrice(l.name))}${sameDay ? 'En el día' : '24hs'}</span>
+      <span class="fz-item-ship"><b>${(p => p ? money(p) : 'A coordinar')(shippingPrice(l.name))}</b><small>${sameDay ? 'Llega en el día' : 'Llega al día siguiente'}</small></span>
     </div>`;
   }).join('') + custom;
   fulfillZoneSuggestions.querySelectorAll('.fz-item').forEach(item=>{
@@ -9891,7 +10071,7 @@ function openFulfillmentChoice(baseMessage, items, orderTotal){
   pendingAllPreorder = !!(items && items.length && items.every(i => i.preorder));
   resetCheckoutSteps(fulfillSteps);
   setCheckoutSteps(fulfillSteps, 1, 2);
-  pendingCheckoutMessage = baseMessage;
+  pendingOrder = baseMessage; // ya no es texto: es el pedido (ver newOrder); el texto se arma al elegir la entrega
   fulfillChoiceStep.classList.remove('hidden');
   fulfillAddressStep.classList.add('hidden');
   fulfillAddressInput.value = '';
@@ -9912,8 +10092,8 @@ function closeFulfillmentModal(){
   // Back on the cart: its bar empties again until "Continuar compra".
   if(cartOverlay.classList.contains('open')) setCheckoutSteps(cartSteps, 0, cart.length > 0 ? 1 : 0);
 }
-function sendWhatsAppOrder(extra){
-  const msg = pendingCheckoutMessage + extra + clientOrderLine();
+function sendWhatsAppOrder(entrega){
+  const msg = buildOrderMessage(pendingOrder, entrega) + clientOrderLine();
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
   closeFulfillmentModal();
@@ -9983,7 +10163,7 @@ ticketOverlay.addEventListener('click', (e)=>{ if(e.target === ticketOverlay) cl
 
 document.getElementById('fulfillPickupBtn').addEventListener('click', ()=>{
   setCheckoutSteps(fulfillSteps, 3);
-  sendWhatsAppOrder('\n\n*Modalidad:* Retiro en Hurlingham (sin cargo)');
+  sendWhatsAppOrder({pickup:true});
 });
 document.getElementById('fulfillDeliveryBtn').addEventListener('click', ()=>{
   fulfillChoiceStep.classList.add('hidden');
@@ -10128,9 +10308,7 @@ offerTrack.addEventListener('click', (e)=>{
       const flavor = slide.dataset.flavor;
       cart.push({product: offer.product.name, flavor: flavor + ' (oferta)', price: offer.price, category: offer.product.category, offer:true});
       updateCartBadge();
-      if(pendingCheckoutMessage){
-        pendingCheckoutMessage += `\n\n*+ Oferta agregada:* ${offer.title} ${stripEmoji(flavor)} — $${offer.price.toLocaleString('es-AR')} (precio especial)`;
-      }
+      if(pendingOrder) pendingOrder.items.push({product: stripEmoji(offer.product.name), flavor: stripEmoji(flavor) + ' (oferta)', price: offer.price, preorder: false});
     }
   } else if(btn.classList.contains('offer-btn-accept')){
     const offer = CHECKOUT_OFFERS.find(o => o.photo === slide.dataset.photo);
@@ -10139,9 +10317,7 @@ offerTrack.addEventListener('click', (e)=>{
     // flavor) never merges it with a unit bought at the regular price.
     cart.push({product: p.name, flavor: p.flavors[0].name + ' (oferta)', price: offer.price, category: p.category});
     updateCartBadge();
-    if(pendingCheckoutMessage){
-      pendingCheckoutMessage += `\n\n*+ Oferta agregada:* ${offer.title} — $${offer.price.toLocaleString('es-AR')}`;
-    }
+    if(pendingOrder) pendingOrder.items.push({product: stripEmoji(p.name), flavor: stripEmoji(p.flavors[0].name) + ' (oferta)', price: offer.price, preorder: false});
   }
   removeOfferSlide(slide);
 });
@@ -10176,15 +10352,11 @@ fulfillAddressOk.addEventListener('click', ()=>{
     fulfillAddressInput.focus();
     return;
   }
-  const deliveryNote = selectedLocality.custom ? 'fuera de la lista: coordinar día y envío'
-    : selectedLocality.sameDay ? 'envío en el día' : 'envío al día siguiente, 17 a 22hs';
+  const deliveryNote = selectedLocality.custom ? 'fuera de la lista (coordinamos día y costo)'
+    : selectedLocality.sameDay ? 'llega en el día' : 'llega al día siguiente, de 17 a 22 hs';
   const localityText = stripEmoji(selectedLocality.name) + (selectedLocality.partido ? `, ${selectedLocality.partido}` : '');
   rememberDeliveryAddress(selectedLocality.name, stripEmoji(address));
-  const ship = selectedLocality.ship;
-  const shipLines = ship != null
-    ? `\n*Envío:* ${money(ship)} (lo pago al recibir o junto con el pedido)` + (pendingOrderTotal != null ? `\n*Total con envío:* ${money(pendingOrderTotal + ship)}` : '')
-    : `\n*Envío:* a coordinar`;
-  sendWhatsAppOrder(`\n\n*Modalidad:* Envío a domicilio\n*Localidad:* ${localityText} (${deliveryNote})\n*Dirección:* ${stripEmoji(address)}${shipLines}`);
+  sendWhatsAppOrder({note: deliveryNote, place: `${localityText} - ${stripEmoji(address)}`, ship: selectedLocality.ship});
 });
 fulfillAddressInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter') fulfillAddressOk.click();
@@ -10370,9 +10542,8 @@ thcInfoToggle.addEventListener('click', ()=>{
 thcDetailBuyBtn.addEventListener('click', ()=>{
   if(Date.now() - thcDetailOpenedAt < 400) return;
   if(!thcSelectedFlavor || !thcActiveProduct) return;
-  const priceLine = ` — $${thcActiveProduct.price.toLocaleString('es-AR')}`;
-  const msg = `¡Hola Vapesoon! Quiero comprar un *${thcActiveProduct.name}* sabor *${stripEmoji(thcSelectedFlavor)}*${priceLine} ¿Me confirmás disponibilidad?`;
-  openFulfillmentChoice(msg, [{product: thcActiveProduct.name, category: thcActiveProduct.category}], thcActiveProduct.price);
+  const order = newOrder([{product: thcActiveProduct.name + ' (THC)', flavor: thcSelectedFlavor, price: thcActiveProduct.price}]);
+  openFulfillmentChoice(order, [{product: thcActiveProduct.name, category: thcActiveProduct.category}], thcActiveProduct.price);
 });
 
 document.getElementById('thcBack').addEventListener('click', ()=>{
@@ -10806,49 +10977,22 @@ cartOverlay.addEventListener('click', (e)=>{ if(e.target === cartOverlay) closeC
 
 cartCheckoutBtn.addEventListener('click', ()=>{
   if(cart.length === 0) return;
-  // Agrupado por producto (un párrafo en negrita por modelo, los sabores
-  // debajo) en vez de una lista plana numerada — mismo criterio que el
-  // pedido mayorista, para que se lea de un vistazo con varios productos.
-  let msg = '¡Hola Vapesoon! Quiero hacer este pedido:\n\n';
-  const byProduct = new Map();
-  cart.forEach(item=>{
-    if(!byProduct.has(item.product)) byProduct.set(item.product, []);
-    byProduct.get(item.product).push(item);
-  });
-  byProduct.forEach((items, product)=>{
-    msg += `*${product}*${items[0].preorder ? ` _(reserva — llega ${PREORDER_ETA})_` : ''}\n`;
-    const byFlavor = new Map();
-    items.forEach(item=>{
-      const flavor = stripEmoji(item.flavor);
-      if(!byFlavor.has(flavor)) byFlavor.set(flavor, {qty:0, price:item.price});
-      byFlavor.get(flavor).qty++;
-    });
-    byFlavor.forEach((info, flavor)=>{
-      const qtyText = info.qty > 1 ? ` x${info.qty}` : '';
-      const priceText = info.price != null ? ` — $${(info.price * info.qty).toLocaleString('es-AR')}` : '';
-      msg += `- ${flavor}${qtyText}${priceText}\n`;
-    });
-    msg += '\n';
-  });
+  // Descuentos en la cuenta del mensaje: combo y el de la cuenta (bienvenida o pase).
   const hasAllPrices = cart.every(i => i.price);
+  const adjustments = [];
+  let cartTotal = null;
   if(hasAllPrices){
     const subtotal = cart.reduce((s,i)=>s+i.price, 0);
     const discount = comboDiscount(cart);
     const pd = profileDiscount(cart, getClientProfile());
     const acct = pd ? pd.amount : 0;
-    if(discount || acct){
-      msg += `Subtotal: $${subtotal.toLocaleString('es-AR')}\n`;
-      if(discount) msg += `Descuento combo (llevá ${COMBO_SIZE}): -$${discount.toLocaleString('es-AR')}\n`;
-      if(acct) msg += `${pd.welcome ? 'Descuento de bienvenida' : `Descuento ${pd.pct}%`}: -$${acct.toLocaleString('es-AR')}\n`;
-    }
-    msg += `*Total: $${(subtotal - discount - acct).toLocaleString('es-AR')}*\n\n`;
+    if(discount) adjustments.push([`Desc. llevando ${COMBO_SIZE}`, discount]);
+    if(acct) adjustments.push([pd.welcome ? 'Desc. bienvenida' : `Desc. ${pd.pct}%`, acct]);
+    cartTotal = subtotal - discount - acct;
   }
-  const hasPreorder = cart.some(i => i.preorder);
-  if(hasPreorder) msg += `📦 Lo marcado como reserva llega ${PREORDER_ETA}.\n\n`;
-  msg += hasPreorder ? '¿Me confirmás disponibilidad y la reserva?' : '¿Me confirmás disponibilidad?';
+  const order = newOrder(cart.map(i => ({product: i.product, flavor: i.flavor, price: i.price || null, preorder: i.preorder})), adjustments);
   setCheckoutSteps(cartSteps, 1);
-  const cartTotal = hasAllPrices ? cart.reduce((s,i)=>s+i.price, 0) - comboDiscount(cart) - ((profileDiscount(cart, getClientProfile()) || {}).amount || 0) : null;
-  openFulfillmentChoice(msg, cart, cartTotal);
+  openFulfillmentChoice(order, cart, cartTotal);
 });
 
 /* ================= SEARCH / AUTOCOMPLETE ================= */
@@ -11630,26 +11774,24 @@ document.getElementById('wholesaleCheckoutBtn').addEventListener('click', ()=>{
   // remarcar el modelo. Agrupado por modelo (en vez de una lista plana
   // numerada) para que un pedido con varios sabores del mismo modelo se
   // lea de un vistazo: el modelo una sola vez arriba, los sabores abajo.
-  let msg = '¡Hola Fran! Quiero hacer este *pedido mayorista* de Vapesoon:\n\n';
+  // 17/12: mismo formato que los pedidos (modelo "A"): productos y cuenta en letra de ticket, un solo total.
   const byModel = new Map();
   wholesaleCart.forEach(item=>{
     const model = stripEmoji(item.model);
     if(!byModel.has(model)) byModel.set(model, []);
     byModel.get(model).push(item);
   });
+  const lines = [], rows = [];
   byModel.forEach((items, model)=>{
-    msg += `*${model}*\n`;
-    items.forEach(item=>{
-      const subtotal = item.qty * item.price;
-      msg += `- ${stripEmoji(item.flavor)} — ${item.qty} u. × ${formatWholesaleAmount(item.price)} = ${formatWholesaleAmount(subtotal)}\n`;
-    });
-    msg += '\n';
+    lines.push(model);
+    items.forEach(item => lines.push(` ${item.qty} x ${stripEmoji(item.flavor)}`));
+    rows.push([`${model} x${items.reduce((s, i) => s + i.qty, 0)}`, formatWholesaleAmount(items.reduce((s, i) => s + i.qty * i.price, 0))]);
   });
-  const totalUnits = wholesaleCartCount();
-  const totalUsd = wholesaleCartTotalUsd();
-  msg += `Total de unidades: ${totalUnits} u.`;
-  msg += `\nTotal: ${formatWholesaleAmount(totalUsd)}`;
-  msg += '\n\n¿Me confirmás disponibilidad y precio final?';
+  let msg = 'Hola Fran! Quiero hacer un *pedido mayorista*.\n\n';
+  msg += '*Productos*\n```' + lines.join('\n') + '```\n\n';
+  if(rows.length > 1) msg += '*Cuenta*\n' + waTable(rows) + '\n';
+  msg += `*Total: ${wholesaleCartCount()} unidades - ${formatWholesaleAmount(wholesaleCartTotalUsd())}*\n\n`;
+  msg += '¿Me confirmás stock y precio final?';
   const url = `https://wa.me/${WHOLESALE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
 });
@@ -12343,7 +12485,7 @@ function renderDataRows(p, flash){
   // 💬 Ayuda
   const help = mkRow('💬', 'a');
   help.row.classList.add('acct-row--help');
-  help.row.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola Vapesoon! Necesito ayuda con mi cuenta')}`;
+  help.row.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Vapesoon! Necesito ayuda con mi cuenta de la página.')}`;
   help.row.target = '_blank'; help.row.rel = 'noopener';
   help.val.append(el('span', 'acct-addr-txt', '¿Necesitás ayuda? Escribinos'));
 }

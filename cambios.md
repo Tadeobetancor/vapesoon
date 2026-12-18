@@ -219,3 +219,19 @@
 ### [precios] Promo Blacksheep 55K y LUMA 40K; Boost Mix sale de promo — index.html
 - Técnico: Blacksheep $30.000 → $28.500 (2 × $27.000), `promoOrder:2`; LUMA $26.000 → $24.500 (2 × $23.000), `promoOrder:3`; EBCREATE pasa a 4; Boost Mix $27.000 → $28.500 sin tachado y con el combo normal (2 × $27.000).
 - En simple: las promos son Ice King, Blacksheep, LUMA y EBCREATE. Ninguna pierde plata con combo + 20% del pase.
+
+### [estructura] Cartelera arriba del catálogo: Ice King y EBCREATE en grande, pasan solas — index.html, img/productos/sm/ebcreate_grupo.webp
+- Técnico: `cartel:{order, photo, rib, glow, tint, scale, listPhoto, listScale}` en CATALOG. En el orden de siempre y vista grilla, `renderProducts` arma `.cartel` (tarjetas anchas `.p-card--fav` + copia de la primera para el bucle). `startCartel`: cada 4 s (contados desde que se ve y después de la intro o un detalle abierto) desliza en 1,1 s y vuelve a empezar sin salto; se frena al tocarla. Las tarjetas de la cartelera no usan `revealOnScroll` ni la pausa fuera de pantalla (eso desfasaba la copia y la foto saltaba). Abajo siguen como productos comunes (`plain`: sin tachado ni look de oferta; Ice King con la foto de uno solo). Foto EBCREATE de a 3 con los costados bajados a la misma altura.
+- En simple: arriba del catálogo hay un cartel grande que va pasando solo entre el Ice King y el EBCREATE; abajo quedan como productos normales y las promos son LUMA y Blacksheep.
+
+### [precios] Promos LUMA y Blacksheep primeras; Summer, Sweet King y Mibo en liquidación — index.html
+- Técnico: `promoOrder` LUMA 1, Blacksheep 2 (Ice King y EBCREATE pasan a la cartelera). `clearance:true`: Summer $26.500 (tachado $28.500), Sweet King $25.000 (tachado $28.500), Mibo $21.000 (tachado $24.000); sin combo ni pase, todos por encima del costo.
+- En simple: los que casi no se venden quedan más baratos, al final del catálogo con el cartel de liquidación.
+
+### [estética] Lista de localidades más clara — index.html
+- Técnico: `.fz-item` con fondo oscuro, nombre 15,5px, partido a la izquierda, precio 16px y debajo "Llega en el día" (verde) / "Llega al día siguiente" (naranja) con rayita del mismo color; sale el "24HS".
+- En simple: al elegir la localidad se entiende de un vistazo cuánto sale el envío y cuándo llega.
+
+### [funcional] Mensajes de WhatsApp nuevos (modelo A) — index.html
+- Técnico: `newOrder` + `buildOrderMessage(order, entrega)`: Producto(s) → Entrega → Cuenta → Total → pregunta; productos y cuenta en ```monoespaciada```, un solo total con descuentos y envío, sin emojis ni "lo pago al recibir". Mismo formato en retiro, envío, reserva, THC y mayorista; consultas con "Tengo una consulta: " para seguir escribiendo.
+- En simple: los pedidos llegan ordenados y fáciles de leer, con el total final una sola vez.
