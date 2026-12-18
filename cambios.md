@@ -257,3 +257,7 @@
 ### [estética] Dozo sin stock se sigue viendo, en gris — index.html
 - Técnico: flag `showSoldOut:true` (junto con `outOfStock:true`) en THC_PRODUCTS; la lista de THC lo muestra al final con `.p-card--gris` y el cartel `.p-sinstock`. No se puede comprar.
 - En simple: en "Vapes con THC" el Dozo aparece gris con el cartel "Sin stock".
+
+### [contenido] Mensaje de WhatsApp: secciones con barra y entrega más corta — index.html
+- Técnico: `waSection()` arma el título "┃ Producto / Entrega / Cuenta" (también en el mayorista). En Entrega queda "Envío a domicilio" y abajo la dirección; se saca la nota de cuándo llega.
+- En simple: se distingue mejor cada parte del pedido.

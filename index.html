@@ -9788,8 +9788,10 @@ function waTable(rows){
   const aw = Math.max(...rows.map(r => r[1].length));
   return '```' + rows.map(([l, a]) => l.padEnd(w + 2) + a.padStart(aw)).join('\n') + '```';
 }
+// Título de sección con una barra al costado, para que se note dónde empieza cada parte (18/12).
+function waSection(t){ return `*┃ ${t}*\n`; }
 function moneyAR(n){ return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('es-AR'); }
-// entrega: {pickup:true} o {note, place, ship} (ship null = a coordinar)
+// entrega: {pickup:true} o {place, ship} (ship null = a coordinar). Sin cuándo llega: eso ya se ve en la página (18/12)
 function buildOrderMessage(o, entrega){
   // Agrupado por modelo y, dentro, por sabor (con cantidad).
   const groups = new Map();
@@ -9810,8 +9812,8 @@ function buildOrderMessage(o, entrega){
     g.flavors.forEach((q, f) => lines.push(` ${q} x ${f || 'sin sabor'}`));
     if(g.preorder) lines.push(` (llega ${PREORDER_ETA})`);
   });
-  m += `*${units > 1 ? 'Productos' : 'Producto'}*\n` + '```' + lines.join('\n') + '```\n\n';
-  m += '*Entrega*\n' + (entrega.pickup ? 'Retiro en Hurlingham (sin cargo)' : `Envío a domicilio, ${entrega.note}\n${entrega.place}`) + '\n\n';
+  m += waSection(units > 1 ? 'Productos' : 'Producto') + '```' + lines.join('\n') + '```\n\n';
+  m += waSection('Entrega') + (entrega.pickup ? 'Retiro en Hurlingham (sin cargo)' : `Envío a domicilio\n${entrega.place}`) + '\n\n';
   // Una sola cuenta al final.
   const priced = o.items.every(i => i.price != null);
   if(priced){
@@ -9821,7 +9823,7 @@ function buildOrderMessage(o, entrega){
     const ship = !entrega.pickup && entrega.ship != null ? entrega.ship : 0;
     if(ship) rows.push(['Envío', moneyAR(ship)]);
     const total = o.items.reduce((s, i) => s + i.price, 0) - o.adjustments.reduce((s, a) => s + a[1], 0) + ship;
-    if(rows.length > 1) m += '*Cuenta*\n' + waTable(rows) + '\n';
+    if(rows.length > 1) m += waSection('Cuenta') + waTable(rows) + '\n';
     m += `*Total: ${moneyAR(total)}*` + (!entrega.pickup && entrega.ship == null ? ' + envío (a coordinar)' : '') + '\n\n';
   }
   m += o.reserve ? '¿Me confirmás la reserva?' : '¿Me confirmás si hay stock?';
@@ -10365,11 +10367,9 @@ fulfillAddressOk.addEventListener('click', ()=>{
     fulfillAddressInput.focus();
     return;
   }
-  const deliveryNote = selectedLocality.custom ? 'fuera de la lista (coordinamos día y costo)'
-    : selectedLocality.sameDay ? 'llega en el día' : 'llega al día siguiente, de 17 a 22 hs';
   const localityText = stripEmoji(selectedLocality.name) + (selectedLocality.partido ? `, ${selectedLocality.partido}` : '');
   rememberDeliveryAddress(selectedLocality.name, stripEmoji(address));
-  sendWhatsAppOrder({note: deliveryNote, place: `${localityText} - ${stripEmoji(address)}`, ship: selectedLocality.ship});
+  sendWhatsAppOrder({place: `${localityText} - ${stripEmoji(address)}`, ship: selectedLocality.ship});
 });
 fulfillAddressInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter') fulfillAddressOk.click();
@@ -11807,8 +11807,8 @@ document.getElementById('wholesaleCheckoutBtn').addEventListener('click', ()=>{
     rows.push([`${model} x${items.reduce((s, i) => s + i.qty, 0)}`, formatWholesaleAmount(items.reduce((s, i) => s + i.qty * i.price, 0))]);
   });
   let msg = 'Hola Fran! Quiero hacer un *pedido mayorista*.\n\n';
-  msg += '*Productos*\n```' + lines.join('\n') + '```\n\n';
-  if(rows.length > 1) msg += '*Cuenta*\n' + waTable(rows) + '\n';
+  msg += waSection('Productos') + '```' + lines.join('\n') + '```\n\n';
+  if(rows.length > 1) msg += waSection('Cuenta') + waTable(rows) + '\n';
   msg += `*Total: ${wholesaleCartCount()} unidades - ${formatWholesaleAmount(wholesaleCartTotalUsd())}*\n\n`;
   msg += '¿Me confirmás stock y precio final?';
   const url = `https://wa.me/${WHOLESALE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
