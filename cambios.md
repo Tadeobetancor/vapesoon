@@ -235,3 +235,7 @@
 ### [funcional] Mensajes de WhatsApp nuevos (modelo A) — index.html
 - Técnico: `newOrder` + `buildOrderMessage(order, entrega)`: Producto(s) → Entrega → Cuenta → Total → pregunta; productos y cuenta en ```monoespaciada```, un solo total con descuentos y envío, sin emojis ni "lo pago al recibir". Mismo formato en retiro, envío, reserva, THC y mayorista; consultas con "Tengo una consulta: " para seguir escribiendo.
 - En simple: los pedidos llegan ordenados y fáciles de leer, con el total final una sola vez.
+
+### [estética] Liquidación en índigo apagado (modelo D)
+- Tarjeta de liquidación más oscura y azulada en lugar del violeta fuerte.
+- Botón "Ver sabores" transparente con borde claro, para que combine.
