@@ -246,3 +246,6 @@
 ### [estética] Carrito: animación más grande y 🛍️ en "Tu pedido"
 - La foto que cae al carrito es más grande, da un saltito y se achica menos.
 - En el resumen del envío, "Tu pedido" lleva 🛍️ como el envío lleva 🛵.
+
+### [estética] Ice King: un solo vape en el detalle y en la animación
+- La foto de varios colores queda solo en la cartelera.

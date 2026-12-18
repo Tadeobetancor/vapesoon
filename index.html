@@ -6399,6 +6399,9 @@ a.acct-row--help .acct-addr-txt{text-decoration:underline;text-underline-offset:
 .modal-media.fav .fav-shine{inset:0;margin:auto;width:230px;width:84cqw;aspect-ratio:771/661;height:auto;
   animation:floaty 4.5s ease-in-out infinite, favShine 4.8s ease-in-out infinite;transition:opacity .3s;}
 .modal-media.show-real .fav-shine{opacity:0;}
+/* Un solo vape (foto alta): la foto y el brillo ocupan el recuadro como en cualquier producto. */
+.modal-media.fav.fav-one .modal-media-frame > img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;}
+.modal-media.fav.fav-one .fav-shine{width:100%!important;height:100%;aspect-ratio:auto;scale:var(--shine-scale,1);}
 @keyframes favShine{0%,55%{background-position:120% 0;}100%{background-position:-20% 0;}}
 @keyframes favSpin{to{rotate:360deg;}}
 /* Borde que gira de oferta, en violeta (fino, como el resto de las ofertas). */
@@ -8004,7 +8007,7 @@ const CATALOG = [
   // 12/12: PROMO $28.000 (tachado $32.000, -13%) y llevando 2 $27.000 c/u (combo propio -$2.000).
   // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
   // 13/12: $28.500 (2 x $27.500 c/u): peor caso 27.500 × 0,8 = $22.000 → sin pérdida (antes −$400).
-  {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:3, cartel:{order:1, listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king_colores', cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+  {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:3, cartel:{order:1, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Cherry Fuse 🍒🍋❄️', stock:1},{name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:3},
     {name:'Melon Grape Menthol 🍈🍇🌿', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:2},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:2},{name:'Mango Magic 🥭❄️', stock:3},
@@ -9515,7 +9518,7 @@ function openModal(index, presetFlavor, sourceEvent){
       hi.decoding = 'async';
       hi.onload = ()=>{ if(img.isConnected) img.src = big; };
       hi.src = big;
-      if(p.popular) modalGlyph.insertAdjacentHTML('beforeend', `<span class="fav-shine" style="--src:url('${big}')"></span>`);
+      if(p.popular) modalGlyph.insertAdjacentHTML('beforeend', `<span class="fav-shine" style="--src:url('${big}');--shine-scale:${p.modalScale || 1}"></span>`);
     }
     modalGlyph.appendChild(modalHeadEl); // nombre + chips sobre la foto
   }
@@ -11864,6 +11867,8 @@ function setupModalReal(p){
   modalMedia.classList.toggle('has-real', !!src);
   modalMedia.classList.toggle('real-stock', !!(src && p.stockPhoto));
   modalMedia.classList.toggle('fav', !!p.popular && !isOutOfStock(p)); // destello violeta detrás del vape
+  // 18/12: el Ice King muestra UN vape (foto alta), no la de a varios → la foto va como en los demás productos.
+  modalMedia.classList.toggle('fav-one', !!p.popular && p.photo !== 'ice_king_colores');
   modalReal.style.background = src && typeof p.stockPhoto === 'string' ? p.stockPhoto : '';
   showModalReal(false);
   if(src){
