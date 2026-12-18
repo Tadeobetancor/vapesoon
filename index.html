@@ -9793,6 +9793,7 @@ function buildOrderMessage(o, entrega){
   let m = o.reserve ? `Hola Vapesoon! Quiero *reservar* ${units > 1 ? 'estos vapes' : 'un vape'}.\n\n` : 'Hola Vapesoon! Quiero hacer un pedido.\n\n';
   const lines = [];
   groups.forEach((g, name) => {
+    if(lines.length) lines.push(''); // renglón libre entre modelos (si no, queda todo junto)
     lines.push(name);
     g.flavors.forEach((q, f) => lines.push(` ${q} x ${f || 'sin sabor'}`));
     if(g.preorder) lines.push(` (llega ${PREORDER_ETA})`);
@@ -11783,6 +11784,7 @@ document.getElementById('wholesaleCheckoutBtn').addEventListener('click', ()=>{
   });
   const lines = [], rows = [];
   byModel.forEach((items, model)=>{
+    if(lines.length) lines.push('');
     lines.push(model);
     items.forEach(item => lines.push(` ${item.qty} x ${stripEmoji(item.flavor)}`));
     rows.push([`${model} x${items.reduce((s, i) => s + i.qty, 0)}`, formatWholesaleAmount(items.reduce((s, i) => s + i.qty * i.price, 0))]);
