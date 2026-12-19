@@ -261,3 +261,7 @@
 ### [contenido] Mensaje de WhatsApp: secciones con barra y entrega más corta — index.html
 - Técnico: `waSection()` arma el título "┃ Producto / Entrega / Cuenta" (también en el mayorista). En Entrega queda "Envío a domicilio" y abajo la dirección; se saca la nota de cuándo llega.
 - En simple: se distingue mejor cada parte del pedido.
+
+### [stock] Recuento 18/12 a la noche — index.html
+- Técnico: 12 unidades menos que el recuento de la mañana. Bajan Ice King (Green Apple 2, Mango Magic 2, Watermelon Ice 8), Sweet King (Raspberry Orange 2), LUMA (Watermelon Ice 2), EBCREATE (Strawberry Blend 4), Blacksheep (Blueberry Watermelon 2) y Phenom (Ice Cream Cake 3). Salen: EBCREATE Triple Berry, Boost Mix Watermelon + Grape y Blacksheep Mixed Berry.
+- En simple: la página muestra lo que hay en casa después del recuento.
