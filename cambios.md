@@ -265,3 +265,7 @@
 ### [stock] Recuento 18/12 a la noche — index.html
 - Técnico: 12 unidades menos que el recuento de la mañana. Bajan Ice King (Green Apple 2, Mango Magic 2, Watermelon Ice 8), Sweet King (Raspberry Orange 2), LUMA (Watermelon Ice 2), EBCREATE (Strawberry Blend 4), Blacksheep (Blueberry Watermelon 2) y Phenom (Ice Cream Cake 3). Salen: EBCREATE Triple Berry, Boost Mix Watermelon + Grape y Blacksheep Mixed Berry.
 - En simple: la página muestra lo que hay en casa después del recuento.
+
+### [stock] Recuento 19/12 — index.html
+- Técnico: 17 unidades menos que el recuento del 18/12 a la noche y 3 que reaparecen (LUMA Mango Ice 1 y Banana Ice 1, Dozo Watermelon Skittlez 1). Agotados enteros: Mibo 35K y V500. Salen: Sweet King Raspberry Orange; LUMA Apple Peach, Pineapple, Sour Mango Pineapple, Sour Strawberry y Watermelon Ice; Blacksheep Blue Razz Ice. Bajan: Ice King Mango Magic 1, Summer 2, LUMA Strawberry Ice 3, EBCREATE Aurora Berries 1, Boost Mix Strawberry Kiwi + Grape Kiwi 2. Dozo vuelve a venta.
+- En simple: la página muestra lo que hay en casa después del recuento.
