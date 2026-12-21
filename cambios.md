@@ -285,3 +285,7 @@
 ### [precios] V400 Ice a $26.000 (precio normal) — index.html
 - Técnico: `price:27500` → `26000`, sin `originalPrice` ni `clearance` (sigue con combo y pase). Además queda el código de "cuándo llega" en 3 lugares (`zn-a` chip en el campo, `zn-b` fila del resumen, `zn-c` texto suelto), apagado hasta elegir modelo.
 - En simple: el V400 Ice baja $1.500. Ojo: con combo + pase del 20% puede quedar sin ganancia.
+
+### [estética] Recuadros un poco más oscuros y "Llega hoy / mañana" en el campo — index.html
+- Técnico: `.p-dim` (capa en cada `.p-card`, `isolation:isolate`, `z-index:-1`) con `--card-dim:.22` (modelos `cards-b` .38 / `cards-c` .55). Paso de dirección con `zn-a`: chip `#fzWhen` adentro del campo de localidad ("🛵 Llega hoy" / "📦 Llega mañana" / "A coordinar" / "📦 Reserva") y sin el recuadro de aviso.
+- En simple: las tarjetas se ven un toque más oscuras, el cliente ve "Llega hoy" o "Llega mañana" al elegir la localidad.

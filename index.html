@@ -1018,6 +1018,14 @@ main{position:relative;z-index:1;}
 .catalog.grid-mode .carousel-dots{display:none;}
 
 /* ---------- PRODUCT CARD ---------- */
+/* 20/12: capa que oscurece el fondo de la tarjeta (arriba del fondo, abajo de la foto y el texto).
+   El nivel sale de --card-dim (0 = como antes). Modelos: html.cards-a / cards-b / cards-c. */
+.p-card{isolation:isolate;}
+.p-dim{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:rgba(1,6,16,var(--card-dim,0));}
+html{--card-dim:.22;}   /* 20/12: elegido el A */
+html.cards-a{--card-dim:.22;}
+html.cards-b{--card-dim:.38;}
+html.cards-c{--card-dim:.55;}
 .p-card{
   position:relative;
   background:
@@ -1957,7 +1965,7 @@ main{position:relative;z-index:1;}
   font:700 12px 'Poppins',sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;}
 .zn-a .fz-when.same-day{color:#bff5d2;background:rgba(62,207,110,.16);border:1px solid rgba(62,207,110,.5);}
 .zn-a .fz-when.next-day{color:#cfe3ff;background:rgba(91,170,255,.14);border:1px solid rgba(91,170,255,.45);}
-.zn-a .fulfill-zone-search input{padding-right:118px;}
+.zn-a .fulfill-zone-search input{padding-right:150px;}
 /* B · fila "Llega" en el resumen */
 .zn-b #fulfillZoneNote{display:none !important;}
 .zn-b .fs-when{display:flex !important;}
@@ -7499,7 +7507,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         <div class="offer-dots" id="offerDots"></div>
       </div>
     </div>
-    <div class="fulfill-step hidden geo-b in-a" id="fulfillAddressStep">
+    <div class="fulfill-step hidden geo-b in-a zn-a" id="fulfillAddressStep">
       <div class="modal-eyebrow">Vapesoon</div>
       <h2 class="modal-name">¿Cuál es tu dirección?</h2>
       <p class="fulfill-saved hidden" id="fulfillSaved">⭐ Completamos con tus datos guardados</p>
@@ -8646,7 +8654,7 @@ function productCardHTML(p, i, badgeText, showPuffs, inCartel){
       </div>`;
 
   return `
-    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${wide ? ' p-card--fav' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}${cartelVars}"${cartelRib}>
+    <div class="p-card${oos ? ' p-card--oos' : ''}${promo ? ' p-card--promo' : ''}${clearance ? ' p-card--clearance' : ''}${preorder ? ' p-card--preorder' : ''}${flagship ? ' p-card--flagship' : ''}${icy ? ' p-card--icy' : ''}${wide ? ' p-card--fav' : ''}${realSrc ? ' p-card--real' : ''}${realSrc && p.stockPhoto ? ' p-card--stock-real' : ''}" data-index="${i}" style="--accent:${acc.main};--accent-fade:${acc.fade};--accent-shadow:${acc.shadow}${cartelVars}"${cartelRib}><i class="p-dim" aria-hidden="true"></i>
       ${oos ? '<div class="p-badge p-badge--oos">Sin stock</div>' : (promo || flagship || preorder) ? '' : (badgeText ? `<div class="p-badge${badgeText === 'Más pedido' ? ' p-badge--popular' : ''}">${badgeText}</div>` : '')}
       ${promo ? '<span class="p-shine" aria-hidden="true"></span>' : ''}
       ${icy && p.icy ? '<span class="p-frost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><b></b></span>' : ''}
@@ -10075,7 +10083,7 @@ let zoneWhen = null;
 function paintZoneWhen(){
   const b = document.getElementById('fzWhen');
   b.classList.toggle('hidden', !zoneWhen);
-  if(zoneWhen){ b.className = 'fz-when ' + zoneWhen.cls; b.textContent = (zoneWhen.cls === 'same-day' ? '🛵 ' : '📦 ') + zoneWhen.short; }
+  if(zoneWhen){ b.className = 'fz-when ' + zoneWhen.cls; b.textContent = zoneWhen.chip; }
   paintShipSummary();
 }
 function selectLocality(name, custom){
@@ -10092,10 +10100,10 @@ function selectLocality(name, custom){
   fulfillAddressHint.classList.remove('error');
   fulfillAddressHint.textContent = 'Con esto armamos el envío por WhatsApp';
   fulfillZoneNote.classList.remove('hidden', 'same-day', 'next-day');
-  zoneWhen = pendingAllPreorder ? {cls:'next-day', short:'Reserva', row:`Cuando llegue (${PREORDER_ETA})`}
-    : custom ? {cls:'next-day', short:'A coordinar', row:'A coordinar'}
-    : sameDay ? {cls:'same-day', short:'Hoy', row:'Hoy'}
-    : {cls:'next-day', short:'Mañana', row:'Mañana, de 17 a 22 hs'};
+  zoneWhen = pendingAllPreorder ? {cls:'next-day', chip:'📦 Reserva', row:`Cuando llegue (${PREORDER_ETA})`}
+    : custom ? {cls:'next-day', chip:'A coordinar', row:'A coordinar'}
+    : sameDay ? {cls:'same-day', chip:'🛵 Llega hoy', row:'Hoy'}
+    : {cls:'next-day', chip:'📦 Llega mañana', row:'Mañana, de 17 a 22 hs'};
   paintZoneWhen();
   if(pendingAllPreorder){
     // Todo el pedido es reserva: no tiene sentido prometer "en el día".
