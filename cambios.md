@@ -277,3 +277,7 @@
 ### [función] Botón "Usar mi ubicación actual" en el paso de dirección — index.html
 - Técnico: `#geoBtn` (modelo B, clase `geo-b` en `#fulfillAddressStep`; también quedan `geo-a` y `geo-c`). GPS del navegador → Nominatim (OpenStreetMap, sin clave) → `geoLocality()` busca barrio/ciudad/partido en `LOCALITY_INDEX` y llama a `selectLocality`; calle + altura van a `#fulfillAddressInput`. `geoPoint` viaja como `entrega.map` y el mensaje suma "Ubicación: https://maps.google.com/?q=lat,lon". Se borra si escribe otra localidad a mano o abre otro pedido; no se guarda en el navegador.
 - En simple: el cliente toca el botón, acepta compartir la ubicación y se completan solas la localidad y la calle. A vos te llega el link del mapa en el WhatsApp.
+
+### [estética] Paso de dirección: campos que se ven como campos y resumen abajo — index.html
+- Técnico: modelo `in-a` en `#fulfillAddressStep` (fondo hundido oscuro + borde, ícono `.fz-ic` adentro, labels "Localidad" y "Dirección"; quedan `in-b` / `in-c`). `#fulfillShip` pasa abajo de `#fulfillAddressInput` con filas "Pedido / Envío" y "💵 Envío: efectivo o transferencia". Textos más cortos (aviso de ubicación, "Llega al día siguiente, de 17 a 22 hs.", hint vacío cuando está listo).
+- En simple: se nota dónde escribir, y el total aparece después de la dirección, con menos texto.

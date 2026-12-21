@@ -1947,6 +1947,25 @@ main{position:relative;z-index:1;}
 
 /* ---- locality autocomplete (delivery-zone step) ---- */
 .fulfill-zone-field{margin-top:20px;position:relative;}
+/* ---- 20/12: campos que se vean como campos (modelos .in-a / .in-b / .in-c en #fulfillAddressStep) ---- */
+.fa-wrap{position:relative;}
+.fz-ic{position:absolute;left:13px;top:25px;transform:translateY(-50%);z-index:1;display:flex;pointer-events:none;color:#8fb0e0;}
+.fz-ic svg{width:18px;height:18px;}
+[class*="in-"] .fulfill-zone-label{text-align:left;padding-left:4px;}
+[class*="in-"] .fulfill-zone-search input,[class*="in-"] .fulfill-address-field input{height:50px;padding-left:42px;font-size:14px;}
+[class*="in-"] .fulfill-address-field{margin-top:16px;}
+/* A · hundido oscuro */
+.in-a .fulfill-zone-search input,.in-a .fulfill-address-field input{background:#040b19;border:1.5px solid rgba(140,190,255,.34);box-shadow:inset 0 2px 8px rgba(0,0,0,.55);}
+.in-a .fulfill-zone-search input::placeholder,.in-a .fulfill-address-field input::placeholder{color:#7189b0;}
+.in-a .fulfill-zone-search input:focus,.in-a .fulfill-address-field input:focus{border-color:#5baaff;box-shadow:inset 0 2px 8px rgba(0,0,0,.55),0 0 0 3px rgba(91,170,255,.2);}
+/* B · línea abajo */
+.in-b .fulfill-zone-search input,.in-b .fulfill-address-field input{background:rgba(255,255,255,.04);border:0;border-bottom:2px solid rgba(140,190,255,.5);border-radius:12px 12px 4px 4px;}
+.in-b .fulfill-zone-search input:focus,.in-b .fulfill-address-field input:focus{border-bottom-color:#5baaff;background:rgba(91,170,255,.08);box-shadow:none;}
+/* C · claro */
+.in-c .fulfill-zone-search input,.in-c .fulfill-address-field input{background:#eef4ff;color:#0b1f3d;border:1.5px solid #eef4ff;font-weight:500;}
+.in-c .fulfill-zone-search input::placeholder,.in-c .fulfill-address-field input::placeholder{color:#6d80a3;}
+.in-c .fulfill-zone-search input:focus,.in-c .fulfill-address-field input:focus{border-color:#5baaff;box-shadow:0 0 0 3px rgba(91,170,255,.35);}
+.in-c .fz-ic{color:#3a6fd8;}
 /* ---- 20/12: botón "Usar mi ubicación" (modelos .geo-a / .geo-b / .geo-c en #fulfillAddressStep) ---- */
 .geo-btn{width:100%;display:flex;align-items:center;gap:12px;font-family:'Poppins',sans-serif;cursor:pointer;text-align:left;
   -webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease), background .25s, border-color .25s, box-shadow .25s;}
@@ -6726,7 +6745,7 @@ body{background:#02050b;}
 /* ===== 11/12 · Costo de envío visible antes de WhatsApp ===== */
 .fulfill-btn-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left;}
 .fulfill-btn-txt small{font-size:12px;font-weight:600;opacity:.75;margin-top:3px;}
-.fulfill-ship{margin:10px 0 4px;padding:12px 14px;border-radius:16px;
+.fulfill-ship{margin:12px 0 4px;padding:10px 14px;border-radius:16px;
   background:linear-gradient(rgba(6,14,32,.9),rgba(6,14,32,.9)) padding-box,
     linear-gradient(120deg,rgba(91,170,255,.8),rgba(167,123,255,.5),rgba(91,170,255,.15)) border-box;
   border:1px solid transparent;}
@@ -6734,7 +6753,7 @@ body{background:#02050b;}
 .fs-row b{color:#fff;font-weight:800;}
 .fs-total{border-top:1px solid rgba(140,190,255,.2);margin-top:4px;padding-top:8px;font-size:15px;}
 .fs-total b{font-size:20px;color:#7fd0ff;}
-.fs-pay{margin:8px 0 0;font:500 12.5px 'Poppins',sans-serif;color:#9fb8de;line-height:1.45;}
+.fs-pay{margin:6px 0 0;font:500 12px 'Poppins',sans-serif;color:#9fb8de;line-height:1.4;text-align:center;}
 .fs-pay b{color:#dbe9ff;}
 .fs-pay-t{display:block;margin-bottom:2px;color:#c9d8ee;font-weight:600}
 .fs-pay-opts{display:block;font-size:13.5px}
@@ -7465,7 +7484,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         <div class="offer-dots" id="offerDots"></div>
       </div>
     </div>
-    <div class="fulfill-step hidden geo-b" id="fulfillAddressStep">
+    <div class="fulfill-step hidden geo-b in-a" id="fulfillAddressStep">
       <div class="modal-eyebrow">Vapesoon</div>
       <h2 class="modal-name">¿Cuál es tu dirección?</h2>
       <p class="fulfill-saved hidden" id="fulfillSaved">⭐ Completamos con tus datos guardados</p>
@@ -7479,18 +7498,21 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         </button>
         <div class="geo-or"><span>o escribila</span></div>
         <p class="geo-status hidden" id="geoStatus"></p>
-        <label class="fulfill-zone-label" for="fulfillZoneInput">Zona de entrega</label>
+        <label class="fulfill-zone-label" for="fulfillZoneInput">Localidad</label>
         <div class="fulfill-zone-search">
+          <span class="fz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
           <input type="text" id="fulfillZoneInput" placeholder="Escribí tu localidad..." autocomplete="off">
           <div class="fulfill-zone-suggestions" id="fulfillZoneSuggestions"></div>
         </div>
       </div>
       <p class="fulfill-zone-note hidden" id="fulfillZoneNote"></p>
-      <div class="fulfill-ship hidden" id="fulfillShip"></div>
 
       <div class="fulfill-address-field">
-        <input type="text" id="fulfillAddressInput" placeholder="Calle y número/dpto">
+        <label class="fulfill-zone-label" for="fulfillAddressInput">Dirección</label>
+        <div class="fa-wrap"><span class="fz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span><input type="text" id="fulfillAddressInput" placeholder="Calle, número y depto"></div>
       </div>
+      <!-- 20/12: el resumen (pedido + envío + total) va abajo de la dirección, más corto -->
+      <div class="fulfill-ship hidden" id="fulfillShip"></div>
       <p class="modal-hint fulfill-address-hint" id="fulfillAddressHint">Con esto armamos el envío por WhatsApp</p>
       <button class="modal-cta" id="fulfillAddressOk" type="button">
         <svg class="fulfill-ok-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
@@ -10025,11 +10047,10 @@ function paintShipSummary(){
   if(!selectedLocality){ box.classList.add('hidden'); box.innerHTML = ''; return; }
   const ship = selectedLocality.ship;
   const rows = [];
-  if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>🛍️ Tu pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
-  rows.push(`<div class="fs-row"><span>🛵 Envío a ${selectedLocality.name}</span><b>${ship != null ? money(ship) : 'A coordinar'}</b></div>`);
+  if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>Pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
+  rows.push(`<div class="fs-row"><span>Envío</span><b>${ship != null ? money(ship) : 'A coordinar'}</b></div>`);
   if(pendingOrderTotal != null && ship != null) rows.push(`<div class="fs-row fs-total"><span>Total con envío</span><b>${money(pendingOrderTotal + ship)}</b></div>`);
-  box.innerHTML = rows.join('') + '<div class="fs-pay"><span class="fs-pay-t">💵 El envío lo pagás con:</span>' +
-    '<span class="fs-pay-opts"><b>Transferencia</b> o <b>efectivo</b></span></div>';
+  box.innerHTML = rows.join('') + '<div class="fs-pay">💵 Envío: efectivo o transferencia</div>';
   box.classList.remove('hidden');
 }
 function selectLocality(name, custom){
@@ -10058,7 +10079,7 @@ function selectLocality(name, custom){
     fulfillZoneNote.textContent = `✅ En ${name} entregamos en el día.`;
   } else {
     fulfillZoneNote.classList.add('next-day');
-    fulfillZoneNote.textContent = `🚚 El envío llegará al día siguiente, entre las 17 y las 22 hs.`;
+    fulfillZoneNote.textContent = `🚚 Llega al día siguiente, de 17 a 22 hs.`;
   }
 }
 
@@ -10415,7 +10436,7 @@ geoBtn.addEventListener('click', ()=>{
     if(street) fulfillAddressInput.value = street + (a.house_number ? '' : ' ');
     updateAddressOk();
     geoBtn.classList.add('done'); geoBtnTxt.textContent = 'Ubicación agregada'; geoBtnSub.textContent = 'Tocá de nuevo si te moviste';
-    geoSay(a.house_number ? 'Revisá que la altura esté bien y sumá piso o dpto si hace falta.' : 'Agregá la altura de la calle (y piso o dpto si hace falta).');
+    geoSay(a.house_number ? 'Revisá la altura y sumá piso o depto.' : 'Sumá la altura y el piso o depto.');
     if(!a.house_number) fulfillAddressInput.focus();
   }, err => {
     geoBtn.classList.remove('loading'); geoBtnTxt.textContent = 'Usar mi ubicación actual';
@@ -10430,7 +10451,7 @@ function updateAddressOk(){
   fulfillAddressOk.classList.toggle('ready', ok);
   if(!fulfillAddressStep.classList.contains('hidden')) setCheckoutSteps(fulfillSteps, ok ? 3 : 2, 3);
   if(!fulfillAddressHint.classList.contains('error')){
-    fulfillAddressHint.textContent = ok ? 'Con esto armamos el envío por WhatsApp' : 'Completá tu localidad y dirección para continuar';
+    fulfillAddressHint.textContent = ok ? '' : 'Completá localidad y dirección';
   }
 }
 fulfillAddressInput.addEventListener('input', ()=>{
