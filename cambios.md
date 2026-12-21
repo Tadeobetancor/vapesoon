@@ -281,3 +281,7 @@
 ### [estética] Paso de dirección: campos que se ven como campos y resumen abajo — index.html
 - Técnico: modelo `in-a` en `#fulfillAddressStep` (fondo hundido oscuro + borde, ícono `.fz-ic` adentro, labels "Localidad" y "Dirección"; quedan `in-b` / `in-c`). `#fulfillShip` pasa abajo de `#fulfillAddressInput` con filas "Pedido / Envío" y "💵 Envío: efectivo o transferencia". Textos más cortos (aviso de ubicación, "Llega al día siguiente, de 17 a 22 hs.", hint vacío cuando está listo).
 - En simple: se nota dónde escribir, y el total aparece después de la dirección, con menos texto.
+
+### [precios] V400 Ice a $26.000 (precio normal) — index.html
+- Técnico: `price:27500` → `26000`, sin `originalPrice` ni `clearance` (sigue con combo y pase). Además queda el código de "cuándo llega" en 3 lugares (`zn-a` chip en el campo, `zn-b` fila del resumen, `zn-c` texto suelto), apagado hasta elegir modelo.
+- En simple: el V400 Ice baja $1.500. Ojo: con combo + pase del 20% puede quedar sin ganancia.

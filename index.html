@@ -1949,6 +1949,21 @@ main{position:relative;z-index:1;}
 .fulfill-zone-field{margin-top:20px;position:relative;}
 /* ---- 20/12: campos que se vean como campos (modelos .in-a / .in-b / .in-c en #fulfillAddressStep) ---- */
 .fa-wrap{position:relative;}
+.fz-when{display:none;}
+.fs-when{display:none !important;}
+/* A · chip adentro del campo */
+.zn-a #fulfillZoneNote{display:none !important;}
+.zn-a .fz-when:not(.hidden){display:block;position:absolute;right:9px;top:25px;transform:translateY(-50%);z-index:1;pointer-events:none;
+  font:700 12px 'Poppins',sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;}
+.zn-a .fz-when.same-day{color:#bff5d2;background:rgba(62,207,110,.16);border:1px solid rgba(62,207,110,.5);}
+.zn-a .fz-when.next-day{color:#cfe3ff;background:rgba(91,170,255,.14);border:1px solid rgba(91,170,255,.45);}
+.zn-a .fulfill-zone-search input{padding-right:118px;}
+/* B · fila "Llega" en el resumen */
+.zn-b #fulfillZoneNote{display:none !important;}
+.zn-b .fs-when{display:flex !important;}
+.zn-b .fs-when.same-day b{color:#7dffa8;}
+/* C · texto suelto abajo del campo, sin recuadro */
+.zn-c #fulfillZoneNote{background:none !important;border:0 !important;padding:0 4px !important;margin-top:7px;text-align:left;font-size:12px;}
 .fz-ic{position:absolute;left:13px;top:25px;transform:translateY(-50%);z-index:1;display:flex;pointer-events:none;color:#8fb0e0;}
 .fz-ic svg{width:18px;height:18px;}
 [class*="in-"] .fulfill-zone-label{text-align:left;padding-left:4px;}
@@ -7502,6 +7517,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         <div class="fulfill-zone-search">
           <span class="fz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
           <input type="text" id="fulfillZoneInput" placeholder="Escribí tu localidad..." autocomplete="off">
+          <span class="fz-when hidden" id="fzWhen"></span>
           <div class="fulfill-zone-suggestions" id="fulfillZoneSuggestions"></div>
         </div>
       </div>
@@ -8155,7 +8171,7 @@ const CATALOG = [
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
   // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). Venta normal (13/12).
-  {name:'IGNITE V400 ICE', price:27500, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:26000, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
     {name:'Strawberry Apple Water 🍓🍏', stock:3},{name:'Strawberry Watermelon 🍓🍉', stock:3}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
@@ -10049,9 +10065,18 @@ function paintShipSummary(){
   const rows = [];
   if(pendingOrderTotal != null) rows.push(`<div class="fs-row"><span>Pedido</span><b>${money(pendingOrderTotal)}</b></div>`);
   rows.push(`<div class="fs-row"><span>Envío</span><b>${ship != null ? money(ship) : 'A coordinar'}</b></div>`);
+  if(zoneWhen) rows.push(`<div class="fs-row fs-when ${zoneWhen.cls}"><span>Llega</span><b>${zoneWhen.row}</b></div>`);
   if(pendingOrderTotal != null && ship != null) rows.push(`<div class="fs-row fs-total"><span>Total con envío</span><b>${money(pendingOrderTotal + ship)}</b></div>`);
   box.innerHTML = rows.join('') + '<div class="fs-pay">💵 Envío: efectivo o transferencia</div>';
   box.classList.remove('hidden');
+}
+/* 20/12: "cuándo llega" en 3 lugares posibles (modelos .zn-a chip en el campo · .zn-b fila del resumen · .zn-c texto suelto) */
+let zoneWhen = null;
+function paintZoneWhen(){
+  const b = document.getElementById('fzWhen');
+  b.classList.toggle('hidden', !zoneWhen);
+  if(zoneWhen){ b.className = 'fz-when ' + zoneWhen.cls; b.textContent = (zoneWhen.cls === 'same-day' ? '🛵 ' : '📦 ') + zoneWhen.short; }
+  paintShipSummary();
 }
 function selectLocality(name, custom){
   // Si lo escrito coincide con una de la lista (sin importar acentos), se usa esa.
@@ -10067,6 +10092,11 @@ function selectLocality(name, custom){
   fulfillAddressHint.classList.remove('error');
   fulfillAddressHint.textContent = 'Con esto armamos el envío por WhatsApp';
   fulfillZoneNote.classList.remove('hidden', 'same-day', 'next-day');
+  zoneWhen = pendingAllPreorder ? {cls:'next-day', short:'Reserva', row:`Cuando llegue (${PREORDER_ETA})`}
+    : custom ? {cls:'next-day', short:'A coordinar', row:'A coordinar'}
+    : sameDay ? {cls:'same-day', short:'Hoy', row:'Hoy'}
+    : {cls:'next-day', short:'Mañana', row:'Mañana, de 17 a 22 hs'};
+  paintZoneWhen();
   if(pendingAllPreorder){
     // Todo el pedido es reserva: no tiene sentido prometer "en el día".
     fulfillZoneNote.classList.add('next-day');
@@ -10085,6 +10115,7 @@ function selectLocality(name, custom){
 
 fulfillZoneInput.addEventListener('input', (e)=>{
   selectedLocality = null;
+  zoneWhen = null; paintZoneWhen();
   if(geoPoint) geoReset();
   paintShipSummary();
   updateAddressOk();
@@ -10152,6 +10183,7 @@ function openFulfillmentChoice(baseMessage, items, orderTotal){
   fulfillZoneInput.value = '';
   selectedLocality = null;
   geoReset();
+  zoneWhen = null; paintZoneWhen();
   paintShipSummary();
   fulfillZoneNote.classList.add('hidden');
   fulfillZoneSuggestions.classList.remove('open');
