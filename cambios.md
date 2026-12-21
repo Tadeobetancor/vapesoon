@@ -289,3 +289,7 @@
 ### [estética] Recuadros un poco más oscuros y "Llega hoy / mañana" en el campo — index.html
 - Técnico: `.p-dim` (capa en cada `.p-card`, `isolation:isolate`, `z-index:-1`) con `--card-dim:.22` (modelos `cards-b` .38 / `cards-c` .55). Paso de dirección con `zn-a`: chip `#fzWhen` adentro del campo de localidad ("🛵 Llega hoy" / "📦 Llega mañana" / "A coordinar" / "📦 Reserva") y sin el recuadro de aviso.
 - En simple: las tarjetas se ven un toque más oscuras, el cliente ve "Llega hoy" o "Llega mañana" al elegir la localidad.
+
+### [stock] Recuento 21/12 — index.html
+- Técnico: 9 unidades menos que el 19/12. Ice King Watermelon Ice 8→7; EBCREATE Watermelon Peach Frost 4→2; Boost Mix sale Strawberry Grape + Kiwi Watermelon; Blacksheep Aloe Grape 2→1 y salen Blueberry Watermelon, Miami Mint y Sour Apple Ice. Resto y Apple sin cambios.
+- En simple: la página muestra lo que hay en casa después del recuento.
