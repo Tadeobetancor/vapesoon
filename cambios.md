@@ -1,3 +1,8 @@
+### [funcional] Ubicación actual: ahora carga también el número de casa · campo Localidad sin cortes — index.html
+- Técnico: el botón "Usar mi ubicación actual" consulta en paralelo OpenStreetMap (barrio/localidad) y ArcGIS/Esri `reverseGeocode` con `featureTypes=PointAddress,StreetAddress` (calle + altura, gratis y sin clave). Si Esri trae número, se usan su calle y su altura. El espacio para el chip "Llega hoy" (`padding-right:150px`) solo se reserva con la clase `.has-when`, que pone `paintZoneWhen()`. Placeholder "Ej: Hurlingham".
+- En simple: como en WhatsApp, al tocar el botón se completa "Calle 1234" sola. El texto de Localidad ya no se corta.
+- Pasos: antes ubicación → había que escribir la altura a mano → ahora 0 pasos (solo piso/depto si hace falta).
+
 
 ### [funcional] Pase de compras de 15 niveles (reemplaza "20% OFF en la 5ta compra") — index.html
 - Técnico: nueva config `PASS_LEVELS=15` y `PASS_REWARDS={3:5,6:8,9:10,12:12,15:20}`; `renderLoyalty()` dibuja los 15 niveles en una tira deslizable centrada en el nivel actual (hechos con tilde, bloqueados con candado, premios dorados), barra de avance y mensaje del próximo premio. Al pasar el nivel 15 arranca la temporada siguiente. El mensaje de WhatsApp (`clientOrderLine`) suma "compra N° X (nivel Y del pase): le toca Z% OFF".

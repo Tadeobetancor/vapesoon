@@ -1965,7 +1965,7 @@ html.cards-c{--card-dim:.55;}
   font:700 12px 'Poppins',sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;}
 .zn-a .fz-when.same-day{color:#bff5d2;background:rgba(62,207,110,.16);border:1px solid rgba(62,207,110,.5);}
 .zn-a .fz-when.next-day{color:#cfe3ff;background:rgba(91,170,255,.14);border:1px solid rgba(91,170,255,.45);}
-.zn-a .fulfill-zone-search input{padding-right:150px;}
+.zn-a .fulfill-zone-search.has-when input{padding-right:150px;}
 /* B · fila "Llega" en el resumen */
 .zn-b #fulfillZoneNote{display:none !important;}
 .zn-b .fs-when{display:flex !important;}
@@ -7524,7 +7524,7 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         <label class="fulfill-zone-label" for="fulfillZoneInput">Localidad</label>
         <div class="fulfill-zone-search">
           <span class="fz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
-          <input type="text" id="fulfillZoneInput" placeholder="Escribí tu localidad..." autocomplete="off">
+          <input type="text" id="fulfillZoneInput" placeholder="Ej: Hurlingham" autocomplete="off">
           <span class="fz-when hidden" id="fzWhen"></span>
           <div class="fulfill-zone-suggestions" id="fulfillZoneSuggestions"></div>
         </div>
@@ -10082,6 +10082,7 @@ let zoneWhen = null;
 function paintZoneWhen(){
   const b = document.getElementById('fzWhen');
   b.classList.toggle('hidden', !zoneWhen);
+  b.parentElement.classList.toggle('has-when', !!zoneWhen);
   if(zoneWhen){ b.className = 'fz-when ' + zoneWhen.cls; b.textContent = zoneWhen.chip; }
   paintShipSummary();
 }
@@ -10436,8 +10437,8 @@ offerTrack.addEventListener('click', (e)=>{
   removeOfferSlide(slide);
 });
 /* ================= GEO (20/12): "Usar mi ubicación actual" =================
-   GPS del celular (pide permiso) → OpenStreetMap (Nominatim, gratis, sin clave) traduce el punto a
-   calle + número + barrio. La localidad se busca en LOCALITY_INDEX (barrio → ciudad → partido), así
+   GPS del celular (pide permiso) → OpenStreetMap (Nominatim, gratis, sin clave) da barrio y calle.
+   La altura (número de casa) sale de ArcGIS/Esri (gratis, sin clave): OSM casi no la tiene en el conurbano. La localidad se busca en LOCALITY_INDEX (barrio → ciudad → partido), así
    hereda envío y "en el día". Las coordenadas viajan en el mensaje como link de Google Maps.
    No se guardan en el navegador. */
 let geoPoint = null;
@@ -10460,13 +10461,23 @@ geoBtn.addEventListener('click', ()=>{
   navigator.geolocation.getCurrentPosition(async pos => {
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
     geoPoint = {lat, lon};
-    let a = null;
-    try{
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
-      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=es&lat=${lat}&lon=${lon}`, {signal: ctl.signal});
-      clearTimeout(t);
-      if(res.ok) a = (await res.json()).address || null;
-    }catch(e){}
+    const getJson = async url => {
+      try{
+        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
+        const res = await fetch(url, {signal: ctl.signal}); clearTimeout(t);
+        return res.ok ? await res.json() : null;
+      }catch(e){ return null; }
+    };
+    const [osm, esri] = await Promise.all([
+      getJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=es&lat=${lat}&lon=${lon}`),
+      getJson(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=json&langCode=es&featureTypes=PointAddress,StreetAddress&location=${lon},${lat}`)
+    ]);
+    let a = osm && osm.address ? {...osm.address} : null;
+    const ea = esri && esri.address;
+    if(ea && ea.AddNum && /\d/.test(ea.AddNum)){
+      const road = String(ea.Address || '').replace(new RegExp('\\s*' + ea.AddNum + '\\s*$'), '').replace(/^Calle\s+/i, '').trim();
+      if(road){ a = a || {}; a.road = road; a.house_number = String(ea.AddNum); }
+    }
     geoBtn.classList.remove('loading');
     if(!a){ geoBtnTxt.textContent = 'Usar mi ubicación actual'; geoSay('Guardamos tu ubicación, pero no encontramos la calle: escribila abajo.', true); return; }
     const loc = geoLocality(a);
