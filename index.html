@@ -1947,6 +1947,45 @@ main{position:relative;z-index:1;}
 
 /* ---- locality autocomplete (delivery-zone step) ---- */
 .fulfill-zone-field{margin-top:20px;position:relative;}
+/* ---- 20/12: botón "Usar mi ubicación" (modelos .geo-a / .geo-b / .geo-c en #fulfillAddressStep) ---- */
+.geo-btn{width:100%;display:flex;align-items:center;gap:12px;font-family:'Poppins',sans-serif;cursor:pointer;text-align:left;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease), background .25s, border-color .25s, box-shadow .25s;}
+.geo-btn:active{transform:scale(.97);}
+.geo-ic{flex:none;display:flex;align-items:center;justify-content:center;}
+.geo-ic svg{width:20px;height:20px;}
+.geo-tx{flex:1;min-width:0;display:flex;flex-direction:column;}
+.geo-tx b{font-weight:700;font-size:14px;}
+.geo-tx small{font-weight:500;font-size:11.5px;opacity:.8;}
+.geo-go{flex:none;display:flex;} .geo-go svg{width:18px;height:18px;}
+.geo-or{display:none;}
+.geo-status{margin:8px 2px 0;font-size:12px;line-height:1.35;color:#9fb0ff;}
+.geo-status.err{color:var(--red-cap);}
+.geo-status.hidden{display:none;}
+.geo-btn.loading .geo-ic svg{animation:geoPulse 1s ease-in-out infinite;}
+@keyframes geoPulse{50%{transform:translateY(-3px) scale(1.08);opacity:.6;}}
+.geo-btn.done .geo-go{display:none;}
+.fulfill-zone-field:has(.geo-btn.done) .geo-or{display:none !important;}
+.fulfill-zone-field:has(.geo-btn.done) .geo-status{margin-bottom:12px;}
+/* A · contorno lavanda */
+.geo-a .geo-btn{justify-content:center;padding:12px 16px;border-radius:14px;color:#c9d3ff;background:rgba(159,176,255,.09);border:1.5px solid rgba(159,176,255,.55);}
+.geo-a .geo-tx{flex:none;} .geo-a .geo-tx small,.geo-a .geo-go{display:none;}
+.geo-a .geo-or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.5px;}
+.geo-a .geo-or::before,.geo-a .geo-or::after{content:'';flex:1;height:1px;background:var(--line);}
+/* B · tarjeta azul grande */
+.geo-b .geo-btn{padding:12px 14px;border-radius:16px;color:#fff;border:0;background:var(--grad-btn);box-shadow:0 4px 0 var(--btn-edge), 0 12px 24px -10px rgba(91,170,255,.65);}
+.geo-b .geo-ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);}
+.geo-b .geo-or{display:flex;align-items:center;gap:10px;margin:16px 0 2px;font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.5px;}
+.geo-b .geo-or::before,.geo-b .geo-or::after{content:'';flex:1;height:1px;background:var(--line);}
+/* C · pastilla chica al lado de "Zona de entrega" */
+.geo-short{display:none;font-style:normal;font-weight:700;font-size:12px;}
+.geo-c .geo-btn{position:absolute;right:7px;top:29px;z-index:2;width:auto;gap:4px;padding:6px 11px 6px 8px;border-radius:999px;color:#fff;background:var(--grad-btn);border:0;box-shadow:0 2px 0 var(--btn-edge);}
+.geo-c .geo-ic svg{width:15px;height:15px;} .geo-c .geo-tx b,.geo-c .geo-tx small,.geo-c .geo-go{display:none;} .geo-c .geo-short{display:block;}
+.geo-c .fulfill-zone-search input{padding-right:112px;}
+.geo-c .fulfill-zone-field{display:flex;flex-direction:column;}
+.geo-c .fulfill-zone-label{order:1;} .geo-c .fulfill-zone-search{order:2;} .geo-c .geo-status{order:3;margin:8px 2px 0 !important;text-align:center;}
+/* Listo: verde */
+.geo-btn.done{color:#bff5d2 !important;background:rgba(62,207,110,.12) !important;border:1.5px solid rgba(62,207,110,.5) !important;box-shadow:none !important;}
+.geo-btn.done .geo-ic{background:rgba(62,207,110,.18);}
 .fulfill-zone-label{display:block;font-size:11px;letter-spacing:.5px;color:var(--ink-dim);margin-bottom:6px;text-transform:uppercase;font-weight:600;}
 .fulfill-zone-search{position:relative;}
 .fulfill-zone-search input{
@@ -7426,12 +7465,20 @@ html.lite.tema-azul .fruit-filter .ff-chip:not(.active){-webkit-backdrop-filter:
         <div class="offer-dots" id="offerDots"></div>
       </div>
     </div>
-    <div class="fulfill-step hidden" id="fulfillAddressStep">
+    <div class="fulfill-step hidden geo-b" id="fulfillAddressStep">
       <div class="modal-eyebrow">Vapesoon</div>
       <h2 class="modal-name">¿Cuál es tu dirección?</h2>
       <p class="fulfill-saved hidden" id="fulfillSaved">⭐ Completamos con tus datos guardados</p>
 
       <div class="fulfill-zone-field">
+        <!-- 20/12: "Usar mi ubicación" → GPS del celu + OpenStreetMap completan localidad y calle (ver GEO) -->
+        <button type="button" class="geo-btn" id="geoBtn">
+          <span class="geo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span>
+          <span class="geo-tx"><b id="geoBtnTxt">Usar mi ubicación actual</b><i class="geo-short">Ubicarme</i><small id="geoBtnSub">Completamos tu dirección automáticamente</small></span>
+          <span class="geo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+        <div class="geo-or"><span>o escribila</span></div>
+        <p class="geo-status hidden" id="geoStatus"></p>
         <label class="fulfill-zone-label" for="fulfillZoneInput">Zona de entrega</label>
         <div class="fulfill-zone-search">
           <input type="text" id="fulfillZoneInput" placeholder="Escribí tu localidad..." autocomplete="off">
@@ -9803,7 +9850,7 @@ function buildOrderMessage(o, entrega){
     if(g.preorder) lines.push(` (llega ${PREORDER_ETA})`);
   });
   m += waSection(units > 1 ? 'Productos' : 'Producto') + '```' + lines.join('\n') + '```\n\n';
-  m += waSection('Entrega') + (entrega.pickup ? 'Retiro en Hurlingham (sin cargo)' : `Envío a domicilio\n${entrega.place}`) + '\n\n';
+  m += waSection('Entrega') + (entrega.pickup ? 'Retiro en Hurlingham (sin cargo)' : `Envío a domicilio\n${entrega.place}` + (entrega.map ? `\nUbicación: ${entrega.map}` : '')) + '\n\n';
   // Una sola cuenta al final.
   const priced = o.items.every(i => i.price != null);
   if(priced){
@@ -10017,6 +10064,7 @@ function selectLocality(name, custom){
 
 fulfillZoneInput.addEventListener('input', (e)=>{
   selectedLocality = null;
+  if(geoPoint) geoReset();
   paintShipSummary();
   updateAddressOk();
   fulfillZoneNote.classList.add('hidden');
@@ -10082,6 +10130,7 @@ function openFulfillmentChoice(baseMessage, items, orderTotal){
   fulfillAddressInput.value = '';
   fulfillZoneInput.value = '';
   selectedLocality = null;
+  geoReset();
   paintShipSummary();
   fulfillZoneNote.classList.add('hidden');
   fulfillZoneSuggestions.classList.remove('open');
@@ -10326,6 +10375,53 @@ offerTrack.addEventListener('click', (e)=>{
   }
   removeOfferSlide(slide);
 });
+/* ================= GEO (20/12): "Usar mi ubicación actual" =================
+   GPS del celular (pide permiso) → OpenStreetMap (Nominatim, gratis, sin clave) traduce el punto a
+   calle + número + barrio. La localidad se busca en LOCALITY_INDEX (barrio → ciudad → partido), así
+   hereda envío y "en el día". Las coordenadas viajan en el mensaje como link de Google Maps.
+   No se guardan en el navegador. */
+let geoPoint = null;
+const geoBtn = document.getElementById('geoBtn');
+const geoBtnTxt = document.getElementById('geoBtnTxt');
+const geoStatus = document.getElementById('geoStatus');
+const geoBtnSub = document.getElementById('geoBtnSub');
+function geoSay(t, err){ geoStatus.textContent = t || ''; geoStatus.classList.toggle('hidden', !t); geoStatus.classList.toggle('err', !!err); }
+function geoReset(){ geoPoint = null; geoBtn.classList.remove('loading', 'done'); geoBtn.disabled = false; geoBtnTxt.textContent = 'Usar mi ubicación actual'; geoBtnSub.textContent = 'Completamos tu dirección automáticamente'; geoSay(''); }
+function geoLocality(a){
+  const cands = [a.neighbourhood, a.suburb, a.quarter, a.city_district, a.village, a.town, a.city, a.municipality, a.county, a.state_district]
+    .filter(Boolean).map(s => s.replace(/^(Partido|Departamento|Comuna|Municipio) de /i, '').trim());
+  for(const c of cands){ const k = LOCALITY_INDEX.find(l => normalize(l.name) === normalize(c)); if(k) return k.name; }
+  return a.town || a.city || a.village || a.suburb || cands[0] || '';
+}
+geoBtn.addEventListener('click', ()=>{
+  if(geoBtn.classList.contains('loading')) return;
+  if(!navigator.geolocation){ geoSay('Tu navegador no deja usar la ubicación. Escribí tu dirección abajo.', true); return; }
+  geoBtn.classList.add('loading'); geoBtn.classList.remove('done'); geoBtnTxt.textContent = 'Buscando tu ubicación…'; geoSay('');
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    geoPoint = {lat, lon};
+    let a = null;
+    try{
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=es&lat=${lat}&lon=${lon}`, {signal: ctl.signal});
+      clearTimeout(t);
+      if(res.ok) a = (await res.json()).address || null;
+    }catch(e){}
+    geoBtn.classList.remove('loading');
+    if(!a){ geoBtnTxt.textContent = 'Usar mi ubicación actual'; geoSay('Guardamos tu ubicación, pero no encontramos la calle: escribila abajo.', true); return; }
+    const loc = geoLocality(a);
+    if(loc) selectLocality(loc);
+    const street = [a.road || a.pedestrian || a.footway || '', a.house_number || ''].join(' ').trim();
+    if(street) fulfillAddressInput.value = street + (a.house_number ? '' : ' ');
+    updateAddressOk();
+    geoBtn.classList.add('done'); geoBtnTxt.textContent = 'Ubicación agregada'; geoBtnSub.textContent = 'Tocá de nuevo si te moviste';
+    geoSay(a.house_number ? 'Revisá que la altura esté bien y sumá piso o dpto si hace falta.' : 'Agregá la altura de la calle (y piso o dpto si hace falta).');
+    if(!a.house_number) fulfillAddressInput.focus();
+  }, err => {
+    geoBtn.classList.remove('loading'); geoBtnTxt.textContent = 'Usar mi ubicación actual';
+    geoSay(err.code === 1 ? 'No nos diste permiso para ver tu ubicación. Activalo en el navegador o escribí tu dirección abajo.' : 'No pudimos encontrarte. Probá de nuevo o escribí tu dirección abajo.', true);
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
+});
 // Unlocks "Continuar en WhatsApp" only with a locality picked from the list
 // and an address typed (the click handler below still explains what's missing
 // if Enter is pressed early).
@@ -10359,7 +10455,8 @@ fulfillAddressOk.addEventListener('click', ()=>{
   }
   const localityText = stripEmoji(selectedLocality.name) + (selectedLocality.partido ? `, ${selectedLocality.partido}` : '');
   rememberDeliveryAddress(selectedLocality.name, stripEmoji(address));
-  sendWhatsAppOrder({place: `${localityText} - ${stripEmoji(address)}`, ship: selectedLocality.ship});
+  sendWhatsAppOrder({place: `${localityText} - ${stripEmoji(address)}`, ship: selectedLocality.ship,
+    map: geoPoint ? `https://maps.google.com/?q=${geoPoint.lat.toFixed(6)},${geoPoint.lon.toFixed(6)}` : null});
 });
 fulfillAddressInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter') fulfillAddressOk.click();
