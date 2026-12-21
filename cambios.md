@@ -269,3 +269,7 @@
 ### [stock] Recuento 19/12 — index.html
 - Técnico: 17 unidades menos que el recuento del 18/12 a la noche y 3 que reaparecen (LUMA Mango Ice 1 y Banana Ice 1, Dozo Watermelon Skittlez 1). Agotados enteros: Mibo 35K y V500. Salen: Sweet King Raspberry Orange; LUMA Apple Peach, Pineapple, Sour Mango Pineapple, Sour Strawberry y Watermelon Ice; Blacksheep Blue Razz Ice. Bajan: Ice King Mango Magic 1, Summer 2, LUMA Strawberry Ice 3, EBCREATE Aurora Berries 1, Boost Mix Strawberry Kiwi + Grape Kiwi 2. Dozo vuelve a venta.
 - En simple: la página muestra lo que hay en casa después del recuento.
+
+### [estética] Sin filtro de frutas ni "Envío desde" en el detalle — index.html
+- Técnico: `renderFruitFilter` deja `useful = false` y `modalShipNote` queda siempre `hidden` (el código sigue, para volver).
+- En simple: al abrir un vape ya no salen los botones de frutas ni el texto "Envío desde $2.500 · Retiro gratis".

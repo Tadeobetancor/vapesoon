@@ -9423,7 +9423,8 @@ function fruitCounts(names){
 function renderFruitFilter(p, show){
   ffSel = [];
   ffNames = show ? p.flavors.map(f => f.name) : [];
-  const useful = show && Object.keys(fruitCounts(ffNames)).length >= 1;   // en TODOS los vapes, con sus propias frutas
+  // 20/12: sacado a pedido (para volver: `show && Object.keys(fruitCounts(ffNames)).length >= 1`)
+  const useful = false;
   fruitFilter.classList.toggle('hidden', !useful);
   if(!useful){ fruitFilter.innerHTML = ''; return; }
   paintFruitFilter(false);
@@ -9531,7 +9532,7 @@ function openModal(index, presetFlavor, sourceEvent){
   document.getElementById('modalPrice').innerHTML = renderModalPriceBox(p, oos);
   const shipNote = document.getElementById('modalShipNote');
   shipNote.innerHTML = `🛵 Envío desde <b>${money(SHIP_FROM)}</b> · Retiro <b>gratis</b>`;
-  shipNote.classList.toggle('hidden', !!oos);
+  shipNote.classList.add('hidden');   // 20/12: sacado a pedido (antes se veía si había stock)
   // Debajo del nombre, sobre la foto: las pitadas bien grandes (lo primero que
   // mira el cliente). Solo un chip extra si está sin stock / liquidación / reserva.
   const chipTxt = oos ? 'Sin stock por el momento' : (p.clearance || p.preorder) ? modalEyebrow.textContent : '';
