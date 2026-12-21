@@ -8233,10 +8233,11 @@ function availUnits(p){ return p.flavors.reduce((a, f) => a + (f.stock > 0 ? f.s
 /* Ranking manual de "más pedidos" (de mayor a menor demanda). Los modelos
    que no figuran acá (p.ej. sin stock suficiente para tener un lugar fijo)
    quedan relegados al final de ese orden. */
+// 21/12: orden pedido → Boost Mix, Ice King, LUMA, Blacksheep, EBCREATE y el resto como estaba.
 const POPULARITY_ORDER = [
-  'ELFBAR SWEET KING', 'ELFBAR ICE KING', 'IGNITE V500', 'IGNITE BOOST MIX', 'BLACKSHEEP 55K', 'BLVK JUST JUICE',
-  'ELFBAR DUKE', 'LUMA 40K', 'BLACKSHEEP 40K', 'EBCREATE BC PRO', 'IGNITE ICE ULTRA SLIM',
-  'IGNITE VMIX', 'IGNITE V400 ICE', 'BLACKSHEEP ICE 40K', 'ELFBAR BC', 'IGNITE V150',
+  'IGNITE BOOST MIX', 'ELFBAR ICE KING', 'LUMA 40K', 'BLACKSHEEP 55K', 'BLACKSHEEP 40K', 'BLACKSHEEP ICE 40K', 'EBCREATE BC PRO',
+  'ELFBAR SWEET KING', 'IGNITE V500', 'BLVK JUST JUICE', 'ELFBAR DUKE', 'IGNITE ICE ULTRA SLIM',
+  'IGNITE VMIX', 'IGNITE V400 ICE', 'ELFBAR BC', 'IGNITE V150',
   'ELFBAR TRIO', 'IGNITE V300 ULTRA SLIM', 'NIKBAR 10K'
 ];
 function popularityRank(p){
@@ -8593,7 +8594,7 @@ let cartelOn = false; // la cartelera está armada (orden de siempre, vista gril
 function productCardHTML(p, i, badgeText, showPuffs, inCartel){
   const oos = isOutOfStock(p);
   // Tarjeta ancha: la del "Más pedido" y las de la cartelera.
-  const wide = !oos && (!!inCartel || (!!p.popular && !cartelOn));
+  const wide = !oos && (!!inCartel || (!!p.popular && !cartelOn && sortMode === null)); // con filtro: todos del mismo tamaño (21/12)
   const cartelVars = inCartel && p.cartel && p.cartel.glow ? `;--fav-glow:conic-gradient(from 210deg, ${p.cartel.glow}, ${p.cartel.glow.split(',')[0]});--fav-tint:${p.cartel.tint}` : '';
   const cartelRib = inCartel && p.cartel && p.cartel.rib ? ` data-rib="${p.cartel.rib}"` : '';
   const clearance = !oos && !!p.clearance;

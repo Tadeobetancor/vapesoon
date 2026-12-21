@@ -1,3 +1,8 @@
+### [funcional] Filtros sin recuadros grandes · nuevo orden de "Más vendidos" — index.html
+- Técnico: en `productCardHTML`, `wide` (clase `p-card--fav`) solo con `sortMode === null`, así que con "Más pitadas", "Más vendidos" o "Menor precio" el Ice King deja de verse grande. `POPULARITY_ORDER` queda: Boost Mix, Ice King, LUMA 40K, Blacksheep (55K, 40K, Ice 40K), EBCREATE y el resto como estaba.
+- En simple: los recuadros grandes aparecen solo en la página sin filtros. Con un filtro, todos se ven del mismo tamaño.
+- Pasos: sin cambio.
+
 ### [funcional] Ubicación actual: ahora carga también el número de casa · campo Localidad sin cortes — index.html
 - Técnico: el botón "Usar mi ubicación actual" consulta en paralelo OpenStreetMap (barrio/localidad) y ArcGIS/Esri `reverseGeocode` con `featureTypes=PointAddress,StreetAddress` (calle + altura, gratis y sin clave). Si Esri trae número, se usan su calle y su altura. El espacio para el chip "Llega hoy" (`padding-right:150px`) solo se reserva con la clase `.has-when`, que pone `paintZoneWhen()`. Placeholder "Ej: Hurlingham".
 - En simple: como en WhatsApp, al tocar el botón se completa "Calle 1234" sola. El texto de Localidad ya no se corta.
