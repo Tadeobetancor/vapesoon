@@ -149,6 +149,11 @@ body.ok .login{display:none}
 .fold[open] .chev{transform:rotate(180deg)}
 .fold .tl{padding:0 20px 14px}
 .pl-rule{text-align:center;margin-top:18px;color:#c4cede;font-size:15px}
+.pl-stage{text-align:center;margin-bottom:16px;font-size:16px}
+.ed{background:none;border:0;cursor:pointer;font-size:14px}
+.mob{display:none;color:var(--dim);font-size:12.5px;margin-top:3px;font-weight:400}
+.leg{margin-top:12px;font-size:12.5px}
+@media (max-width:640px){.sr .c-x{display:none}.mob{display:block}.sr td,.sr th{padding:9px 6px!important}}
 </style></head><body>
 <button class="burger" onclick="menu(true)" aria-label="Menú"><i></i><i></i><i></i></button>
 <div class="shade" onclick="menu(false)"></div>
@@ -199,7 +204,7 @@ let html = `
 const first = (D.meses[0] || mes).mes; let [fy, fm] = first.split('-').map(Number);
 const year = [...Array(12)].map((_, k) => { const m0 = fm - 1 + k, y = fy + Math.floor(m0 / 12), mm = m0 % 12; const key = `${y}-${String(mm + 1).padStart(2, '0')}`;
   return {key, lab: MES[mm] + ' ' + String(y).slice(2), d: D.meses.find(x => x.mes === key)}; });
-const necesito = D.plan.sueldo_objetivo_por_persona * 2 / D.plan.parte_de_la_ganancia_para_sueldos;
+const necesito = D.plan.sueldo_objetivo_por_persona * 2 / (D.plan.parte_sueldos_meta ?? 0.5);
 const yTop = Math.max(3e6, Math.ceil(Math.max(necesito, ...D.meses.map(m => m.proyeccion)) / 1e6 + .15) * 1e6);
 const pct = v => v / yTop * 100;
 let ticks = ''; for (let v = 0; v <= yTop; v += 1e6) ticks += `<span style="bottom:${pct(v)}%">${v ? '$' + v / 1e6 + ' M' : '$0'}</span>`;
@@ -226,11 +231,11 @@ ${D.meses.map(m => `<tr><td><b>${m.nombre}</b>${m.en_curso ? ' <span class="pill
 
 // ---- qué reponer
 const mods = D.modelos.filter(m => m.stock || m.vendidos_ritmo).sort((a, b) => (a.dias_quedan ?? 1e9) - (b.dias_quedan ?? 1e9));
-const estado = m => m.stock === 0 ? '<span class="pill p-red">Agotado</span>' : m.dias_quedan == null ? '<span class="pill p-gray">No se mueve</span>' : m.dias_quedan <= D.plan.dias_alerta_reponer ? `<span class="pill p-red">Reponer ya · ~${m.dias_quedan} días</span>` : m.dias_quedan <= D.plan.dias_aviso_reponer ? `<span class="pill p-yellow">Pronto · ~${m.dias_quedan} días</span>` : `<span class="pill p-green">Bien · ~${m.dias_quedan} días</span>`;
+const estado = m => m.stock === 0 ? '<span class="pill p-red">Agotado</span>' : m.dias_quedan == null ? '<span class="pill p-gray">No se mueve</span>' : m.dias_quedan <= D.plan.dias_alerta_reponer ? `<span class="pill p-red">Reponer ya · ~${m.dias_quedan} ${m.dias_quedan === 1 ? 'día' : 'días'}</span>` : m.dias_quedan <= D.plan.dias_aviso_reponer ? `<span class="pill p-yellow">Pronto · ~${m.dias_quedan} ${m.dias_quedan === 1 ? 'día' : 'días'}</span>` : `<span class="pill p-green">Bien · ~${m.dias_quedan} ${m.dias_quedan === 1 ? 'día' : 'días'}</span>`;
 html += `<h2>🔁 Stock y ritmo <small>(últimos ${D.plan.dias_para_ritmo} días)</small></h2>
-<div class="card"><table><tr><th>Vape</th><th class="r">Quedan</th><th class="r">Se venden</th><th>Estado</th><th class="r">Deja por vape</th></tr>
-${mods.map(m => `<tr><td><b>${nice(m.modelo)}</b></td><td class="r">${m.stock}</td><td class="r">${String(m.por_semana).replace('.', ',')} / semana</td><td>${estado(m)}</td><td class="r ${m.gana_por_vape < 4000 ? 'red' : m.gana_por_vape < 6500 ? 'yellow' : 'green'}">${$(m.gana_por_vape)}</td></tr>`).join('')}
-</table></div>`;
+<div class="card"><table class="sr"><tr><th>Vape</th><th class="r c-x">Quedan</th><th class="r c-x">Se venden</th><th>Estado</th><th class="r">Deja por vape</th></tr>
+${mods.map(m => `<tr><td><b>${nice(m.modelo)}</b><div class="mob">quedan ${m.stock} · ${String(m.por_semana).replace('.', ',')} por semana</div></td><td class="r c-x">${m.stock}</td><td class="r c-x">${String(m.por_semana).replace('.', ',')} / semana</td><td>${estado(m)}</td><td class="r ${m.gana_por_vape < 4000 ? 'red' : m.gana_por_vape < 6500 ? 'yellow' : 'green'}">${$(m.gana_por_vape)}</td></tr>`).join('')}
+</table><p class="upd leg">Deja por vape (ya restado el costo y los descuentos): <span class="green">● más de $6.500</span> · <span class="yellow">● $4.000 a $6.500</span> · <span class="red">● menos de $4.000</span></p></div>`;
 
 // ---- dónde mirar: tarjetas grandes y pocas palabras
 const tile = (c, name, val, sub) => `<div class="tile t-${c}"><div class="t-row"><div class="t-name">${name}</div><div class="t-val ${c}">${val}</div></div>${sub ? `<div class="t-sub">${sub}</div>` : ''}</div>`;
@@ -293,27 +298,27 @@ window.scrollTo(0, 0);
 
 let meta = D.plan.sueldo_objetivo_por_persona;
 function plan() {
-  const parte = D.plan.parte_de_la_ganancia_para_sueldos;          // 0,5 → la mitad para sueldos
+  const parte = D.plan.parte_de_la_ganancia_para_sueldos;            // etapa de crecimiento: 0,1 → 10% para socios
+  const parteMeta = D.plan.parte_sueldos_meta ?? 0.5;               // la meta se mide con 50/50
   const gana = mes.proyeccion;                                      // lo que gana Vapesoon en el mes (ritmo actual)
-  const hoy = gana * parte / 2;                                     // lo que cobraría cada uno hoy
-  const necesita = meta * 2 / parte;                                // lo que tiene que ganar Vapesoon para la meta
-  const falta = Math.max(0, necesita - gana), p = Math.min(100, gana / necesita * 100);
-  const vapesMes = mes.unidades / mes.dias * mes.dias_mes, porVape = mes.ganancia / Math.max(1, mes.unidades);
-  const masVapes = Math.ceil(falta / porVape), masSemana = Math.ceil(masVapes / 4.3);
-  const masPorVape = Math.ceil(falta / Math.max(1, vapesMes) / 500) * 500;
-  const top = [...D.modelos].filter(m => m.vendidos_mes > 3).sort((a, b) => b.gana_por_vape - a.gana_por_vape)[0];
-  const agot = D.modelos.filter(m => m.por_semana >= 2 && (m.stock === 0 || (m.dias_quedan != null && m.dias_quedan <= 7))).map(m => nice(m.modelo));
-  const listo = falta === 0;
+  const reinv = gana * (1 - parte), socios = gana * parte / 2;
+  const vend = D.modelos.filter(m => m.costo && m.vendidos_mes);
+  const costoProm = vend.reduce((t, m) => t + m.costo * m.vendidos_mes, 0) / Math.max(1, vend.reduce((t, m) => t + m.vendidos_mes, 0));
+  const vapesMas = Math.floor(reinv / Math.max(1, costoProm));
+  const necesita = meta * 2 / parteMeta, p = Math.min(100, gana / necesita * 100), listo = gana >= necesita;
+  const pr = n => Math.round(n * 100);
   document.getElementById('planOut').innerHTML = `
+  <div class="pl-stage">🌱 Etapa de crecimiento: <b>${pr(1 - parte)}% se reinvierte</b></div>
   <div class="pl-top">
-    <div class="pl-box"><div class="lab">Hoy podrían cobrar</div><div class="pl-num ${listo ? 'green' : 'yellow'}">${$(hoy)}</div><div class="upd">cada uno, por mes</div></div>
-    <div class="pl-arrow">→</div>
-    <div class="pl-box pl-goal"><div class="lab">Meta <button id="edit" title="Cambiar la meta">✏️</button></div><div class="pl-num green">${$(meta)}</div><div class="upd">cada uno, por mes</div></div>
+    <div class="pl-box pl-goal"><div class="lab">Se reinvierte este mes</div><div class="pl-num green">${$(reinv)}</div><div class="upd">≈ <b>${vapesMas} vapes más</b> en el próximo pedido</div></div>
+    <div class="pl-box"><div class="lab">Para cada socio</div><div class="pl-num">${$(socios)}</div><div class="upd">el ${pr(parte)}% de la ganancia, a medias</div></div>
   </div>
+  <h3 style="margin:24px 0 4px;justify-content:center">🎯 Cuándo pasar a cobrar ${$(meta)} cada uno <button id="edit" class="ed" title="Cambiar la meta">✏️</button></h3>
+  <div class="pl-msg upd" style="font-size:14px">Cuando Vapesoon gane <b class="green">${$(necesita)}</b> por mes (mitad sueldos, mitad reinversión)</div>
   <div class="meter big"><i style="width:${p}%"></i></div>
-  <div class="pl-msg">${listo ? '🎉 <b class="green">Ya llegan a la meta</b> con el ritmo de este mes.' : `Van al <b class="yellow">${Math.round(p)}%</b> de la meta. Faltan <b>${$(falta / 2 * parte)}</b> por persona.`}</div>
-  <p class="pl-rule">📏 Regla: de cada $100 que gana Vapesoon, <b>$50 van a sueldos</b> y <b>$50 se reinvierten</b> para comprar más stock y crecer.</p>`;
-  document.getElementById('edit').onclick = () => { const v = prompt('Meta de sueldo por persona, por mes:', meta); if (v && +v > 0) { meta = +String(v).replace(/\D/g, ''); plan(); } };
+  <div class="pl-msg">${listo ? '🎉 <b class="green">Ya se llega</b> con el ritmo de este mes.' : `Van al <b class="yellow">${Math.round(p)}%</b> · este mes cierra en ~${$(gana)}`}</div>
+  <p class="pl-rule">📏 Regla de hoy: de cada $100 que gana Vapesoon, <b>${$(pr(1 - parte))} se reinvierten</b> y ${$(pr(parte))} quedan para ustedes.</p>`;
+  document.getElementById('edit').onclick = () => { const v = prompt('Meta de sueldo por persona, por mes:', meta); if (v && +v > 0) { meta = Number(String(v).split('.').join('').split(',')[0]) || meta; plan(); } };
 }
 plan();
 }
@@ -332,7 +337,7 @@ function eventosHTML(D, mes) {
 function renderCrecer(D) {
   const mes = D.meses[D.meses.length - 1];
   const caja = D.caja, plata = caja.banco + (caja.efectivo || 0);
-  const parte = D.plan.parte_de_la_ganancia_para_sueldos, meta = D.plan.sueldo_objetivo_por_persona;
+  const parte = D.plan.parte_sueldos_meta ?? 0.5, meta = D.plan.sueldo_objetivo_por_persona;
   const gana = mes.proyeccion, hoy = gana * parte / 2, necesita = meta * 2 / parte, falta = Math.max(0, necesita - gana);
   const vapesMes = mes.unidades / mes.dias * mes.dias_mes, porVape = mes.ganancia / Math.max(1, mes.unidades);
   const masSemana = Math.ceil(falta / porVape / 4.3), masPorVape = Math.ceil(falta / Math.max(1, vapesMes) / 500) * 500;
@@ -351,7 +356,7 @@ function renderCrecer(D) {
   const card = (n, titulo, suma, que, como) => `<div class="card cr"><div class="cr-h"><div class="cr-n">${n}</div><div><div class="cr-t">${titulo}</div><div class="cr-s">${suma}</div></div></div>
     <p class="cr-q">${que}</p><ul class="cr-l">${como.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
   let html = `<div class="top"><img src="${window.LOGO}" alt="Vapesoon"><div class="quote">Cómo llegar a ${$(meta)} cada uno</div>
-  <div class="upd">Hoy podrían cobrar ${$(hoy)} c/u · faltan ${$(falta / 2 * parte)} por persona · datos del ${D.generado}</div></div>
+  <div class="upd">Vapesoon gana ~${$(gana)} por mes · para cobrar ${$(meta)} c/u tiene que ganar ${$(necesita)} · datos del ${D.generado}</div></div>
 
   <h2>🧭 Los 3 caminos, explicados <small>(alcanza con uno, pero juntos llegan más rápido)</small></h2>
   <div class="grid g3">
