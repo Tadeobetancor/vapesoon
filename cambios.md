@@ -1,3 +1,8 @@
+### [precios] EBCREATE a $18.000 (2 x $17.000) · V400 pasa de liquidación a promo — index.html
+- Técnico: EBCREATE `price:18000` (sigue `comboOff:2000`). V400: sale `clearance`, entra `promo:true` con `comboOff:0` (sin "Llevando 2": con combo + pase del 20% quedaría casi sin ganancia); sigue `promoOrder:2`, primero en la lista.
+- En simple: el EBCREATE sale $18.000, o $17.000 c/u llevando 2. El V400 se ve como promo, ya no como liquidación.
+- Pasos: sin cambio.
+
 ### [precios] EBCREATE llevando 2 a $16.000 c/u · V400 sale de la cartelera y las 2 promos van primeras abajo — index.html
 - Técnico: EBCREATE `comboOff:2000` (2 x $16.000) y `cartel.listPromo:true` (en la lista se ve como promo, no "plain"). V400 sin `cartel`, con `promoOrder:2`. `defaultRank`: una liquidación con `promoOrder`, o un producto de la cartelera con `listPromo`, se ordena por `promoOrder` junto a las promos.
 - En simple: arriba en grande quedan EBCREATE e Ice King. En el catálogo de abajo, lo primero que se ve son el EBCREATE y el V400 en promo.
