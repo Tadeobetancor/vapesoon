@@ -1,3 +1,8 @@
+### [funcional] Panel de socios (economía) en /panel-socios/ — panel-socios/
+- Técnico: página aparte con contraseña. Los datos van cifrados (AES-256-GCM, clave PBKDF2-SHA256 600.000 vueltas) en `panel-socios/datos.js`; sin la contraseña no se lee nada. `noindex`. Se genera desde la carpeta local "5 Economía" (`sistema/actualizar.py`), que no se sube.
+- En simple: vos y Fran pueden ver la economía desde cualquier celular o compu, con contraseña. Menú ☰ con este mes, cómo crecer y el historial de cada mes.
+- Pasos: abrir el link → contraseña (una sola vez por dispositivo).
+
 ### [stock] Stock 21/12 noche: recuento (19 vendidos) y salen los sabores agotados — index.html
 - Técnico: Ice King 8 (sale Mango Magic), Summer 1, Sweet King 1, TE30K 1 (sale Bubbaloo), LUMA 40K 3 (salen Peach Mango Watermelon y Mango Ice), EBCREATE 12 (sale Sour Fcuking Fab), Boost Mix 1, Blacksheep 2 (sale Aloe Grape), V400 4, Phenom 3, Dozo 1. Apple sin cambios (cargadores = 7, limitados por cables).
 - En simple: quedan 33 vapes + 4 de THC.
