@@ -1,3 +1,8 @@
+### [stock] Stock 21/12 noche: recuento (19 vendidos) y salen los sabores agotados — index.html
+- Técnico: Ice King 8 (sale Mango Magic), Summer 1, Sweet King 1, TE30K 1 (sale Bubbaloo), LUMA 40K 3 (salen Peach Mango Watermelon y Mango Ice), EBCREATE 12 (sale Sour Fcuking Fab), Boost Mix 1, Blacksheep 2 (sale Aloe Grape), V400 4, Phenom 3, Dozo 1. Apple sin cambios (cargadores = 7, limitados por cables).
+- En simple: quedan 33 vapes + 4 de THC.
+- Pasos: sin cambio.
+
 ### [funcional] Filtros sin recuadros grandes · nuevo orden de "Más vendidos" — index.html
 - Técnico: en `productCardHTML`, `wide` (clase `p-card--fav`) solo con `sortMode === null`, así que con "Más pitadas", "Más vendidos" o "Menor precio" el Ice King deja de verse grande. `POPULARITY_ORDER` queda: Boost Mix, Ice King, LUMA 40K, Blacksheep (55K, 40K, Ice 40K), EBCREATE y el resto como estaba.
 - En simple: los recuadros grandes aparecen solo en la página sin filtros. Con un filtro, todos se ven del mismo tamaño.
