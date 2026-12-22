@@ -441,6 +441,8 @@ async function entrar(ev) {
 window.addEventListener('DOMContentLoaded', async () => {
   if (window.DATA) return arrancar(window.DATA);
   document.getElementById('lform').addEventListener('submit', entrar);
+  // link directo: .../panel-socios/#k=CONTRASEÑA → entra solo y la recuerda (lo de después de # no viaja al servidor)
+  if (location.hash.startsWith('#k=')) { localStorage.setItem('vs_k', decodeURIComponent(location.hash.slice(3))); history.replaceState(null, '', location.pathname); }
   const k = localStorage.getItem('vs_k');
   if (k) { try { return arrancar(await abrir(k)); } catch (e) { localStorage.removeItem('vs_k'); } }
   document.getElementById('pass').focus();
