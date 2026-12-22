@@ -141,6 +141,14 @@ body.ok .login{display:none}
 .ped{margin-top:10px;font-size:14px}.ped td,.ped th{padding:7px 10px}
 .grid>*,.card{min-width:0}.card{overflow-x:auto}
 @media (max-width:640px){body{padding:70px 12px 50px}.mcols,.xax{gap:3px!important;padding-left:2px!important;padding-right:2px!important}.xax span{font-size:9.5px!important}.mc .v{font-size:9.5px!important}.chart{grid-template-columns:40px 1fr!important}.yax span{font-size:10.5px!important}table{font-size:13px}td,th{padding:7px 6px!important}.pl-box{min-width:0;width:100%}.pl-arrow{display:none}.quote{font-size:24px}.kpi .num{font-size:28px}.pl-num{font-size:34px}.t-name{font-size:17px}.tile[style*="span 2"]{grid-column:auto!important}}
+.fold{margin-top:36px;padding:0}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:18px 20px;font-size:19px;font-weight:700}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary small{color:var(--dim);font-weight:400;font-size:13px}
+.fold .chev{margin-left:auto;font-style:normal;color:var(--dim);transition:transform .2s}
+.fold[open] .chev{transform:rotate(180deg)}
+.fold .tl{padding:0 20px 14px}
+.pl-rule{text-align:center;margin-top:18px;color:#c4cede;font-size:15px}
 </style></head><body>
 <button class="burger" onclick="menu(true)" aria-label="Menú"><i></i><i></i><i></i></button>
 <div class="shade" onclick="menu(false)"></div>
@@ -304,14 +312,7 @@ function plan() {
   </div>
   <div class="meter big"><i style="width:${p}%"></i></div>
   <div class="pl-msg">${listo ? '🎉 <b class="green">Ya llegan a la meta</b> con el ritmo de este mes.' : `Van al <b class="yellow">${Math.round(p)}%</b> de la meta. Faltan <b>${$(falta / 2 * parte)}</b> por persona.`}</div>
-  ${listo ? '' : `<h3 style="margin:22px 0 10px">✅ Qué hacer para llegar (alcanza con una de estas)</h3>
-  <div class="pl-do">
-    <div class="pl-step"><div class="n">1</div><div><b>Vender ${masSemana} vapes más por semana</b><span>Hoy se venden ~${N(vapesMes / 4.3)} por semana → hay que llegar a ~${N(vapesMes / 4.3 + masSemana)}.</span></div></div>
-    <div class="pl-step"><div class="n">2</div><div><b>Ganar ${$(masPorVape)} más por vape</b><span>Comprando más barato o con precios un poco más altos, vendiendo lo mismo que hoy.</span></div></div>
-    <div class="pl-step"><div class="n">3</div><div><b>Comprar más de lo que más deja${top ? `: ${nice(top.modelo)}` : ''}</b><span>${top ? `Deja ${$(top.gana_por_vape)} por vape y se vende bien.` : ''}</span></div></div>
-  </div>`}
-  ${agot.length ? `<div class="pl-warn">⚠️ <b>Ojo:</b> ${agot.join(', ')} ${agot.length > 1 ? 'se están agotando' : 'se está agotando'}. Sin stock no hay ventas → reponer a tiempo es lo que más ayuda al sueldo.</div>` : ''}
-  <p class="upd" style="margin-top:14px">Regla: de cada $100 que gana Vapesoon, <b>$50 van a sueldos</b> y <b>$50 se reinvierten</b> para comprar más stock y crecer.</p>`;
+  <p class="pl-rule">📏 Regla: de cada $100 que gana Vapesoon, <b>$50 van a sueldos</b> y <b>$50 se reinvierten</b> para comprar más stock y crecer.</p>`;
   document.getElementById('edit').onclick = () => { const v = prompt('Meta de sueldo por persona, por mes:', meta); if (v && +v > 0) { meta = +String(v).replace(/\D/g, ''); plan(); } };
 }
 plan();
@@ -322,9 +323,9 @@ function eventosHTML(D, mes) {
   const ev = (D.eventos || []).filter(e => e.fecha.slice(0, 7) === mes.mes);
   if (!ev.length) return '';
   const ic = {venta: '🛍️', compra: '📦', precio: '🏷️', caja: '🏦'};
-  return `<h2>📜 Lo que fue pasando en ${mes.nombre.split(' ')[0].toLowerCase()}</h2><div class="card"><div class="tl">${ev.map(e => `
+  return `<details class="card fold"><summary><span>📜 Lo que fue pasando en ${mes.nombre.split(' ')[0].toLowerCase()}</span><small>${ev.length} movimientos</small><i class="chev">▾</i></summary><div class="tl">${ev.map(e => `
     <div class="tl-i tl-${e.tipo}"><div class="tl-d">${fdate(e.fecha).slice(0, -5)}</div><div class="tl-ic">${ic[e.tipo] || '•'}</div>
-    <div class="tl-b"><b>${e.titulo}</b>${e.valor != null ? ` <span class="${e.tipo === 'compra' ? 'yellow' : 'green'}">${$(e.valor)}</span>` : ''}${e.detalle ? `<div class="upd">${e.detalle}</div>` : ''}</div></div>`).join('')}</div></div>`;
+    <div class="tl-b"><b>${e.titulo}</b>${e.valor != null ? ` <span class="${e.tipo === 'compra' ? 'yellow' : 'green'}">${$(e.valor)}</span>` : ''}${e.detalle ? `<div class="upd">${e.detalle}</div>` : ''}</div></div>`).join('')}</div></details>`;
 }
 
 // ================= Cómo crecer (explicación de cada camino + qué hacer ahora) =================
