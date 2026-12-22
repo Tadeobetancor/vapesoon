@@ -1,3 +1,8 @@
+### [precios] Promo del día: 3 EBCREATE a $17.000 c/u · V400 en liquidación a $24.500 — index.html
+- Técnico: campo nuevo `trio` (precio c/u llevando 3 del mismo modelo). `comboSplit()` arma primero los tríos y lo que sobra entra en el combo de 2; `comboDiscount()` devuelve la suma, así la cuenta del pase sigue igual. Carrito y mensaje de WhatsApp muestran "Promo 3 EBCREATE" aparte del combo, y el aviso "Sumá 1 EBCREATE más y quedan a $17.000 c/u". V400: `clearance:true`, $26.000 → $24.500 (sin combo ni pase).
+- En simple: llevando 3 EBCREATE pagás $17.000 cada uno, solo hoy. El V400 queda en liquidación.
+- Pasos: sin cambio. Para sacar la promo: borrar `trio:17000` del EBCREATE.
+
 ### [stock] Stock 22/12: 2 vendidos — TE30K agotado y sale Black Mint del EBCREATE — index.html
 - Técnico: TE30K sin sabores → `outOfStock:true`; EBCREATE 11 (sale Black Mint). Resto igual. Apple sin cambios.
 - En simple: quedan 31 vapes + 4 de THC.

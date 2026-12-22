@@ -8155,7 +8155,7 @@ const CATALOG = [
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
-  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:4, cartel:{order:2, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:4, trio:17000, cartel:{order:2, photo:'ebcreate_grupo', rib:'🔥 SOLO HOY', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐', stock:1},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Strawberry Blend 🍓', stock:3},{name:'Toasted Pineapple 🍍', stock:1},{name:'Watermelon Peach Frost 🍉🍑❄️', stock:2}
   ]},
@@ -8175,7 +8175,7 @@ const CATALOG = [
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
   // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). Venta normal (13/12).
-  {name:'IGNITE V400 ICE', price:26000, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:24500, originalPrice:26000, clearance:true, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
     {name:'Strawberry Apple Water 🍓🍏', stock:2},{name:'Strawberry Watermelon 🍓🍉', stock:2}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
@@ -8267,12 +8267,30 @@ function cartVapeCount(items){ return items.filter(i => i.category !== 'apple' &
 function comboHalf(i){ return i.comboHalf != null ? i.comboHalf : COMBO_DISCOUNT / COMBO_SIZE; }
 // 12/12: cada modelo puede tener su propio combo (comboOff, ej. Ice King -$2.000 cada 2).
 // Cada vape aporta la mitad del combo de su modelo; se emparejan los que más descuentan.
-function comboDiscount(items){
-  const halves = items.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance)
-    .map(comboHalf).sort((a, b) => b - a);
+// 22/12: promo "Llevando 3" por modelo (campo `trio` = precio c/u llevando 3 del MISMO modelo).
+// Los tríos se arman primero; lo que sobra entra en el combo de 2 de siempre.
+const TRIO_SIZE = 3;
+function comboSplit(items){
+  const pool = items.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance);
+  const byProd = {};
+  pool.forEach(i => { const t = trioPrice(i); if(t) (byProd[i.product] = byProd[i.product] || []).push(i); });
+  const used = new Set(); let trio = 0; const trioNames = [];
+  Object.keys(byProd).forEach(name => {
+    const list = byProd[name], n = Math.floor(list.length / TRIO_SIZE) * TRIO_SIZE;
+    if(n) trioNames.push(name + (n > TRIO_SIZE ? ' (x' + (n / TRIO_SIZE) + ')' : ''));
+    list.slice(0, n).forEach(i => { used.add(i); trio += i.price - trioPrice(i); });
+  });
+  const rest = pool.filter(i => !used.has(i));
+  const halves = rest.map(comboHalf).sort((a, b) => b - a);
   const paired = Math.floor(halves.length / COMBO_SIZE) * COMBO_SIZE;
-  return halves.slice(0, paired).reduce((a, h) => a + h, 0);
+  return {trio, trioNames, pair: halves.slice(0, paired).reduce((a, h) => a + h, 0), restCount: rest.length};
 }
+function trioPrice(i){
+  if(i.trio) return i.trio;
+  const p = (typeof CATALOG !== 'undefined') && CATALOG.find(x => x.name === i.product);
+  return p && p.trio && i.price === p.price ? p.trio : 0;
+}
+function comboDiscount(items){ const s = comboSplit(items); return s.trio + s.pair; }
 function productComboOff(p){ return p.comboOff != null ? p.comboOff : COMBO_DISCOUNT; }
 
 /* Descuento de la CUENTA (bienvenida o premio del pase) en la compra que se está armando.
@@ -8310,9 +8328,11 @@ function profileDiscount(items, profile){
 function favExtrasHTML(p, units){
   const $ = n => '$' + n.toLocaleString('es-AR');
   const two = p.price - productComboOff(p) / COMBO_SIZE;
+  const row2 = p.trio ? `<div class="p-fav-row p-fav-row--2"><b>3 x</b><span>${$(p.trio)}</span><small>c/u</small></div>`
+    : `<div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div>`;
   return `<div class="p-fav-prices">${p.originalPrice ? `<span class="p-price-orig">${$(p.originalPrice)}</span>` : ''}
         <div class="p-fav-row"><b>1 x</b><span>${$(p.price)}</span></div>
-        <div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div></div>
+        ${row2}</div>
       <div class="p-fav-stock">${units === 1 ? 'Última unidad' : 'Últimas ' + units + ' unidades'} ⚡</div>`;
 }
 function formatPrice(price, originalPrice){
@@ -8338,7 +8358,8 @@ function renderModalPriceBox(p, oos){
   const combo = !oos && p.category !== 'apple' && p.category !== 'thc' && !p.clearance && productComboOff(p) > 0;
   return (off > 0 ? `<span class="pb-off">-${off}% OFF</span>` : '') +
     `<div class="pb-top">${p.originalPrice ? `<s>${$(p.originalPrice)}</s><span class="pb-ar">→</span>` : ''}<b>${$(p.price)}</b></div>` +
-    (combo ? `<div class="pb-bot">${TEMA_AZUL ? '' : '🔥 '}Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
+    (combo && p.trio ? `<div class="pb-bot">🔥 Solo hoy · Llevando ${TRIO_SIZE}<em>${$(p.trio)} <small>c/u</small></em></div>`
+      : combo ? `<div class="pb-bot">${TEMA_AZUL ? '' : '🔥 '}Llevando ${COMBO_SIZE}<em>${$(two)} <small>c/u</small></em></div>` : '');
 }
 function renderModalPrice(price, originalPrice){
   if(price == null) return '<span class="modal-price-consult">Consultar precio</span>';
@@ -8664,6 +8685,7 @@ function productCardHTML(p, i, badgeText, showPuffs, inCartel){
         <span>${oos ? 'Sin stock por el momento'
           : clearance ? (units === 1 ? '⚡ Última unidad' : '⚡ Últimas ' + units + ' unidades')
           : preorder ? '📦 Llega ' + PREORDER_ETA
+          : p.trio && !plain ? '🔥 Solo hoy: 3 x $' + p.trio.toLocaleString('es-AR') + ' c/u'
           : p.flavors.length + ' ' + variantCountWord}</span>
       </div>
       ${actionsHTML}
@@ -10811,7 +10833,7 @@ const FLAVOR_ADDED_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentC
 function addProductFlavorToCart(p, flavorName, btnEl, flashHtml){
   const fg = p.category === 'thc' && (p.flavors.find(f => f.name === flavorName) || {}).gen;
   if(fg) flavorName = flavorName + ' (' + fg + ')';
-  cart.push({comboHalf: productComboOff(p) / COMBO_SIZE, product:p.name, flavor:flavorName, price:p.price, category:p.category, preorder:!!p.preorder, clearance:!!p.clearance});
+  cart.push({comboHalf: productComboOff(p) / COMBO_SIZE, trio: p.trio || 0, product:p.name, flavor:flavorName, price:p.price, category:p.category, preorder:!!p.preorder, clearance:!!p.clearance});
   updateCartBadge();
   flashAddedState(btnEl, flashHtml);
 }
@@ -11051,11 +11073,19 @@ function renderCart(){
       <span class="cart-total-value">$${subtotal.toLocaleString('es-AR')}</span>
     </div>`;
     }
-    if(discount){
+    const split = comboSplit(cart);
+    if(split.trio){
       cartItemsList.innerHTML += `
     <div class="cart-total-row cart-total-row--combo">
-      <span class="cart-total-label">${TEMA_AZUL ? '🎁' : '🔥'} Combo ${COMBO_SIZE} vapes${cartVapeCount(cart) >= COMBO_SIZE * 2 ? ' (x' + Math.floor(cartVapeCount(cart) / COMBO_SIZE) + ')' : ''}</span>
-      <span class="cart-total-value">-$${discount.toLocaleString('es-AR')}</span>
+      <span class="cart-total-label">🔥 Promo 3 ${split.trioNames.join(' + ')}</span>
+      <span class="cart-total-value">-$${split.trio.toLocaleString('es-AR')}</span>
+    </div>`;
+    }
+    if(split.pair){
+      cartItemsList.innerHTML += `
+    <div class="cart-total-row cart-total-row--combo">
+      <span class="cart-total-label">${TEMA_AZUL ? '🎁' : '🔥'} Combo ${COMBO_SIZE} vapes${split.restCount >= COMBO_SIZE * 2 ? ' (x' + Math.floor(split.restCount / COMBO_SIZE) + ')' : ''}</span>
+      <span class="cart-total-value">-$${split.pair.toLocaleString('es-AR')}</span>
     </div>`;
     }
     if(acct){   // descuento de la cuenta: misma fila que el combo, debajo
@@ -11077,7 +11107,20 @@ function renderCart(){
   const lastVape = cart.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).slice(-1)[0];
   // Si el último no tiene combo (comboOff:0, ej. Boost Mix en promo), lo que se ahorra es la mitad del otro vape.
   const nudgeSave = lastVape && comboHalf(lastVape) > 0 ? comboHalf(lastVape) * COMBO_SIZE : COMBO_DISCOUNT / COMBO_SIZE;
-  if(vapeCount > 0 && missing < COMBO_SIZE){
+  // 22/12: si hay un modelo con promo de 3 (trio) y le faltan para completar, el aviso es ese.
+  const trioItems = cart.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance && trioPrice(i));
+  const trioLast = trioItems.slice(-1)[0];
+  const trioN = trioLast ? trioItems.filter(i => i.product === trioLast.product).length : 0;
+  const trioMissing = trioN ? TRIO_SIZE - trioN % TRIO_SIZE : TRIO_SIZE;
+  const trioShort = trioLast ? trioLast.product.split(' ')[0] : '';
+  if(trioN && trioMissing < TRIO_SIZE){
+    cartItemsList.innerHTML += `
+    <button class="cart-combo-nudge" type="button">
+      <span class="cart-combo-nudge-icon" aria-hidden="true">🔥</span>
+      <span class="cart-combo-nudge-text">Sumá ${trioMissing} ${trioShort} más y quedan a <b>$${trioPrice(trioLast).toLocaleString('es-AR')} c/u</b></span>
+      <svg class="cart-combo-nudge-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>`;
+  } else if(vapeCount > 0 && missing < COMBO_SIZE){
     cartItemsList.innerHTML += `
     <button class="cart-combo-nudge" type="button">
       <span class="cart-combo-nudge-icon" aria-hidden="true">🔥</span>
@@ -11158,7 +11201,9 @@ cartCheckoutBtn.addEventListener('click', ()=>{
     const discount = comboDiscount(cart);
     const pd = profileDiscount(cart, getClientProfile());
     const acct = pd ? pd.amount : 0;
-    if(discount) adjustments.push([`Desc. llevando ${COMBO_SIZE}`, discount]);
+    const split = comboSplit(cart);
+    if(split.trio) adjustments.push([`Promo 3 ${split.trioNames.join(' + ')}`, split.trio]);
+    if(split.pair) adjustments.push([`Desc. llevando ${COMBO_SIZE}`, split.pair]);
     if(acct) adjustments.push([pd.welcome ? 'Desc. bienvenida' : `Desc. ${pd.pct}%`, acct]);
     cartTotal = subtotal - discount - acct;
   }
