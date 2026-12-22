@@ -8107,7 +8107,7 @@ const CATALOG = [
   // 12/12: PROMO $28.000 (tachado $32.000, -13%) y llevando 2 $27.000 c/u (combo propio -$2.000).
   // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
   // 13/12: $28.500 (2 x $27.500 c/u): peor caso 27.500 × 0,8 = $22.000 → sin pérdida (antes −$400).
-  {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:3, cartel:{order:1, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+  {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:3, cartel:{order:3, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Double Apple Ice 🍎❄️', stock:1},{name:'Green Apple Ice 🍏❄️', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:1},
     {name:'Sour Apple Ice 🍏🍋❄️', stock:1},{name:'Watermelon Ice 🍉❄️', stock:4}
   ]},
@@ -8148,14 +8148,14 @@ const CATALOG = [
   // 13/12: vuelve la Dinner Lady LUMA 40K con S12923 (costo USD 10,50 + 0,50 → $18.260).
   // 14/12: sin promo, $26.000. Ganancia $7.740; peor caso (combo -$1.500 + pase 20%) = $19.600 → +$1.340.
   // 17/12 PROMO: $24.500, tachado $26.000 (-6%), 2 × $23.000. Costo $18.260: peor caso (2 + pase 20%) = $18.400 → +$140.
-  {name:'LUMA 40K', price:24500, originalPrice:26000, promo:true, promoOrder:1, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
+  {name:'LUMA 40K', price:24500, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
     {name:'Strawberry Ice 🍓❄️', stock:2},{name:'Banana Ice 🍌❄️', stock:1}
   ]},
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
-  {name:'EBCREATE BC PRO', price:17000, originalPrice:23500, promo:true, promoOrder:4, comboOff:0, cartel:{order:2, photo:'ebcreate_grupo', rib:'🔥 SOLO HOY', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:17000, originalPrice:23500, promo:true, promoOrder:1, comboOff:0, cartel:{order:1, photo:'ebcreate_grupo', rib:'🔥 SOLO HOY', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐', stock:1},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Strawberry Blend 🍓', stock:3},{name:'Toasted Pineapple 🍍', stock:1},{name:'Watermelon Peach Frost 🍉🍑❄️', stock:2}
   ]},
@@ -8175,7 +8175,7 @@ const CATALOG = [
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
   // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). Venta normal (13/12).
-  {name:'IGNITE V400 ICE', price:24500, originalPrice:26000, clearance:true, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:24500, originalPrice:26000, clearance:true, cartel:{order:2, photo:'v400', rib:'⚡ SOLO HOY', glow:'#ff3b5c,#c9d4e0,#ff6b8b', tint:'rgba(255,80,110,.12)'}, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
     {name:'Strawberry Apple Water 🍓🍏', stock:2},{name:'Strawberry Watermelon 🍓🍉', stock:2}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
@@ -8184,7 +8184,7 @@ const CATALOG = [
      + ~$9.250 de margen → $30.000; en oferta a $28.000 (tachado $35.000, -20%). */
   // 13/12: entra con S12923 (costo USD 12,50 + 0,50 → $21.580). $30.000: peor caso $22.800 → +$1.220.
   // 17/12 PROMO: $28.500, tachado $30.000 (-5%), 2 × $27.000. Costo $21.580: peor caso (2 + pase 20%) = $21.600 → +$20.
-  {name:'BLACKSHEEP 55K', price:28500, originalPrice:30000, promo:true, promoOrder:2, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
+  {name:'BLACKSHEEP 55K', price:28500, puffs:55000, photo:'blacksheep_55k', modalScale:1.4, realPhoto:'blacksheep_55k', flavors:[
     {name:'Cool Mint 🌿', stock:2}
   ]},
   {name:'BLACKSHEEP 40K', price:29000, puffs:40000, photo:'blacksheep', outOfStock:true, flavors:[]},
@@ -8312,7 +8312,7 @@ function favExtrasHTML(p, units){
   const two = p.price - productComboOff(p) / COMBO_SIZE;
   return `<div class="p-fav-prices">${p.originalPrice ? `<span class="p-price-orig">${$(p.originalPrice)}</span>` : ''}
         <div class="p-fav-row"><b>1 x</b><span>${$(p.price)}</span></div>
-        ${productComboOff(p) > 0 ? `<div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div>` : `<div class="p-fav-row p-fav-row--2"><b>🔥</b><span>Solo hoy</span></div>`}</div>
+        ${productComboOff(p) > 0 && !p.clearance ? `<div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div>` : `<div class="p-fav-row p-fav-row--2"><b>🔥</b><span>Solo hoy</span></div>`}</div>
       <div class="p-fav-stock">${units === 1 ? 'Última unidad' : 'Últimas ' + units + ' unidades'} ⚡</div>`;
 }
 function formatPrice(price, originalPrice){

@@ -1,3 +1,8 @@
+### [precios] Arriba en grande: EBCREATE y V400 (solo hoy) · LUMA y Blacksheep 55K dejan de ser promo — index.html
+- Técnico: cartelera `order`: EBCREATE 1, V400 2 (nuevo `cartel`, cinta "⚡ SOLO HOY"), Ice King 3. LUMA 40K y Blacksheep 55K sin `promo`/`promoOrder`/`originalPrice` (mismo precio, sin tachado ni -%). En la tarjeta ancha, lo que está en liquidación no muestra "2 x" (no entra en el combo).
+- En simple: arriba se ven primero las promos del día. LUMA y Blacksheep quedan como productos comunes, con el mismo precio.
+- Pasos: sin cambio.
+
 ### [precios] Promo solo hoy: EBCREATE a $17.000 (sin combo) · V400 en liquidación a $24.500 — index.html
 - Técnico: EBCREATE `price:17000`, `comboOff:0` (no suma "Llevando 2"), cinta de la cartelera "🔥 SOLO HOY"; en la tarjeta ancha, sin combo se muestra "🔥 Solo hoy" en lugar de "2 x". V400: `clearance:true`, $26.000 → $24.500 (sin combo ni pase). Se deshizo la prueba de "Llevando 3".
 - En simple: hoy el EBCREATE sale $17.000 cada uno y el V400 queda en liquidación.
