@@ -1,3 +1,8 @@
+### [stock] Sale el Elfbar Summer Neon Twist (agotado) — index.html
+- Técnico: ELFBAR SUMMER sin sabores → `outOfStock:true`.
+- En simple: ya no queda ningún Summer.
+- Pasos: sin cambio.
+
 ### [stock] Vuelve el MIBO 35K Mango Peach Ice (1) en liquidación a $20.000 — index.html
 - Técnico: MIBO 35K sin `outOfStock`, sabor Mango Peach Ice stock 1; `price` $21.000 → $20.000 (tachado $24.000, `clearance`). No se había vendido: se había sacado por error el 18/12.
 - En simple: queda 1 MIBO a $20.000 en liquidación.
