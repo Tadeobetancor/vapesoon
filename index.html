@@ -8135,9 +8135,7 @@ const CATALOG = [
   // OFERTA (06/12): $22.900, tachado de referencia $28.600 (-20%). Costo (10 + 0,50) × 1660 = $17.430:
   // ganancia ~$5.470; peor caso (combo -$1.500 + pase 20%) = $17.120 → -$310 (aceptado por el dueño).
   // 13/12: sin promo y sin brillo helado: tarjeta normal.
-  {name:'ELFBAR TE30K', price:24000, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, flavors:[
-    {name:'Pineapple Mango 🍍🥭', stock:1}
-  ]},
+  {name:'ELFBAR TE30K', price:24000, puffs:30000, photo:'elfbar_te30k', realPhoto:'elfbar_te30k', photoScale:0.85, outOfStock:true, flavors:[]},
   // Costo USD 8,10 → $13.450
   // 13/12: $24.000: peor caso +$3.720.
   // 17/12: LIQUIDACIÓN a $21.000, tachado $24.000. Sin combo ni pase: +$7.550.
@@ -8158,9 +8156,8 @@ const CATALOG = [
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
   {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:4, cartel:{order:2, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
-    {name:'Aurora Berries 🫐', stock:1},{name:'Black Mint 🌿', stock:1},{name:'Pineapple Pom 🍍', stock:1},
-    {name:'Sour Apple Ice 🍏🍋❄️', stock:3},{name:'Strawberry Blend 🍓', stock:3},{name:'Toasted Pineapple 🍍', stock:1},
-    {name:'Watermelon Peach Frost 🍉🍑❄️', stock:2}
+    {name:'Aurora Berries 🫐', stock:1},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
+    {name:'Strawberry Blend 🍓', stock:3},{name:'Toasted Pineapple 🍍', stock:1},{name:'Watermelon Peach Frost 🍉🍑❄️', stock:2}
   ]},
   // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). Sin promo, $30.000: peor caso $22.800 → +$390.
   {name:'IGNITE V500', price:30000, puffs:50000, photo:'v500', modalScale:0.8, realPhoto:'v500', outOfStock:true, flavors:[]},
@@ -10565,7 +10562,7 @@ const THC_PRODUCTS = [
       ['Consejo amable', 'Caladas de <b>no más de 3 a 5 segundos</b> para no sobrecalentar la resistencia.'],
     ],
     description:'Viene precargado con 6 gramos de un blend premium de THC-A y THC-M, combinados para potenciarse entre sí: un efecto potente, parejo y duradero, con sabor intenso de la primera a la última pitada. Descartable y recargable por USB-C, así lo aprovechás hasta el final. Rinde muchísimo: calidad y duración en un solo equipo.',
-    // 21/12 noche: stock Green Crack 1 · Ice Cream Cake 2
+    // 22/12: stock Green Crack 1 · Ice Cream Cake 2
     flavors:[{name:'Green Crack 🍏', stock:1, gen:'Sativa'}, {name:'Ice Cream Cake 🍰', stock:2, gen:'Sativa'}]
   },
   {

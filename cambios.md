@@ -1,3 +1,8 @@
+### [stock] Stock 22/12: 2 vendidos — TE30K agotado y sale Black Mint del EBCREATE — index.html
+- Técnico: TE30K sin sabores → `outOfStock:true`; EBCREATE 11 (sale Black Mint). Resto igual. Apple sin cambios.
+- En simple: quedan 31 vapes + 4 de THC.
+- Pasos: sin cambio.
+
 ### [funcional] Panel de socios (economía) en /panel-socios/ — panel-socios/
 - Técnico: página aparte con contraseña. Los datos van cifrados (AES-256-GCM, clave PBKDF2-SHA256 600.000 vueltas) en `panel-socios/datos.js`; sin la contraseña no se lee nada. `noindex`. Se genera desde la carpeta local "5 Economía" (`sistema/actualizar.py`), que no se sube.
 - En simple: vos y Fran pueden ver la economía desde cualquier celular o compu, con contraseña. Menú ☰ con este mes, cómo crecer y el historial de cada mes.
