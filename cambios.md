@@ -1,7 +1,7 @@
-### [precios] Promo del día: 3 EBCREATE a $17.000 c/u · V400 en liquidación a $24.500 — index.html
-- Técnico: campo nuevo `trio` (precio c/u llevando 3 del mismo modelo). `comboSplit()` arma primero los tríos y lo que sobra entra en el combo de 2; `comboDiscount()` devuelve la suma, así la cuenta del pase sigue igual. Carrito y mensaje de WhatsApp muestran "Promo 3 EBCREATE" aparte del combo, y el aviso "Sumá 1 EBCREATE más y quedan a $17.000 c/u". V400: `clearance:true`, $26.000 → $24.500 (sin combo ni pase).
-- En simple: llevando 3 EBCREATE pagás $17.000 cada uno, solo hoy. El V400 queda en liquidación.
-- Pasos: sin cambio. Para sacar la promo: borrar `trio:17000` del EBCREATE.
+### [precios] Promo solo hoy: EBCREATE a $17.000 (sin combo) · V400 en liquidación a $24.500 — index.html
+- Técnico: EBCREATE `price:17000`, `comboOff:0` (no suma "Llevando 2"), cinta de la cartelera "🔥 SOLO HOY"; en la tarjeta ancha, sin combo se muestra "🔥 Solo hoy" en lugar de "2 x". V400: `clearance:true`, $26.000 → $24.500 (sin combo ni pase). Se deshizo la prueba de "Llevando 3".
+- En simple: hoy el EBCREATE sale $17.000 cada uno y el V400 queda en liquidación.
+- Pasos: sin cambio. Para volver: EBCREATE `price:19500` sin `comboOff`, y V400 `price:26000` sin `clearance`.
 
 ### [stock] Stock 22/12: 2 vendidos — TE30K agotado y sale Black Mint del EBCREATE — index.html
 - Técnico: TE30K sin sabores → `outOfStock:true`; EBCREATE 11 (sale Black Mint). Resto igual. Apple sin cambios.
