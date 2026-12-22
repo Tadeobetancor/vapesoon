@@ -308,16 +308,16 @@ function plan() {
   const necesita = meta * 2 / parteMeta, p = Math.min(100, gana / necesita * 100), listo = gana >= necesita;
   const pr = n => Math.round(n * 100);
   document.getElementById('planOut').innerHTML = `
-  <div class="pl-stage">🌱 Etapa de crecimiento: <b>${pr(1 - parte)}% se reinvierte</b></div>
+  <div class="pl-stage">📏 Regla <b>${pr(1 - parte)}/${pr(parte)}</b>: ${pr(1 - parte)}% se reinvierte · ${pr(parte)}% para sueldos</div>
   <div class="pl-top">
     <div class="pl-box pl-goal"><div class="lab">Se reinvierte este mes</div><div class="pl-num green">${$(reinv)}</div><div class="upd">≈ <b>${vapesMas} vapes más</b> en el próximo pedido</div></div>
-    <div class="pl-box"><div class="lab">Para cada socio</div><div class="pl-num">${$(socios)}</div><div class="upd">el ${pr(parte)}% de la ganancia, a medias</div></div>
+    <div class="pl-box"><div class="lab">Sueldo de cada uno</div><div class="pl-num">${$(socios)}</div><div class="upd">el ${pr(parte)}% de la ganancia, a medias</div></div>
   </div>
   <h3 style="margin:24px 0 4px;justify-content:center">🎯 Cuándo pasar a cobrar ${$(meta)} cada uno <button id="edit" class="ed" title="Cambiar la meta">✏️</button></h3>
-  <div class="pl-msg upd" style="font-size:14px">Cuando Vapesoon gane <b class="green">${$(necesita)}</b> por mes (mitad sueldos, mitad reinversión)</div>
+  <div class="pl-msg upd" style="font-size:14px">Cuando Vapesoon gane <b class="green">${$(necesita)}</b> por mes (con la regla ${pr(1 - parteMeta)}/${pr(parteMeta)})</div>
   <div class="meter big"><i style="width:${p}%"></i></div>
   <div class="pl-msg">${listo ? '🎉 <b class="green">Ya se llega</b> con el ritmo de este mes.' : `Van al <b class="yellow">${Math.round(p)}%</b> · este mes cierra en ~${$(gana)}`}</div>
-  <p class="pl-rule">📏 Regla de hoy: de cada $100 que gana Vapesoon, <b>${$(pr(1 - parte))} se reinvierten</b> y ${$(pr(parte))} quedan para ustedes.</p>`;
+  <p class="pl-rule">De cada $100 que gana Vapesoon, <b>${$(pr(1 - parte))} se reinvierten</b> y <b>${$(pr(parte))} van a sueldos</b>.</p>`;
   document.getElementById('edit').onclick = () => { const v = prompt('Meta de sueldo por persona, por mes:', meta); if (v && +v > 0) { meta = Number(String(v).split('.').join('').split(',')[0]) || meta; plan(); } };
 }
 plan();
