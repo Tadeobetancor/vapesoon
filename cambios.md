@@ -1,3 +1,8 @@
+### [stock] Vuelve el MIBO 35K Mango Peach Ice (1) en liquidación a $20.000 — index.html
+- Técnico: MIBO 35K sin `outOfStock`, sabor Mango Peach Ice stock 1; `price` $21.000 → $20.000 (tachado $24.000, `clearance`). No se había vendido: se había sacado por error el 18/12.
+- En simple: queda 1 MIBO a $20.000 en liquidación.
+- Pasos: sin cambio.
+
 ### [precios] EBCREATE a $18.000 (2 x $17.000) · V400 pasa de liquidación a promo — index.html
 - Técnico: EBCREATE `price:18000` (sigue `comboOff:2000`). V400: sale `clearance`, entra `promo:true` con `comboOff:0` (sin "Llevando 2": con combo + pase del 20% quedaría casi sin ganancia); sigue `promoOrder:2`, primero en la lista.
 - En simple: el EBCREATE sale $18.000, o $17.000 c/u llevando 2. El V400 se ve como promo, ya no como liquidación.
