@@ -1,3 +1,8 @@
+### [precios] EBCREATE llevando 2 a $16.000 c/u · V400 sale de la cartelera y las 2 promos van primeras abajo — index.html
+- Técnico: EBCREATE `comboOff:2000` (2 x $16.000) y `cartel.listPromo:true` (en la lista se ve como promo, no "plain"). V400 sin `cartel`, con `promoOrder:2`. `defaultRank`: una liquidación con `promoOrder`, o un producto de la cartelera con `listPromo`, se ordena por `promoOrder` junto a las promos.
+- En simple: arriba en grande quedan EBCREATE e Ice King. En el catálogo de abajo, lo primero que se ve son el EBCREATE y el V400 en promo.
+- Pasos: sin cambio.
+
 ### [precios] Arriba en grande: EBCREATE y V400 (solo hoy) · LUMA y Blacksheep 55K dejan de ser promo — index.html
 - Técnico: cartelera `order`: EBCREATE 1, V400 2 (nuevo `cartel`, cinta "⚡ SOLO HOY"), Ice King 3. LUMA 40K y Blacksheep 55K sin `promo`/`promoOrder`/`originalPrice` (mismo precio, sin tachado ni -%). En la tarjeta ancha, lo que está en liquidación no muestra "2 x" (no entra en el combo).
 - En simple: arriba se ven primero las promos del día. LUMA y Blacksheep quedan como productos comunes, con el mismo precio.

@@ -8155,7 +8155,7 @@ const CATALOG = [
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
-  {name:'EBCREATE BC PRO', price:17000, originalPrice:23500, promo:true, promoOrder:1, comboOff:0, cartel:{order:1, photo:'ebcreate_grupo', rib:'🔥 SOLO HOY', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:17000, originalPrice:23500, promo:true, promoOrder:1, comboOff:2000, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 SOLO HOY', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Aurora Berries 🫐', stock:1},{name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Strawberry Blend 🍓', stock:3},{name:'Toasted Pineapple 🍍', stock:1},{name:'Watermelon Peach Frost 🍉🍑❄️', stock:2}
   ]},
@@ -8175,7 +8175,7 @@ const CATALOG = [
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
   // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). Venta normal (13/12).
-  {name:'IGNITE V400 ICE', price:24500, originalPrice:26000, clearance:true, cartel:{order:2, photo:'v400', rib:'⚡ SOLO HOY', glow:'#ff3b5c,#c9d4e0,#ff6b8b', tint:'rgba(255,80,110,.12)'}, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
+  {name:'IGNITE V400 ICE', price:24500, originalPrice:26000, clearance:true, promoOrder:2, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
     {name:'Strawberry Apple Water 🍓🍏', stock:2},{name:'Strawberry Watermelon 🍓🍉', stock:2}
   ]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
@@ -8597,7 +8597,7 @@ function productCardHTML(p, i, badgeText, showPuffs, inCartel){
   const preorder = !oos && !!p.preorder;
   // Liquidación reusa el look de oferta (borde que gira, brillo) en índigo.
   // 17/12: con la cartelera armada, sus productos se ven abajo como comunes (sin look de oferta).
-  const plain = cartelOn && !!p.cartel && !inCartel;
+  const plain = cartelOn && !!p.cartel && !inCartel && !p.cartel.listPromo; // listPromo: abajo también se ve como promo (22/12)
   const promo = !oos && !plain && (!!p.promo || clearance);
   // Elfbar Ice King's permanent "⭐ Favorito" tag — a fixed flagship marker,
   // independent of sort order or which card the dynamic "Más pedido" badge
@@ -8815,7 +8815,12 @@ function renderProducts(){
   // 14/12: promos primero (por promoOrder), liquidación al final y el resto por sabores disponibles (ver availFlavors).
   // Los de la cartelera ya están arriba en grande: abajo se ordenan como uno más.
   const cartelReady = sortMode === null && vapeIndices.filter(i => CATALOG[i].cartel && !isOutOfStock(CATALOG[i])).length > 1;
-  const defaultRank = p => p.clearance ? 1000 : (p.promo && !(cartelReady && p.cartel)) ? (p.promoOrder || 99) : 100;
+  // 22/12: una liquidación con promoOrder va arriba con las promos (V400 solo hoy); `cartel.listPromo` = también arriba en la lista.
+  const defaultRank = p => {
+    if(p.promoOrder && (p.clearance || (p.promo && (!(cartelReady && p.cartel) || p.cartel.listPromo)))) return p.promoOrder;
+    if(p.clearance) return 1000;
+    return (p.promo && !(cartelReady && p.cartel)) ? 99 : 100;
+  };
   const inStockVapeIndices = vapeIndices.filter(i => !isOutOfStock(CATALOG[i])).sort((a, b) => {
     const pa = CATALOG[a], pb = CATALOG[b];
     if(sortMode === 'puffs') return (pb.puffs||0) - (pa.puffs||0);
