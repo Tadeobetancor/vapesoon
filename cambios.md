@@ -1,3 +1,8 @@
+### [stock] Stock 23/12 mañana: 9 vendidos · vuelve el Aurora Berries (no se había vendido) — index.html
+- Técnico: Ice King 19 (salen Cranberry Pineapple Juice, Green Apple Ice y Sour Apple Ice; Baja Splash 2). Summer 2. V400 2 (sale Strawberry Watermelon). EBCREATE vuelve Aurora Berries 1 (se había sacado por error anoche). MIBO sigue (1). Resto igual.
+- En simple: quedan 39 vapes + 4 de THC.
+- Pasos: sin cambio.
+
 ### [stock] Stock 22/12 noche: restock de Ice King (+17, 3 sabores nuevos) y 3 Summer · 5 vendidos — index.html
 - Técnico: Ice King 25 (entran Strawberry Ice 5, Cranberry Pineapple Juice 2, Melon Grape Menthol 2; Double Apple 4, Baja Splash 4, Watermelon 6). Summer vuelve con Neon Twist 3 (sigue en liquidación). Ventas: LUMA 40K −2 (sale Banana Ice), EBCREATE −2 (sale Aurora Berries, Watermelon Peach Frost 1), Blacksheep 55K −1. MIBO sigue (1). THC y Apple sin cambios.
 - En simple: quedan 46 vapes + 4 de THC.
