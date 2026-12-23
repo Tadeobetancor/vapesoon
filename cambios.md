@@ -1,3 +1,8 @@
+### [stock] Stock 23/12: restock de Ice King (+17, 3 sabores nuevos) y 3 Summer · 5 vendidos — index.html
+- Técnico: Ice King 25 (entran Strawberry Ice 5, Cranberry Pineapple Juice 2, Melon Grape Menthol 2; Double Apple 4, Baja Splash 4, Watermelon 6). Summer vuelve con Neon Twist 3 (sigue en liquidación). Ventas: LUMA 40K −2 (sale Banana Ice), EBCREATE −2 (sale Aurora Berries, Watermelon Peach Frost 1), Blacksheep 55K −1. MIBO sigue (1). THC y Apple sin cambios.
+- En simple: quedan 46 vapes + 4 de THC.
+- Pasos: sin cambio.
+
 ### [stock] Sale el Elfbar Summer Neon Twist (agotado) — index.html
 - Técnico: ELFBAR SUMMER sin sabores → `outOfStock:true`.
 - En simple: ya no queda ningún Summer.
