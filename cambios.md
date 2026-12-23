@@ -1,3 +1,8 @@
+### [stock] Stock 23/12 tarde: 6 vapes + 1 Phenom vendidos · LUMA 40K agotado — index.html
+- Técnico: Ice King 17 (Watermelon 5, Melon Grape Menthol 1). LUMA 40K sin sabores → `outOfStock:true`. EBCREATE 8 (salen Aurora Berries y Watermelon Peach Frost). V400 1. Phenom: sale Green Crack (queda Ice Cream Cake 2). MIBO sigue (1, fuera de casa). Resto igual.
+- En simple: quedan 33 vapes + 3 de THC.
+- Pasos: sin cambio.
+
 ### [stock] Stock 23/12 mañana: 9 vendidos · vuelve el Aurora Berries (no se había vendido) — index.html
 - Técnico: Ice King 19 (salen Cranberry Pineapple Juice, Green Apple Ice y Sour Apple Ice; Baja Splash 2). Summer 2. V400 2 (sale Strawberry Watermelon). EBCREATE vuelve Aurora Berries 1 (se había sacado por error anoche). MIBO sigue (1). Resto igual.
 - En simple: quedan 39 vapes + 4 de THC.
