@@ -1,3 +1,8 @@
+### [diseño] El Dozo común pasa a ser el negro, con pantalla violeta noche — index.html, img/productos/(sm/)dozo_solo.webp, img/productos/(sm/)dozo_escena.webp
+- Técnico: foto nueva del Dozo negro (foto del dueño en la mano, limpiada con IA en Artlist: sin la mano, fondo transparente) → dozo_solo (480 y 1000 de alto). Escena nueva armada en local: noche violeta con estrellas y reflejo. Theme b1 #1e1430, b2 #0a0612, acc #b38cff. Cache: dozo_escena ?v=3, dozo_solo ?v=2. El blanco queda solo para el Dozo x Torch.
+- En simple: el Dozo se ve negro en toda la web y su pantalla es violeta; el Torch sigue blanco y negro.
+- Pasos: sin cambio.
+
 ### [precio] V400 vuelve a $26.000 (termina la promo) — index.html
 - Técnico: IGNITE V400 ICE sin `originalPrice`, `promo`, `promoOrder` ni `comboOff:0` → $26.000 con el combo normal, como antes del 22/12. EBCREATE sigue en promo ($18.000, 2 x $17.000).
 - En simple: para el 24/12 quedan en promo el EBCREATE; el V400 (queda 1) vuelve a su precio.
