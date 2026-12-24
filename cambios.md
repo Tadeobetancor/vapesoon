@@ -1,3 +1,8 @@
+### [diseño] Ice King se ve en promo también en la lista — index.html
+- Técnico: ELFBAR ICE KING `cartel.listPromo:true` → la tarjeta de abajo muestra $32.000 tachado + -11% y va arriba en la lista, después del EBCREATE. El precio no cambia ($28.500, llevando 2 $27.500).
+- En simple: el Ice King aparece como promo en la lista, igual que el EBCREATE.
+- Pasos: sin cambio.
+
 ### [diseño] El Dozo común pasa a ser el negro, con pantalla violeta noche — index.html, img/productos/(sm/)dozo_solo.webp, img/productos/(sm/)dozo_escena.webp
 - Técnico: foto nueva del Dozo negro (foto del dueño en la mano, limpiada con IA en Artlist: sin la mano, fondo transparente) → dozo_solo (480 y 1000 de alto). Escena nueva armada en local: noche violeta con estrellas y reflejo. Theme b1 #1e1430, b2 #0a0612, acc #b38cff. Cache: dozo_escena ?v=3, dozo_solo ?v=2. El blanco queda solo para el Dozo x Torch.
 - En simple: el Dozo se ve negro en toda la web y su pantalla es violeta; el Torch sigue blanco y negro.
