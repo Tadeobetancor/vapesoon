@@ -1,3 +1,8 @@
+### [precio] EBCREATE a $19.500 (termina el "solo hoy") — index.html
+- Técnico: EBCREATE BC PRO price 19500, sin `comboOff` (vuelve el combo normal: 2 x $18.000), cinta '🔥 PROMO' en vez de 'SOLO HOY'. Sigue con $23.500 tachado y como promo arriba en la lista.
+- En simple: el EBCREATE sale $19.500, o $18.000 c/u llevando 2.
+- Pasos: sin cambio.
+
 ### [diseño] Ice King se ve en promo también en la lista — index.html
 - Técnico: ELFBAR ICE KING `cartel.listPromo:true` → la tarjeta de abajo muestra $32.000 tachado + -11% y va arriba en la lista, después del EBCREATE. El precio no cambia ($28.500, llevando 2 $27.500).
 - En simple: el Ice King aparece como promo en la lista, igual que el EBCREATE.
