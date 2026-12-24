@@ -1,3 +1,8 @@
+### [precio] V400 vuelve a $26.000 (termina la promo) — index.html
+- Técnico: IGNITE V400 ICE sin `originalPrice`, `promo`, `promoOrder` ni `comboOff:0` → $26.000 con el combo normal, como antes del 22/12. EBCREATE sigue en promo ($18.000, 2 x $17.000).
+- En simple: para el 24/12 quedan en promo el EBCREATE; el V400 (queda 1) vuelve a su precio.
+- Pasos: sin cambio.
+
 ### [stock] Dozo x Torch con foto y estética blanco y negro · MIBO agotado — index.html, img/productos/(sm/)dozo_torch_escena.webp, img/productos/dozo_torch.webp
 - Técnico: el detalle de THC con `theme` usa `scene` de fondo y el Torch no tenía → pantalla vacía. Se armó una escena de estudio en blanco y negro (foco blanco, piso con reflejo) y se agregó la versión grande de la foto. Theme b1 #1c1c1c, b2 #050505, acc #f2f2f2. MIBO 35K: se vendió el último → `outOfStock:true`.
 - En simple: el Torch ya muestra su foto y se ve blanco y negro. Quedan 31 vapes + 17 de THC.
