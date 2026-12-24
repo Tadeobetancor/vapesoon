@@ -1,3 +1,8 @@
+### [stock] Dozo x Torch con foto y estética blanco y negro · MIBO agotado — index.html, img/productos/(sm/)dozo_torch_escena.webp, img/productos/dozo_torch.webp
+- Técnico: el detalle de THC con `theme` usa `scene` de fondo y el Torch no tenía → pantalla vacía. Se armó una escena de estudio en blanco y negro (foco blanco, piso con reflejo) y se agregó la versión grande de la foto. Theme b1 #1c1c1c, b2 #050505, acc #f2f2f2. MIBO 35K: se vendió el último → `outOfStock:true`.
+- En simple: el Torch ya muestra su foto y se ve blanco y negro. Quedan 31 vapes + 17 de THC.
+- Pasos: sin cambio.
+
 ### [stock] Llega el Dozo x Torch (modelo nuevo, $75.000) y restock de Dozo — index.html, img/productos/sm/dozo_torch.webp
 - Técnico: nuevo producto THC `dozo_torch` (2,5g, $75.000, sin escena): Blue Cherry Gelato 3, Rainbow Ropes 2, Russian Cream 3. Foto recortada de fotos/dozo x torch.jpg (fondo blanco quitado). Dozo: Sour Headbandz 2, Rainbow Ropes 1, Jolly Rancher 2, Watermelon Skittlez 2 (sigue a $69.000). Los THC no entran en el panel de socios (sin costo cargado).
 - En simple: hay un vape de THC nuevo y volvió el Dozo con 4 sabores. Quedan 32 vapes + 17 de THC.

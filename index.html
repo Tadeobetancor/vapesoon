@@ -8029,6 +8029,7 @@ window.__PRODUCT_PHOTOS__ = {
   'dozo_solo': 'img/productos/sm/dozo_solo.webp',
   'dozo': 'img/productos/sm/dozo.webp',
   'dozo_torch': 'img/productos/sm/dozo_torch.webp', // 23/12: recortado de fotos/dozo x torch.jpg
+  'dozo_torch_escena': 'img/productos/sm/dozo_torch_escena.webp', // 23/12: escena de estudio en blanco y negro (armada)
   'shroomz': 'img/productos/sm/shroomz.webp?v=3',
   'airpods': 'img/productos/sm/airpods.webp?v=3',
   'cargador_apple': 'img/productos/sm/cargador_apple.webp?v=5',
@@ -8140,9 +8141,8 @@ const CATALOG = [
   // Costo USD 8,10 → $13.450
   // 13/12: $24.000: peor caso +$3.720.
   // 17/12: LIQUIDACIÓN a $21.000, tachado $24.000. Sin combo ni pase: +$7.550.
-  {name:'MIBO 35K', price:20000, originalPrice:24000, clearance:true, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, flavors:[
-    {name:'Mango Peach Ice 🥭🍑❄️', stock:1}
-  ]},
+  // 23/12: se vendió el último (Mango Peach Ice) → agotado.
+  {name:'MIBO 35K', price:20000, originalPrice:24000, clearance:true, puffs:35000, photo:'maskking_mibo', realPhoto:'maskking_mibo', photoScale:0.76, outOfStock:true, flavors:[]},
   {name:'ELFBAR BC', price:16000, originalPrice:20000, clearance:true, puffs:15000, photo:'bc', reel:'DUBBIz3AO4S', outOfStock:true, flavors:[]},
   // Dinner Lady LUMA 20K (S12767): costo USD 8 → $13.280 (+ pase 0,50 → $14.110)
   // PROMO (03/12): primera del inicio. $19.500 con tachado de referencia -15%. Peor caso
@@ -10598,8 +10598,8 @@ const THC_PRODUCTS = [
     name:'Dozo x Torch',
     price:75000,
     photo:'dozo_torch',
-    category:'thc', gramsShort:'2,5g',
-    theme:{b1:'#2e2412', b2:'#140f08', acc:'#f5c96a'},
+    category:'thc', gramsShort:'2,5g', scene:'dozo_torch_escena',
+    theme:{b1:'#1c1c1c', b2:'#050505', acc:'#f2f2f2'}, // blanco y negro, distinto del Dozo común
     facts:[['🌿','2,5 gramos','de THC'], ['🔥','Nuevo','Dozo x Torch'], ['🍬','3 sabores','intensos'], ['👖','Fino','entra en el bolsillo']],
     grams:'2,5g (2500mg)',
     description:'La nueva colaboración de Dozo con Torch: 2,5 gramos de THC en un equipo blanco y dorado, fino y discreto. Sabores intensos y bien marcados, de la primera a la última pitada.',
