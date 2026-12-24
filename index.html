@@ -8028,6 +8028,7 @@ window.__PRODUCT_PHOTOS__ = {
   'dozo_escena': 'img/productos/sm/dozo_escena.webp?v=2',
   'dozo_solo': 'img/productos/sm/dozo_solo.webp',
   'dozo': 'img/productos/sm/dozo.webp',
+  'dozo_torch': 'img/productos/sm/dozo_torch.webp', // 23/12: recortado de fotos/dozo x torch.jpg
   'shroomz': 'img/productos/sm/shroomz.webp?v=3',
   'airpods': 'img/productos/sm/airpods.webp?v=3',
   'cargador_apple': 'img/productos/sm/cargador_apple.webp?v=5',
@@ -10582,8 +10583,31 @@ const THC_PRODUCTS = [
     facts:[['🌿','2,5 gramos','de THC'], ['🍬','Sabores dulces','tipo caramelos'], ['👖','Compacto','entra en el bolsillo'], ['🎯','Ideal','para arrancar']],
     grams:'2,5g (2500mg)',
     description:'2,5 gramos de THC con sabores dulces e intensos, inspirados en tus caramelos favoritos. Compacto y discreto: entra en cualquier bolsillo y lo llevás a todos lados. Ideal para arrancar o para tener siempre a mano, con sabor de la primera a la última pitada.',
-    // 19/12: vuelve Watermelon Skittlez 1 (al agotarse: outOfStock:true + showSoldOut:true lo muestra en gris)
-    flavors:[{name:'Watermelon Skittlez 🍉', stock:1, gen:'Indica'}]
+    // 23/12: restock → Sour Headbandz 2, Rainbow Ropes 1, Jolly Rancher 2, Watermelon Skittlez 2
+    // (al agotarse: outOfStock:true + showSoldOut:true lo muestra en gris)
+    flavors:[
+      {name:'Sour Headbandz 🍋', stock:2},
+      {name:'Rainbow Ropes 🌈', stock:1},
+      {name:'Jolly Rancher 🍬', stock:2},
+      {name:'Watermelon Skittlez 🍉', stock:2, gen:'Indica'}
+    ]
+  },
+  {
+    // 23/12: modelo nuevo, la colaboración Dozo x Torch. $75.000, 2,5g (lo pasó el dueño).
+    key:'dozo_torch',
+    name:'Dozo x Torch',
+    price:75000,
+    photo:'dozo_torch',
+    category:'thc', gramsShort:'2,5g',
+    theme:{b1:'#2e2412', b2:'#140f08', acc:'#f5c96a'},
+    facts:[['🌿','2,5 gramos','de THC'], ['🔥','Nuevo','Dozo x Torch'], ['🍬','3 sabores','intensos'], ['👖','Fino','entra en el bolsillo']],
+    grams:'2,5g (2500mg)',
+    description:'La nueva colaboración de Dozo con Torch: 2,5 gramos de THC en un equipo blanco y dorado, fino y discreto. Sabores intensos y bien marcados, de la primera a la última pitada.',
+    flavors:[
+      {name:'Blue Cherry Gelato 🍒', stock:3},
+      {name:'Rainbow Ropes 🌈', stock:2},
+      {name:'Russian Cream 🍦', stock:3}
+    ]
   },
   {
     key:'shroomz',

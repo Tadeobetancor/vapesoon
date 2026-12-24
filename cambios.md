@@ -1,3 +1,8 @@
+### [stock] Llega el Dozo x Torch (modelo nuevo, $75.000) y restock de Dozo — index.html, img/productos/sm/dozo_torch.webp
+- Técnico: nuevo producto THC `dozo_torch` (2,5g, $75.000, sin escena): Blue Cherry Gelato 3, Rainbow Ropes 2, Russian Cream 3. Foto recortada de fotos/dozo x torch.jpg (fondo blanco quitado). Dozo: Sour Headbandz 2, Rainbow Ropes 1, Jolly Rancher 2, Watermelon Skittlez 2 (sigue a $69.000). Los THC no entran en el panel de socios (sin costo cargado).
+- En simple: hay un vape de THC nuevo y volvió el Dozo con 4 sabores. Quedan 32 vapes + 17 de THC.
+- Pasos: sin cambio.
+
 ### [stock] Stock 23/12 tarde: 6 vapes + 1 Phenom vendidos · LUMA 40K agotado — index.html
 - Técnico: Ice King 17 (Watermelon 5, Melon Grape Menthol 1). LUMA 40K sin sabores → `outOfStock:true`. EBCREATE 8 (salen Aurora Berries y Watermelon Peach Frost). V400 1. Phenom: sale Green Crack (queda Ice Cream Cake 2). MIBO sigue (1, fuera de casa). Resto igual.
 - En simple: quedan 32 vapes + 3 de THC.
