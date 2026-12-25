@@ -1,3 +1,8 @@
+### [diseño] Fotos nuevas del Dozo x Torch — index.html, img/productos/(sm/)dozo_torch.webp, img/productos/(sm/)dozo_torch_escena.webp
+- Técnico: escena = recorte 706:830 de la escena del video (torch_escena_v2_limpia, musgo de noche + luna), 941x1107 y 338x397. Producto = el vape recortado de esa misma escena con fondo transparente (alto 1000 y 480). Cache ?v=2.
+- En simple: el Torch se ve en alta calidad, con el mismo paisaje que el video, en vez de la foto de estudio pixelada.
+- Pasos: sin cambio.
+
 ### [stock] Stock 25/12 — index.html
 - Técnico: Ice King Watermelon 5→4, Strawberry 5→4, sin Melon Grape Menthol. Boost Mix y V400 `outOfStock:true, flavors:[]` (vendidos). Dozo: Watermelon Skittlez 3 (Indica), Jolly Rancher 1 (Indica), Rainbow Ropes 1 (Híbrida), Sour Headbandz 1 (Híbrida). Dozo x Torch: sabores corregidos → Star Berry 3 (Híbrida), Rainbow Grapes 2 (Híbrida), Russian Cream 3 (Indica).
 - En simple: se vendieron 3 Ice King, el último Boost Mix, el último V400 y 1 Dozo (a $70.000). Los THC ya muestran si son Indica o Híbrida.
