@@ -1,3 +1,8 @@
+### [precio] EBCREATE a $17.000, sin "Llevando 2" — index.html
+- Técnico: EBCREATE BC PRO price 17000, `comboOff:0` (sin descuento por 2). Sigue con $23.500 tachado (-28%), como promo arriba en la lista y en la cartelera.
+- En simple: el EBCREATE sale $17.000 cada uno, aunque lleven 2.
+- Pasos: sin cambio.
+
 ### [diseño] Fotos nuevas del Dozo x Torch — index.html, img/productos/(sm/)dozo_torch.webp, img/productos/(sm/)dozo_torch_escena.webp
 - Técnico: escena = recorte 706:830 de la escena del video (torch_escena_v2_limpia, musgo de noche + luna), 941x1107 y 338x397. Producto = el vape recortado de esa misma escena con fondo transparente (alto 1000 y 480). Cache ?v=2.
 - En simple: el Torch se ve en alta calidad, con el mismo paisaje que el video, en vez de la foto de estudio pixelada.

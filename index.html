@@ -8156,7 +8156,7 @@ const CATALOG = [
   // 12/12: agotado (se vendió Golden Berry).
   // 13/12: entra con S12923 (costo USD 5,75 + 0,50 → $10.375). PROMO: $19.500, tachado $23.500 (-17%).
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
-  {name:'EBCREATE BC PRO', price:19500, originalPrice:23500, promo:true, promoOrder:1, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:17000, originalPrice:23500, promo:true, promoOrder:1, comboOff:0, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Strawberry Blend 🍓', stock:3},{name:'Toasted Pineapple 🍍', stock:1}
   ]},
@@ -8310,7 +8310,7 @@ function favExtrasHTML(p, units){
   const two = p.price - productComboOff(p) / COMBO_SIZE;
   return `<div class="p-fav-prices">${p.originalPrice ? `<span class="p-price-orig">${$(p.originalPrice)}</span>` : ''}
         <div class="p-fav-row"><b>1 x</b><span>${$(p.price)}</span></div>
-        ${productComboOff(p) > 0 && !p.clearance ? `<div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div>` : `<div class="p-fav-row p-fav-row--2"><b>🔥</b><span>Solo hoy</span></div>`}</div>
+        ${productComboOff(p) > 0 && !p.clearance ? `<div class="p-fav-row p-fav-row--2"><b>2 x</b><span>${$(two)}</span><small>c/u</small></div>` : `<div class="p-fav-row p-fav-row--2"><b>🔥</b><span>${p.noComboLabel || 'Precio promo'}</span></div>`}</div>
       <div class="p-fav-stock">${units === 1 ? 'Última unidad' : 'Últimas ' + units + ' unidades'} ⚡</div>`;
 }
 function formatPrice(price, originalPrice){
