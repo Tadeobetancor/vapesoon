@@ -1,3 +1,8 @@
+### [stock] Stock 25/12 — index.html
+- Técnico: Ice King Watermelon 5→4, Strawberry 5→4, sin Melon Grape Menthol. Boost Mix y V400 `outOfStock:true, flavors:[]` (vendidos). Dozo: Watermelon Skittlez 3 (Indica), Jolly Rancher 1 (Indica), Rainbow Ropes 1 (Híbrida), Sour Headbandz 1 (Híbrida). Dozo x Torch: sabores corregidos → Star Berry 3 (Híbrida), Rainbow Grapes 2 (Híbrida), Russian Cream 3 (Indica).
+- En simple: se vendieron 3 Ice King, el último Boost Mix, el último V400 y 1 Dozo (a $70.000). Los THC ya muestran si son Indica o Híbrida.
+- Pasos: sin cambio.
+
 ### [precio] EBCREATE a $19.500 (termina el "solo hoy") — index.html
 - Técnico: EBCREATE BC PRO price 19500, sin `comboOff` (vuelve el combo normal: 2 x $18.000), cinta '🔥 PROMO' en vez de 'SOLO HOY'. Sigue con $23.500 tachado y como promo arriba en la lista.
 - En simple: el EBCREATE sale $19.500, o $18.000 c/u llevando 2.

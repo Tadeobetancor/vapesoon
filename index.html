@@ -8110,8 +8110,8 @@ const CATALOG = [
   // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
   // 13/12: $28.500 (2 x $27.500 c/u): peor caso 27.500 × 0,8 = $22.000 → sin pérdida (antes −$400).
   {name:'ELFBAR ICE KING', price:28500, originalPrice:32000, promo:true, promoOrder:3, cartel:{order:3, listPromo:true, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
-    {name:'Watermelon Ice 🍉❄️', stock:5},{name:'Strawberry Ice 🍓❄️', stock:5},{name:'Double Apple Ice 🍎❄️', stock:4},
-    {name:'Baja Splash 🍍🥭🍊', stock:2},{name:'Melon Grape Menthol 🍈🍇❄️', stock:1}
+    {name:'Watermelon Ice 🍉❄️', stock:4},{name:'Strawberry Ice 🍓❄️', stock:4},{name:'Double Apple Ice 🍎❄️', stock:4},
+    {name:'Baja Splash 🍍🥭🍊', stock:2}
   ]},
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
@@ -8168,18 +8168,14 @@ const CATALOG = [
   // con el combo normal (-$1.500 c/u) perdería. Ganancia $6.250; peor caso (2 + pase 20%) = $21.200 → +$450.
   // 17/12: fuera de promo, $28.500 con el combo normal (2 × $27.000): peor caso $21.600 → +$850.
   {name:'IGNITE BOOST MIX', price:28500, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
-    note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
-    {name:'Strawberry Kiwi Ice 🍓🥝 + Grape Kiwi Ice 🍇🥝', stock:1}
-  ]},
+    note:'🔥 <span><b>2 sabores en 1 vape</b></span>', outOfStock:true, flavors:[]},
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
   // Costo USD 11 → $18.260 (S12767)
   // Producto ESTRELLA (01/12): primero y destacado. Tachado de referencia -15%.
   // 09/12: agotado.
   // 13/12: entra con S12923 (costo USD 10,50 + 0,50 → $18.260). Venta normal (13/12).
   // 24/12: termina la promo → vuelve a $26.000 con su combo normal (queda 1).
-  {name:'IGNITE V400 ICE', price:26000, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', flavors:[
-    {name:'Strawberry Apple Water 🍓🍏', stock:1}
-  ]},
+  {name:'IGNITE V400 ICE', price:26000, puffs:40000, photo:'v400', photoScale:0.92, modalScale:1.1, realPhoto:'v400', outOfStock:true, flavors:[]},
   {name:'IGNITE V300 ULTRA SLIM', price:24000, puffs:30000, photo:'wholesale_v300_ultra_slim', outOfStock:true, flavors:[]},
   {name:'IGNITE V250', price:22000, puffs:25000, photo:'v250', photoScale:1.18, outOfStock:true, flavors:[]},
   /* Precio según cotización Italia Shop (S12019): USD 12,50 × 1660 = $20.750
@@ -10584,13 +10580,13 @@ const THC_PRODUCTS = [
     facts:[['🌿','2,5 gramos','de THC'], ['🍬','Sabores dulces','tipo caramelos'], ['👖','Compacto','entra en el bolsillo'], ['🎯','Ideal','para arrancar']],
     grams:'2,5g (2500mg)',
     description:'2,5 gramos de THC con sabores dulces e intensos, inspirados en tus caramelos favoritos. Compacto y discreto: entra en cualquier bolsillo y lo llevás a todos lados. Ideal para arrancar o para tener siempre a mano, con sabor de la primera a la última pitada.',
-    // 23/12: restock → Sour Headbandz 2, Rainbow Ropes 1, Jolly Rancher 2, Watermelon Skittlez 2
+    // 25/12: Watermelon Skittlez 3, Jolly Rancher 1, Rainbow Ropes 1, Sour Headbandz 1
     // (al agotarse: outOfStock:true + showSoldOut:true lo muestra en gris)
     flavors:[
-      {name:'Sour Headbandz 🍋', stock:2},
-      {name:'Rainbow Ropes 🌈', stock:1},
-      {name:'Jolly Rancher 🍬', stock:2},
-      {name:'Watermelon Skittlez 🍉', stock:2, gen:'Indica'}
+      {name:'Watermelon Skittlez 🍉', stock:3, gen:'Indica'},
+      {name:'Jolly Rancher 🍬', stock:1, gen:'Indica'},
+      {name:'Rainbow Ropes 🌈', stock:1, gen:'Híbrida'},
+      {name:'Sour Headbandz 🍋', stock:1, gen:'Híbrida'}
     ]
   },
   {
@@ -10605,9 +10601,9 @@ const THC_PRODUCTS = [
     grams:'2,5g (2500mg)',
     description:'La nueva colaboración de Dozo con Torch: 2,5 gramos de THC en un equipo blanco y dorado, fino y discreto. Sabores intensos y bien marcados, de la primera a la última pitada.',
     flavors:[
-      {name:'Blue Cherry Gelato 🍒', stock:3},
-      {name:'Rainbow Ropes 🌈', stock:2},
-      {name:'Russian Cream 🍦', stock:3}
+      {name:'Star Berry 🍓', stock:3, gen:'Híbrida'},
+      {name:'Rainbow Grapes 🌈🍇', stock:2, gen:'Híbrida'},
+      {name:'Russian Cream 🍦', stock:3, gen:'Indica'}
     ]
   },
   {
