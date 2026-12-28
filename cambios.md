@@ -1,3 +1,8 @@
+### [stock] Stock 28/12 (lista + caja S13071) — index.html
+- Técnico: Ice King Watermelon 4→3, Strawberry 4→1, Double Apple 4→3 (Baja Splash 2). EBCREATE +Blackberry Grape 1, Tropical Baja 1→2 (reservados que volvieron) → 16. Phenom Ice Cream Cake 2→1. Dozo x Torch Rainbow Grapes 2→1. LUMA, V500, Boost Mix, Apple sin cambio.
+- En simple: se vendieron 5 Ice King, 1 Phenom y 1 Torch; volvieron 2 EBCREATE que estaban reservados.
+- Pasos: sin cambio.
+
 ### [precio] Una sola regla para "llevando 2" — index.html
 - Técnico: IGNITE BOOST MIX `comboOff:0` (precio fijo $28.500, muestra "🔥 Precio promo"). ELFBAR ICE KING sin `comboOff` → combo normal ($3.000 cada 2: 2 × $28.000).
 - En simple: las promos (EBCREATE y Boost Mix) tienen un solo precio. Todo lo demás, llevando 2, sale $1.500 menos cada uno.
