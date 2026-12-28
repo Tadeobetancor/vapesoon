@@ -1,3 +1,8 @@
+### [stock] V500: no llegaron Blueberry Ice ni Pineapple Mango — index.html
+- Técnico: IGNITE V500 queda solo con Strawberry Banana 1 (los otros 2 de la S13071 no llegaron). En el sistema de economía es un ajuste, no una venta.
+- En simple: del V500 solo hay Strawberry Banana.
+- Pasos: sin cambio.
+
 ### [precio] IGNITE V500 a $32.500 — index.html
 - Técnico: IGNITE V500 price 32500 (combo normal: 2 × $31.000). Con el dólar real ($1.780) el costo es $24.386: peor caso +$414 (antes +$14).
 - En simple: el V500 sale $32.500, o $31.000 cada uno llevando 2.
