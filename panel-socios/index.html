@@ -182,7 +182,8 @@ const FRASES = [
 function renderMes(D, actual) {
 const mes = D.meses[D.meses.length - 1] || {ganancia:0,ganancia_bruta:0,unidades:0,proyeccion:0,invertido:0,nombre:'',dias:1,dias_mes:30,mes:D.hoy.slice(0,7)};
 const caja = D.caja, efectivo = caja.efectivo, plata = caja.banco + (efectivo || 0);
-const patrimonio = plata + D.stock_costo, libre = patrimonio - D.aportes_pendientes;
+const deben = D.deben_a_vapesoon || 0;  // 28/12: lo que un socio le debe a Vapesoon (cuenta como plata de Vapesoon)
+const patrimonio = plata + D.stock_costo + deben, libre = patrimonio - D.aportes_pendientes;
 const porVape = mes.unidades ? mes.ganancia / mes.unidades : 0;
 const dayN = Math.floor(new Date(D.hoy).getTime() / 864e5);
 let html = `
@@ -197,7 +198,7 @@ let html = `
   <div class="card kpi"><div class="lab">📦 Stock (a lo que costó)</div><div class="num blue">${$(D.stock_costo)}</div>
     <div class="sub">${D.stock_unidades} vapes en casa</div></div>
   <div class="card kpi"><div class="lab">🧮 Vapesoon vale hoy</div><div class="num violet">${$(patrimonio)}</div>
-    <div class="sub">Plata + stock${efectivo == null ? ' <span class="yellow">(sin el efectivo)</span>' : ''}<br>Cada socio (50%): <b>${$(libre / 2)}</b> después de devolver aportes</div></div>
+    <div class="sub">Plata + stock${deben ? ' + lo que deben socios' : ''}${efectivo == null ? ' <span class="yellow">(sin el efectivo)</span>' : ''}<br>Cada socio (50%): <b>${$(libre / 2)}</b> después de devolver aportes</div></div>
 </div>`;
 
 // ---- gráfico del año: 12 meses desde el primer mes con datos
@@ -257,6 +258,8 @@ const admin = [];
 if (efectivo == null) admin.push(tile('blue', 'Contar el efectivo', '💵', 'y pasármelo para anotarlo'));
 D.socios.aportes.filter(a => a.monto == null).forEach(a => admin.push(tile('blue', `Deuda con ${a.socio}`, '❔', `cuánto le debe Vapesoon`)));
 D.socios.aportes.filter(a => a.monto != null && a.estado !== 'devuelto').forEach(a => admin.push(tile('violet', `Devolver a ${a.socio}`, $(a.monto), 'cuando lo decidan')));
+{ const por = {}; (D.socios.deben_a_vapesoon || []).filter(d => d.estado !== 'pagado').forEach(d => por[d.socio] = (por[d.socio] || 0) + d.monto);
+  Object.entries(por).forEach(([s, m]) => admin.push(tile('blue', `${s} le debe a Vapesoon`, $(m), 'cuando lo ponga, se marca como pagado'))); }
 const ultCaja = D.caja_historial[D.caja_historial.length - 1].fecha, diasCaja = Math.round((new Date(D.hoy) - new Date(ultCaja)) / 864e5);
 if (diasCaja >= 7) admin.push(tile('yellow', 'Contar la caja', `${diasCaja} días`, 'desde la última vez'));
 html += `<h2>🌟 Productos estrella <small>(lo que ganaron este mes)</small></h2>${tiles(stars, 'Sin datos todavía.')}
