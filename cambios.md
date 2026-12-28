@@ -1,3 +1,8 @@
+### [stock] Stock 28/12 (tarde) — index.html
+- Técnico: Ice King sin Watermelon ni Strawberry (DA 3, BS 2). Summer 1. EBCREATE 11 (sin Blackberry Grape ni Golden Berry; PP 1, SB 1). LUMA 12 (sin Icy Mint ni Watermelon; SI 2). V500 `outOfStock:true`. Boost Mix 7 (Icy Mint + Peach Grape 3, Raspberry + Watermelon 2, Strawberry Grape + Kiwi Watermelon 1, Strawberry Lemon + Grape 1). Dozo sin Sour Headbandz. AirPods 2.
+- En simple: se vendieron 18 vapes, 1 Dozo y 1 AirPods.
+- Pasos: sin cambio.
+
 ### [precio] LUMA a $28.000 y Boost Mix a $29.500 (por el flete) — index.html
 - Técnico: LUMA 40K price 28000 (2 × $26.500). IGNITE BOOST MIX price 29500, sigue promo (tachado $32.000, -8%, sin combo). Con flete ($714 por vape) ninguno de los dos pierde en el peor caso.
 - En simple: el LUMA sale $28.000 ($26.500 c/u llevando 2) y el Boost Mix $29.500 en promo.
