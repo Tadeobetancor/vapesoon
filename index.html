@@ -8110,8 +8110,9 @@ const CATALOG = [
   // Costo $22.000: 1 → +$6.000; 2 → +$5.000 c/u; peor caso (2 + pase 20%) = -$800 (aceptado).
   // 13/12: $28.500 (2 x $27.500 c/u): peor caso 27.500 × 0,8 = $22.000 → sin pérdida (antes −$400).
   // 28/12: precios nuevos (más ganancia). Sin promo, $29.500, llevando 2 $28.500 c/u (combo propio -$2.000).
-  // Costo $22.000: +$7.500; peor caso (2 + pase 20%) = $22.800 → +$800. Sigue en la cartelera (sin cinta).
-  {name:'ELFBAR ICE KING', price:29500, cartel:{order:3, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, comboOff:2000, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
+  // Costo $22.000: +$7.500. Sigue en la cartelera (sin cinta).
+  // 28/12 REGLA: combo normal (llevando 2, -$1.500 c/u → $28.000): peor caso $22.400 → +$400.
+  {name:'ELFBAR ICE KING', price:29500, cartel:{order:3, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
     {name:'Watermelon Ice 🍉❄️', stock:4},{name:'Strawberry Ice 🍓❄️', stock:4},{name:'Double Apple Ice 🍎❄️', stock:4},
     {name:'Baja Splash 🍍🥭🍊', stock:2}
   ]},
@@ -8188,7 +8189,8 @@ const CATALOG = [
   // 28/12: PROMO $28.500, tachado $32.000 (-11%), combo propio -$1.000 cada 2 (2 × $28.000): con el combo
   // normal (-$1.500 c/u) el peor caso perdería $244. Costo $21.844: +$6.656; peor caso $22.400 → +$556.
   // 28/12: fuera de la cartelera (lo pidió el dueño): arriba solo EBCREATE e Ice King. Sigue en promo en la lista.
-  {name:'IGNITE BOOST MIX', price:28500, originalPrice:32000, promo:true, promoOrder:2, comboOff:1000, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
+  // 28/12 REGLA: las promos van a precio fijo (sin "llevando 2", comboOff:0). Peor caso (pase 20%) $22.800 → +$956.
+  {name:'IGNITE BOOST MIX', price:28500, originalPrice:32000, promo:true, promoOrder:2, comboOff:0, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
     {name:'Banana Cherry 🍌🍒 + Grape Ice 🍇❄️', stock:1},
     {name:'Blueberry 🫐 + Strawberry 🍓', stock:1},

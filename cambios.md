@@ -1,3 +1,8 @@
+### [precio] Una sola regla para "llevando 2" — index.html
+- Técnico: IGNITE BOOST MIX `comboOff:0` (precio fijo $28.500, muestra "🔥 Precio promo"). ELFBAR ICE KING sin `comboOff` → combo normal ($3.000 cada 2: 2 × $28.000).
+- En simple: las promos (EBCREATE y Boost Mix) tienen un solo precio. Todo lo demás, llevando 2, sale $1.500 menos cada uno.
+- Pasos: sin cambio.
+
 ### [diseño] Boost Mix fuera de la cartelera — index.html
 - Técnico: IGNITE BOOST MIX sin `cartel` (sigue promo:true, promoOrder 2, tachado $32.000, comboOff 1000). Cartelera: EBCREATE + Ice King.
 - En simple: arriba de todo quedan solo el EBCREATE y el Ice King. El Boost Mix sigue en promo en la lista.
