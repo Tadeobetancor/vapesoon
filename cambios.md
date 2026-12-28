@@ -1,3 +1,8 @@
+### [precio] IGNITE V500 a $32.500 — index.html
+- Técnico: IGNITE V500 price 32500 (combo normal: 2 × $31.000). Con el dólar real ($1.780) el costo es $24.386: peor caso +$414 (antes +$14).
+- En simple: el V500 sale $32.500, o $31.000 cada uno llevando 2.
+- Pasos: sin cambio.
+
 ### [stock] Stock 28/12 (lista + caja S13071) — index.html
 - Técnico: Ice King Watermelon 4→3, Strawberry 4→1, Double Apple 4→3 (Baja Splash 2). EBCREATE +Blackberry Grape 1, Tropical Baja 1→2 (reservados que volvieron) → 16. Phenom Ice Cream Cake 2→1. Dozo x Torch Rainbow Grapes 2→1. LUMA, V500, Boost Mix, Apple sin cambio.
 - En simple: se vendieron 5 Ice King, 1 Phenom y 1 Torch; volvieron 2 EBCREATE que estaban reservados.
