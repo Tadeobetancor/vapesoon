@@ -1,5 +1,5 @@
-### [stock] V500: no llegaron Blueberry Ice ni Pineapple Mango — index.html
-- Técnico: IGNITE V500 queda solo con Strawberry Banana 1 (los otros 2 de la S13071 no llegaron). En el sistema de economía es un ajuste, no una venta.
+### [stock] V500: se vendieron Blueberry Ice y Pineapple Mango — index.html
+- Técnico: IGNITE V500 queda solo con Strawberry Banana 1 (se vendieron los otros 2). Cuentan como ventas en el sistema de economía.
 - En simple: del V500 solo hay Strawberry Banana.
 - Pasos: sin cambio.
 
