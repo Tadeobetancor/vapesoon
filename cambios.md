@@ -1,3 +1,8 @@
+### [diseño] Boost Mix fuera de la cartelera — index.html
+- Técnico: IGNITE BOOST MIX sin `cartel` (sigue promo:true, promoOrder 2, tachado $32.000, comboOff 1000). Cartelera: EBCREATE + Ice King.
+- En simple: arriba de todo quedan solo el EBCREATE y el Ice King. El Boost Mix sigue en promo en la lista.
+- Pasos: sin cambio.
+
 ### [precio] Precios nuevos 28/12 (más ganancia, ninguno pierde en el peor caso) — index.html
 - Técnico: Ice King 29500 sin promo (saca originalPrice/promo/promoOrder/listPromo, queda en la cartelera, comboOff 2000). LUMA 40K 27000. EBCREATE 19000 promo (tachado 23500, comboOff 0). V500 32000. Boost Mix 28500 PROMO (tachado 32000, promoOrder 2, comboOff 1000, cartel order 2 listPromo, cinta 🔥 PROMO). Blacksheep 55K 30000. Summer y Sweet King siguen en liquidación igual.
 - En simple: suben los precios para ganar más. Promos: EBCREATE $19.000 y Boost Mix $28.500 (2 × $28.000). Ninguno pierde plata aunque lleven 2 y usen el 20% del pase.
