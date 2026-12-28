@@ -1,3 +1,13 @@
+### [precio] Precios nuevos 28/12 (más ganancia, ninguno pierde en el peor caso) — index.html
+- Técnico: Ice King 29500 sin promo (saca originalPrice/promo/promoOrder/listPromo, queda en la cartelera, comboOff 2000). LUMA 40K 27000. EBCREATE 19000 promo (tachado 23500, comboOff 0). V500 32000. Boost Mix 28500 PROMO (tachado 32000, promoOrder 2, comboOff 1000, cartel order 2 listPromo, cinta 🔥 PROMO). Blacksheep 55K 30000. Summer y Sweet King siguen en liquidación igual.
+- En simple: suben los precios para ganar más. Promos: EBCREATE $19.000 y Boost Mix $28.500 (2 × $28.000). Ninguno pierde plata aunque lleven 2 y usen el 20% del pase.
+- Pasos: sin cambio.
+
+### [stock] Llega la compra S13071 (35 vapes) — index.html
+- Técnico: LUMA 40K vuelve con 13 sabores (15), EBCREATE +6 (Golden Berry, Pineapple Pom, Strawberry Raspberry Frost, Tropical Baja, Winter Mint ×2 → 14), V500 vuelve con 3, Boost Mix vuelve con 9 sabores (11; en la cotización "IGNITE VMIX 40K NEW").
+- En simple: volvieron el LUMA, el V500 y el Boost Mix, y hay más EBCREATE.
+- Pasos: sin cambio.
+
 ### [precio] EBCREATE a $17.000, sin "Llevando 2" — index.html
 - Técnico: EBCREATE BC PRO price 17000, `comboOff:0` (sin descuento por 2). Sigue con $23.500 tachado (-28%), como promo arriba en la lista y en la cartelera.
 - En simple: el EBCREATE sale $17.000 cada uno, aunque lleven 2.
