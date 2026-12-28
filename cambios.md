@@ -1,3 +1,8 @@
+### [precio] LUMA a $28.000 y Boost Mix a $29.500 (por el flete) — index.html
+- Técnico: LUMA 40K price 28000 (2 × $26.500). IGNITE BOOST MIX price 29500, sigue promo (tachado $32.000, -8%, sin combo). Con flete ($714 por vape) ninguno de los dos pierde en el peor caso.
+- En simple: el LUMA sale $28.000 ($26.500 c/u llevando 2) y el Boost Mix $29.500 en promo.
+- Pasos: sin cambio.
+
 ### [stock] V500: se vendieron Blueberry Ice y Pineapple Mango — index.html
 - Técnico: IGNITE V500 queda solo con Strawberry Banana 1 (se vendieron los otros 2). Cuentan como ventas en el sistema de economía.
 - En simple: del V500 solo hay Strawberry Banana.
