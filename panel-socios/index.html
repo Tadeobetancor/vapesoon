@@ -406,6 +406,48 @@ function renderCrecer(D) {
   document.getElementById('app').innerHTML = html; window.scrollTo(0, 0);
 }
 
+function renderSabores(D) {
+  const S = D.sabores;
+  if (!S) { document.getElementById('app').innerHTML = '<div class="empty">Todavía no hay datos de sabores.</div>'; return; }
+  const NM = m => m.replace('ELFBAR ', '').replace('IGNITE ', '').replace(' BC PRO', '').replace(' ICE', '').split(' ').map(w => /\d/.test(w) || w.length <= 4 && w === w.toUpperCase() && w !== 'KING' && w !== 'MIX' ? w : w[0] + w.slice(1).toLowerCase()).join(' ').replace('Ebcreate', 'EBCREATE');
+  const tl = (c, f, sub) => `<div class="tile t-${c}"><div class="t-row"><div class="t-name">${f.ic} ${f.n}</div><div class="t-val ${c}">${f.pct}%</div></div><div class="t-sub">${sub}</div></div>`;
+  const siempre = S.familias.filter(f => f.pct >= 20), rotar = S.familias.filter(f => f.pct >= 8 && f.pct < 20), poco = S.familias.filter(f => f.pct < 8 && f.v > 0);
+  const [dy, dm] = [S.desde.slice(8), S.desde.slice(5, 7)];
+  let html = `<div class="top"><img src="${window.LOGO}" alt="Vapesoon"><div class="quote">Qué sabores se lleva la gente</div>
+  <div class="upd">${S.total} vapes vendidos desde el ${+dy}/${+dm} · sale del historial de stock de la página · datos del ${D.generado}</div></div>
+
+  <div class="grid g2">
+    <div class="card kpi hero"><div class="lab">🔥 Frutilla o sandía</div><div class="num green">${S.fresa_sandia_pct}%</div><div class="sub">de todo lo que se vende lleva frutilla o sandía</div></div>
+    <div class="card kpi"><div class="lab">🧊 Con hielo</div><div class="num blue">${S.frio_pct}%</div><div class="sub">son sabores "ice", frescos o mentolados</div></div>
+  </div>
+
+  <h2>🟢 Siempre tener <small>(la base de cada restock)</small></h2>
+  <div class="tiles">${siempre.map(f => tl('green', f, `${f.v} vendidos · nunca dejar que se agote`)).join('')}</div>
+  <h2>🟡 Ir rotando <small>(1 o 2 de cada uno por pedido)</small></h2>
+  <div class="tiles">${rotar.map(f => tl('yellow', f, `${f.v} vendidos · variar el sabor en cada pedido`)).join('')}</div>
+  <h2>🔴 Pocos <small>(1 solo, para que haya variedad)</small></h2>
+  <div class="tiles">${poco.map(f => tl('red', f, `${f.v} vendidos`)).join('')}</div>
+  <p class="upd leg">El % es cuántas ventas llevan esa fruta. Un sabor con dos frutas (ej. Strawberry Watermelon) cuenta en las dos.</p>
+
+  <h2>🧾 Para cada 10 vapes de un modelo</h2>
+  <div class="card"><div class="tiles">
+    <div class="tile t-green"><div class="t-row"><div class="t-name">🍓🍉 Frutilla / sandía</div><div class="t-val green">5</div></div><div class="t-sub">Strawberry Ice, Watermelon Ice, Strawberry Watermelon</div></div>
+    <div class="tile t-yellow"><div class="t-row"><div class="t-name">🍏🍇🥭 Frutales</div><div class="t-val yellow">4</div></div><div class="t-sub">manzana, frutos rojos, uva, mango · cambiar en cada pedido</div></div>
+    <div class="tile t-red"><div class="t-row"><div class="t-name">🌿 Menta o raro</div><div class="t-val red">1</div></div><div class="t-sub">para quien busca algo distinto</div></div>
+  </div></div>
+
+  <h2>🏆 Los sabores que más salieron</h2>
+  <div class="card"><table><tr><th>#</th><th>Sabor</th><th>Modelo</th><th class="r">Vendidos</th><th class="r c-x">Hoy quedan</th></tr>
+  ${S.top.map((x, i) => `<tr><td>${i + 1}</td><td><b>${x.sabor}</b></td><td>${NM(x.modelo)}</td><td class="r"><b>${Math.round(x.v)}</b></td><td class="r c-x">${x.q ? x.q : '<span class="red">agotado</span>'}</td></tr>`).join('')}
+  </table></div>
+
+  ${S.lentos.length ? `<h2>😴 Se mueven lento <small>(llegaron hace más de una semana y casi no salen)</small></h2>
+  <div class="tiles">${S.lentos.map(x => `<div class="tile t-yellow"><div class="t-row"><div class="t-name">${x.sabor}</div><div class="t-val yellow">${x.q}</div></div><div class="t-sub">${NM(x.modelo)} · entraron ${x.e}, salió ${Math.round(x.v)} · no volver a pedir por ahora</div></div>`).join('')}</div>` : ''}
+  ${S.nuevos ? `<p class="upd leg">⏳ ${S.nuevos} sabores llegaron esta semana: todavía no se pueden juzgar.</p>` : ''}
+  <p class="upd leg">Es un solo mes de datos: con más meses el ranking se vuelve más confiable.</p>`;
+  document.getElementById('app').innerHTML = html; window.scrollTo(0, 0);
+}
+
 // ================= Menú ☰ y navegación =================
 let BUNDLE = null;
 function mesesOrden() { return Object.keys(BUNDLE.meses).sort().reverse(); }
@@ -414,7 +456,7 @@ function menu(open) { document.body.classList.toggle('menu-open', open); }
 function pintarMenu(sel) {
   const it = (h, ic, t, extra = '') => `<a href="#${h}" class="mi${sel === h ? ' on' : ''}" onclick="menu(false)"><span>${ic}</span>${t}${extra}</a>`;
   document.getElementById('drawerList').innerHTML =
-    it('mes-' + BUNDLE.actual, '📊', 'Este mes') + it('crecer', '🚀', 'Cómo crecer') +
+    it('mes-' + BUNDLE.actual, '📊', 'Este mes') + it('crecer', '🚀', 'Cómo crecer') + it('sabores', '🍓', 'Sabores') +
     '<div class="mh">🗓️ Historial</div>' +
     mesesOrden().map(k => it('mes-' + k, '', nombreMes(k), k === BUNDLE.actual ? ' <small class="pill p-gray">en curso</small>' : '')).join('') +
     (window.ENC ? '<a href="#" class="mi out" onclick="localStorage.removeItem(\'vs_k\');location.reload();return false"><span>🔒</span>Salir</a>' : '');
@@ -422,6 +464,7 @@ function pintarMenu(sel) {
 function ruta() {
   let h = location.hash.slice(1) || 'mes-' + BUNDLE.actual;
   if (h === 'crecer') renderCrecer(BUNDLE.meses[BUNDLE.actual]);
+  else if (h === 'sabores') renderSabores(BUNDLE.meses[BUNDLE.actual]);
   else { const k = h.slice(4); const D = BUNDLE.meses[k] || BUNDLE.meses[BUNDLE.actual]; h = 'mes-' + (BUNDLE.meses[k] ? k : BUNDLE.actual); renderMes(D, h === 'mes-' + BUNDLE.actual); }
   pintarMenu(h);
 }
