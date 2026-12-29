@@ -8113,15 +8113,14 @@ const CATALOG = [
   // Costo $22.000: +$7.500. Sigue en la cartelera (sin cinta).
   // 28/12 REGLA: combo normal (llevando 2, -$1.500 c/u → $28.000): peor caso $22.400 → +$400.
   {name:'ELFBAR ICE KING', price:29500, cartel:{order:3, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
-    {name:'Double Apple Ice 🍎❄️', stock:3},{name:'Baja Splash 🍍🥭🍊', stock:2}
+    {name:'Double Apple Ice 🍎❄️', stock:1},{name:'Baja Splash 🍍🥭🍊', stock:1}
   ]},
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
   // 13/12: sin promo (mismo precio, sin tachado).
   // 17/12: LIQUIDACIÓN (se venden poco) a $26.500, tachado $28.500. Sin combo ni pase: +$8.240 c/u.
-  {name:'ELFBAR SUMMER', price:26500, originalPrice:28500, clearance:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, flavors:[
-    {name:'Neon Twist 🍋🍊❄️', stock:1}
-  ]},
+  // 28/12: se vendió el último (Neon Twist) → agotado.
+  {name:'ELFBAR SUMMER', price:26500, originalPrice:28500, clearance:true, puffs:40000, photo:'elfbar_summer', photoScale:0.88, modalScale:0.64, outOfStock:true, flavors:[]},
   // Precio final $27.500, tachado $32.400 (-15%). Desde el 01/12 la estrella es el IGNITE V400 ICE.
   // 05/12: sin promo, precio normal $27.000. Costo (10,5 + 0,50) × 1660 = $18.260;
   // peor caso (combo -$1.500 + pase 20%) = $20.400 → sin pérdida.
@@ -8160,7 +8159,7 @@ const CATALOG = [
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},{name:'Cherry Ice 🍒❄️', stock:1},
     {name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
     {name:'Juicy Peach Ice 🍑❄️', stock:1},{name:'Kiwi Passion Fruit 🥝🍹', stock:1},{name:'Menthol ❄️', stock:1},
-    {name:'Orange Mint Ice 🍊❄️', stock:1},{name:'Passion Fruit Ice 🍹❄️', stock:1},{name:'Strawberry Ice 🍓❄️', stock:2}
+    {name:'Orange Mint Ice 🍊❄️', stock:1},{name:'Passion Fruit Ice 🍹❄️', stock:1},{name:'Strawberry Ice 🍓❄️', stock:1}
   ]},
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   // 12/12: agotado (se vendió Golden Berry).
@@ -8171,7 +8170,7 @@ const CATALOG = [
   {name:'EBCREATE BC PRO', price:19000, originalPrice:23500, promo:true, promoOrder:1, comboOff:0, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     // 28/12: vuelven Blackberry Grape 1 y Tropical Baja 1 (estaban reservados y no se los llevaron) → 16.
     {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
-    {name:'Strawberry Blend 🍓', stock:1},{name:'Strawberry Raspberry Frost 🍓❄️', stock:1},{name:'Toasted Pineapple 🍍', stock:1},
+    {name:'Strawberry Blend 🍓', stock:1},{name:'Toasted Pineapple 🍍', stock:1},
     {name:'Tropical Baja 🍍🥭', stock:2},{name:'Winter Mint ❄️', stock:2}
   ]},
   // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). Sin promo, $30.000: peor caso $22.800 → +$390.
@@ -8193,10 +8192,8 @@ const CATALOG = [
   // 28/12 (con flete): PROMO $29.500 fijo, tachado $32.000 (-8%). Costo $23.320: +$6.180; peor caso $23.600 → +$280.
   {name:'IGNITE BOOST MIX', price:29500, originalPrice:32000, promo:true, promoOrder:2, comboOff:0, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
-    // 28/12: Icy Mint + Peach Grape 3 (uno estaba anotado con otro sabor).
-    {name:'Icy Mint ❄️ + Peach Grape 🍑🍇', stock:3},
-    {name:'Raspberry Ice 🫐❄️ + Watermelon Ice 🍉❄️', stock:2},
-    {name:'Strawberry Grape Ice 🍓🍇 + Kiwi Watermelon Ice 🥝🍉', stock:1},
+    {name:'Icy Mint ❄️ + Peach Grape 🍑🍇', stock:1},
+    {name:'Raspberry Ice 🫐❄️ + Watermelon Ice 🍉❄️', stock:1},
     {name:'Strawberry Lemon 🍓🍋 + Grape Ice 🍇❄️', stock:1},
   ]},
   {name:'IGNITE ICE ULTRA SLIM', price:26000, puffs:40000, photo:'v400_ultra_slim', realPhoto:'v400_ultra_slim', outOfStock:true, flavors:[]},
@@ -10614,7 +10611,7 @@ const THC_PRODUCTS = [
     // 25/12: Watermelon Skittlez 3, Jolly Rancher 1, Rainbow Ropes 1, Sour Headbandz 1
     // (al agotarse: outOfStock:true + showSoldOut:true lo muestra en gris)
     flavors:[
-      {name:'Watermelon Skittlez 🍉', stock:3, gen:'Indica'},
+      {name:'Watermelon Skittlez 🍉', stock:2, gen:'Indica'},
       {name:'Jolly Rancher 🍬', stock:1, gen:'Indica'},
       {name:'Rainbow Ropes 🌈', stock:1, gen:'Híbrida'}
     ]

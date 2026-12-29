@@ -1,3 +1,8 @@
+### [stock] Stock 28/12 (noche): 10 vapes vendidos, Summer agotado — index.html
+- **Técnico:** Ice King Double Apple 3→1 y Baja Splash 2→1; ELFBAR SUMMER `outOfStock:true, flavors:[]`; EBCREATE sin Strawberry Raspberry Frost; LUMA Strawberry Ice 2→1; Boost Mix Icy Mint 3→1, Raspberry+Watermelon 2→1, sin Strawberry Grape + Kiwi Watermelon; Dozo Watermelon Skittlez 3→2.
+- **En simple:** se vendieron 10 vapes y un Dozo; el Summer se agotó.
+- **Pasos:** lista de stock del dueño → página → panel de socios → catálogo y videos.
+
 ### [stock] Stock 28/12 (tarde) — index.html
 - Técnico: Ice King sin Watermelon ni Strawberry (DA 3, BS 2). Summer 1. EBCREATE 11 (sin Blackberry Grape ni Golden Berry; PP 1, SB 1). LUMA 12 (sin Icy Mint ni Watermelon; SI 2). V500 `outOfStock:true`. Boost Mix 7 (Icy Mint + Peach Grape 3, Raspberry + Watermelon 2, Strawberry Grape + Kiwi Watermelon 1, Strawberry Lemon + Grape 1). Dozo sin Sour Headbandz. AirPods 2.
 - En simple: se vendieron 18 vapes, 1 Dozo y 1 AirPods.
