@@ -1,3 +1,8 @@
+### [stock] Phenom agotado — index.html
+- **Técnico:** Phenom `outOfStock:true`, Ice Cream Cake stock 0 (se oculta del carrusel THC, igual que Shroomz).
+- **En simple:** se vendió el último Phenom; deja de mostrarse.
+- **Pasos:** lista de stock del dueño → página → panel de socios → catálogo THC.
+
 ### [stock] Stock 28/12 (noche): 10 vapes vendidos, Summer agotado — index.html
 - **Técnico:** Ice King Double Apple 3→1 y Baja Splash 2→1; ELFBAR SUMMER `outOfStock:true, flavors:[]`; EBCREATE sin Strawberry Raspberry Frost; LUMA Strawberry Ice 2→1; Boost Mix Icy Mint 3→1, Raspberry+Watermelon 2→1, sin Strawberry Grape + Kiwi Watermelon; Dozo Watermelon Skittlez 3→2.
 - **En simple:** se vendieron 10 vapes y un Dozo; el Summer se agotó.
