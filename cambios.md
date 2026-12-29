@@ -1,3 +1,8 @@
+### [precio] LUMA 40K en promo a $26.500 — index.html
+- **Técnico:** LUMA 40K `price:26500, originalPrice:28000, promo:true, promoOrder:3, comboOff:0`. No va a la cartelera.
+- **En simple:** el LUMA (11 sabores) pasa a promo: $26.500 fijo, tachado $28.000. Peor caso con el pase: +$550.
+- **Pasos:** pedido del dueño → página → panel de socios → catálogo.
+
 ### [stock] Phenom agotado — index.html
 - **Técnico:** Phenom `outOfStock:true`, Ice Cream Cake stock 0 (se oculta del carrusel THC, igual que Shroomz).
 - **En simple:** se vendió el último Phenom; deja de mostrarse.

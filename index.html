@@ -8155,7 +8155,8 @@ const CATALOG = [
   // 28/12: entra con S13071 (15 vapes). Costo (10,50 + pase 0,50 + despacho 0,20) × 1780 = $19.936.
   // 28/12: $27.000 (2 × $25.500). Costo $19.936: +$7.064; peor caso $20.400 → +$464.
   // 28/12 (con flete): $28.000 (2 × $26.500). Costo $20.650: +$7.350; peor caso $21.200 → +$550.
-  {name:'LUMA 40K', price:28000, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
+  // 29/12: PROMO $26.500 fijo, tachado $28.000 (-5%), sin "llevando 2". Costo $20.650: +$5.850; peor caso (pase 20%) $21.200 → +$550.
+  {name:'LUMA 40K', price:26500, originalPrice:28000, promo:true, promoOrder:3, comboOff:0, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},{name:'Cherry Ice 🍒❄️', stock:1},
     {name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
     {name:'Juicy Peach Ice 🍑❄️', stock:1},{name:'Kiwi Passion Fruit 🥝🍹', stock:1},{name:'Menthol ❄️', stock:1},
