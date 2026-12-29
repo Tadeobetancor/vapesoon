@@ -1,3 +1,8 @@
+### [precio+diseño] Boost Mix fuera de promo, LUMA primero, borde trabado — index.html
+- **Técnico:** Boost Mix sin `originalPrice/promo/promoOrder` ($29.500, `comboOff:0`). LUMA `promoOrder:1`, EBCREATE `promoOrder:2`. Nuevo `html.nospin` (sin `CSS.registerProperty`) + `html.lite`: los bordes que giran (`::after` con `--spin`) pasan a un degradé parejo con `ringBreath` (opacidad).
+- **En simple:** el Boost Mix ya no es promo (sigue a $29.500, sin descuento por 2 para no perder). En promos sale primero el LUMA. En los celulares donde el brillo del borde se quedaba trabado y muy fuerte, ahora es un borde suave que late.
+- **Pasos:** pedido del dueño → página → panel → catálogo.
+
 ### [precio] LUMA 40K en promo a $26.500 — index.html
 - **Técnico:** LUMA 40K `price:26500, originalPrice:28000, promo:true, promoOrder:3, comboOff:0`. No va a la cartelera.
 - **En simple:** el LUMA (11 sabores) pasa a promo: $26.500 fijo, tachado $28.000. Peor caso con el pase: +$550.

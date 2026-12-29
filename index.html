@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
+<script>/* 29/12: sin @property el borde que gira queda trabado → clase nospin (ver ringBreath) */try{if(!(window.CSS&&CSS.registerProperty))document.documentElement.classList.add('nospin');}catch(e){}</script>
 <script>/* Paleta "solo azules" (elegida 14/12): fija. Para ver la paleta vieja: ?tema=viejo */var TEMA_AZUL=!/[?&]tema=viejo\b/.test(location.search);if(TEMA_AZUL)document.documentElement.classList.add('tema-azul');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -107,6 +108,14 @@ html.lite .cart-fab, html.lite .fab-wpp{background:linear-gradient(160deg, rgba(
 /* Lets the promo cards' gradient border spin (see .p-card--promo::after). */
 @property --spin{syntax:'<angle>';inherits:false;initial-value:0deg;}
 @keyframes spin{to{--spin:360deg;}}
+/* 29/12: en celulares donde el borde no puede girar (modo liviano, o sin soporte de @property) el degradé
+   quedaba trabado con un lado súper iluminado. Ahí va un borde parejo y suave que respira. */
+html.lite :is(.p-card--promo, .p-card--fav, .p-card--icy, .p-card--clearance, .footer-promo)::after,
+html.nospin :is(.p-card--promo, .p-card--fav, .p-card--icy, .p-card--clearance, .footer-promo)::after{
+  background:linear-gradient(160deg, rgba(190,222,255,.42), rgba(190,222,255,.14) 45%, rgba(190,222,255,.14) 55%, rgba(190,222,255,.36))!important;
+  animation:ringBreath 3.4s ease-in-out infinite!important;
+}
+@keyframes ringBreath{0%,100%{opacity:.55;}50%{opacity:1;}}
 
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;overflow-anchor:none;overscroll-behavior-y:none;}
@@ -8156,7 +8165,7 @@ const CATALOG = [
   // 28/12: $27.000 (2 × $25.500). Costo $19.936: +$7.064; peor caso $20.400 → +$464.
   // 28/12 (con flete): $28.000 (2 × $26.500). Costo $20.650: +$7.350; peor caso $21.200 → +$550.
   // 29/12: PROMO $26.500 fijo, tachado $28.000 (-5%), sin "llevando 2". Costo $20.650: +$5.850; peor caso (pase 20%) $21.200 → +$550.
-  {name:'LUMA 40K', price:26500, originalPrice:28000, promo:true, promoOrder:3, comboOff:0, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
+  {name:'LUMA 40K', price:26500, originalPrice:28000, promo:true, promoOrder:1, comboOff:0, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},{name:'Cherry Ice 🍒❄️', stock:1},
     {name:'Grape Ice 🍇❄️', stock:1},{name:'Icy Melon 🍈❄️', stock:1},
     {name:'Juicy Peach Ice 🍑❄️', stock:1},{name:'Kiwi Passion Fruit 🥝🍹', stock:1},{name:'Menthol ❄️', stock:1},
@@ -8168,7 +8177,7 @@ const CATALOG = [
   // Ganancia $9.125; peor caso (combo -$1.500 + pase 20%) = $14.400 → +$4.025.
   // 28/12: entran 6 con S13071. Costo nuevo (5,75 + 0,50 + 0,20) × 1780 = $11.481.
   // 28/12: PROMO $19.000, tachado $23.500 (-19%), sin combo. Costo promedio $10.849: +$8.151; peor caso (pase 20%) $15.200 → +$4.351.
-  {name:'EBCREATE BC PRO', price:19000, originalPrice:23500, promo:true, promoOrder:1, comboOff:0, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
+  {name:'EBCREATE BC PRO', price:19000, originalPrice:23500, promo:true, promoOrder:2, comboOff:0, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     // 28/12: vuelven Blackberry Grape 1 y Tropical Baja 1 (estaban reservados y no se los llevaron) → 16.
     {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
     {name:'Strawberry Blend 🍓', stock:1},{name:'Toasted Pineapple 🍍', stock:1},
@@ -8191,7 +8200,9 @@ const CATALOG = [
   // 28/12: fuera de la cartelera (lo pidió el dueño): arriba solo EBCREATE e Ice King. Sigue en promo en la lista.
   // 28/12 REGLA: las promos van a precio fijo (sin "llevando 2", comboOff:0). Costo $22.606. Peor caso (pase 20%) $22.800 → +$194.
   // 28/12 (con flete): PROMO $29.500 fijo, tachado $32.000 (-8%). Costo $23.320: +$6.180; peor caso $23.600 → +$280.
-  {name:'IGNITE BOOST MIX', price:29500, originalPrice:32000, promo:true, promoOrder:2, comboOff:0, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
+  // 29/12: SALE DE PROMO (lo pidió el dueño): $29.500 sin tachado. Sigue SIN "llevando 2" (comboOff:0): con el combo
+  // normal el peor caso daría $22.400 y el costo es $23.320 → perdería. Peor caso sin combo (pase 20%) $23.600 → +$280.
+  {name:'IGNITE BOOST MIX', price:29500, comboOff:0, puffs:40000, photo:'ignite_boost_mix', realPhoto:'ignite_boost_mix',
     note:'🔥 <span><b>2 sabores en 1 vape</b></span>', flavors:[
     {name:'Icy Mint ❄️ + Peach Grape 🍑🍇', stock:1},
     {name:'Raspberry Ice 🫐❄️ + Watermelon Ice 🍉❄️', stock:1},
