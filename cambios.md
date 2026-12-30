@@ -1,3 +1,8 @@
+### [stock] Stock 30/12: 7 vapes + 1 Torch vendidos, Boost Mix agotado — index.html
+- **Técnico:** Ice King solo Baja Splash 2 (el Double Apple estaba mal anotado); EBCREATE Tropical Baja 2→1, Winter Mint 2→1; LUMA sin Icy Melon ni Strawberry Ice; Boost Mix `outOfStock:true, flavors:[]`; Torch Star Berry 3→2.
+- **En simple:** se vendieron 7 vapes y un Torch; el Boost Mix se agotó.
+- **Pasos:** lista del dueño → página → panel → catálogo y videos.
+
 ### [precio+diseño] Boost Mix fuera de promo, LUMA primero, borde trabado — index.html
 - **Técnico:** Boost Mix sin `originalPrice/promo/promoOrder` ($29.500, `comboOff:0`). LUMA `promoOrder:1`, EBCREATE `promoOrder:2`. Nuevo `html.nospin` (sin `CSS.registerProperty`) + `html.lite`: los bordes que giran (`::after` con `--spin`) pasan a un degradé parejo con `ringBreath` (opacidad).
 - **En simple:** el Boost Mix ya no es promo (sigue a $29.500, sin descuento por 2 para no perder). En promos sale primero el LUMA. En los celulares donde el brillo del borde se quedaba trabado y muy fuerte, ahora es un borde suave que late.
