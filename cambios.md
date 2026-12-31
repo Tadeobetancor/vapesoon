@@ -1,3 +1,8 @@
+### [stock] Stock 31/12 — index.html
+- Técnico: Ice King Baja Splash 2→1; LUMA sin Cherry Ice ni Juicy Peach Ice (6); EBCREATE sin Pineapple Pom (6).
+- En simple: se vendieron 4 vapes (1 Ice King, 2 LUMA, 1 EBCREATE).
+- Pasos: lista de stock → comparar → editar → probar → subir.
+
 ### [stock] Stock 30/12 (noche) — index.html
 - Técnico: Sweet King outOfStock; LUMA sin Grape Ice (8); EBCREATE Sour Apple 3→2, Tropical Baja→Winter Mint 2 (7); Cargador Apple 7→6.
 - En simple: se vendieron 1 Sweet King, 1 LUMA, 1 EBCREATE y 1 cargador.
