@@ -8136,9 +8136,7 @@ const CATALOG = [
   // peor caso (combo -$1.500 + pase 20%) = $20.400 → sin pérdida.
   // 13/12: $28.500, igual que Ice King y Summer: peor caso +$3.340.
   // 17/12: LIQUIDACIÓN a $25.000, tachado $28.500. Sin combo ni pase: +$6.740 c/u.
-  {name:'ELFBAR SWEET KING', price:25000, originalPrice:28500, clearance:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', flavors:[
-    {name:'Lemon Heads 🍋', stock:1}
-  ]},
+  {name:'ELFBAR SWEET KING', price:25000, originalPrice:28500, clearance:true, puffs:40000, photo:'sweet_king', realPhoto:'sweet_king', outOfStock:true, flavors:[]},  // 30/12: se vendió el último Lemon Heads.
   /* Cotización Italia Shop S12767 (25/11/2026), costo = (USD + pase 0,50) × 1660.
      Precios "más baratos" elegidos el 01/12: ganancia ~$6.900–8.000 y sin pérdida
      aunque se sumen el combo y el 20% del pase. */
@@ -8168,7 +8166,6 @@ const CATALOG = [
   // 29/12: PROMO $26.500 fijo, tachado $28.000 (-5%), sin "llevando 2". Costo $20.650: +$5.850; peor caso (pase 20%) $21.200 → +$550.
   {name:'LUMA 40K', price:26500, originalPrice:28000, promo:true, promoOrder:1, comboOff:0, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
     {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},{name:'Cherry Ice 🍒❄️', stock:1},
-    {name:'Grape Ice 🍇❄️', stock:1},
     {name:'Juicy Peach Ice 🍑❄️', stock:1},{name:'Kiwi Passion Fruit 🥝🍹', stock:1},{name:'Menthol ❄️', stock:1},
     {name:'Orange Mint Ice 🍊❄️', stock:1},{name:'Passion Fruit Ice 🍹❄️', stock:1}
   ]},
@@ -8180,9 +8177,10 @@ const CATALOG = [
   // 28/12: PROMO $19.000, tachado $23.500 (-19%), sin combo. Costo promedio $10.849: +$8.151; peor caso (pase 20%) $15.200 → +$4.351.
   {name:'EBCREATE BC PRO', price:19000, originalPrice:23500, promo:true, promoOrder:2, comboOff:0, cartel:{order:1, listPromo:true, photo:'ebcreate_grupo', rib:'🔥 PROMO', glow:'#8f6bff,#d9c23a,#3fbf62', tint:'rgba(150,200,120,.14)', scale:1.08}, puffs:40000, photo:'ebcreate', modalScale:1.15, realPhoto:'ebcreate', flavors:[
     // 28/12: vuelven Blackberry Grape 1 y Tropical Baja 1 (estaban reservados y no se los llevaron) → 16.
-    {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:3},
+    {name:'Pineapple Pom 🍍', stock:1},{name:'Sour Apple Ice 🍏🍋❄️', stock:2},
     {name:'Strawberry Blend 🍓', stock:1},{name:'Toasted Pineapple 🍍', stock:1},
-    {name:'Tropical Baja 🍍🥭', stock:1},{name:'Winter Mint ❄️', stock:1}
+    // 30/12 (noche): el Tropical Baja que figuraba era un Winter Mint mal anotado.
+    {name:'Winter Mint ❄️', stock:2}
   ]},
   // 13/12: entra con S12923 (costo USD 13 + 0,50 → $22.410). Sin promo, $30.000: peor caso $22.800 → +$390.
   // 28/12: entra con S13071 (3 vapes). Costo (13 + 0,50 + 0,20) × 1780 = $24.386.
@@ -8252,7 +8250,7 @@ const CATALOG = [
   {name:'Cargador Apple', price:13500, originalPrice:16000, promo:true, photo:'cargador_apple', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'⚡ Carga rápida 20W: de 0 a 50% en unos 30 min.\n🔌 Cabezal + cable, listo para enchufar.\n📱 Para iPhone y iPad.',
     flavors:[
-      {name:'20W + cable', stock:7}
+      {name:'20W + cable', stock:6}
     ]}
 ];
 

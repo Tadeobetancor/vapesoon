@@ -1,3 +1,8 @@
+### [stock] Stock 30/12 (noche) — index.html
+- Técnico: Sweet King outOfStock; LUMA sin Grape Ice (8); EBCREATE Sour Apple 3→2, Tropical Baja→Winter Mint 2 (7); Cargador Apple 7→6.
+- En simple: se vendieron 1 Sweet King, 1 LUMA, 1 EBCREATE y 1 cargador.
+- Pasos: lista de stock → comparar → editar → probar → subir.
+
 ### [stock] Stock 30/12: 7 vapes + 1 Torch vendidos, Boost Mix agotado — index.html
 - **Técnico:** Ice King solo Baja Splash 2 (el Double Apple estaba mal anotado); EBCREATE Tropical Baja 2→1, Winter Mint 2→1; LUMA sin Icy Melon ni Strawberry Ice; Boost Mix `outOfStock:true, flavors:[]`; Torch Star Berry 3→2.
 - **En simple:** se vendieron 7 vapes y un Torch; el Boost Mix se agotó.
