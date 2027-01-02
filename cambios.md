@@ -1,3 +1,8 @@
+### [stock] Stock 01/01 (tarde) — index.html
+- Técnico: Dozo Watermelon Skittlez 2→1, sin Rainbow Ropes.
+- En simple: se vendieron 2 Dozo.
+- Pasos: lista de stock → comparar → editar → subir.
+
 ### [stock] Stock 01/01 — index.html
 - Técnico: Ice King outOfStock; LUMA queda Blue Mint + Menthol (2); Dozo sin Jolly Rancher; AirPods 2→1; Battery 3→2; Cargador en 2 variantes (cable USB-C 1, cable Lightning 2).
 - En simple: se vendieron 5 vapes, 1 Dozo, 1 AirPods, 1 Battery y cargadores; el cargador ahora se elige por tipo de cable.
