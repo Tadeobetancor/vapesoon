@@ -1445,9 +1445,8 @@ html.cards-c{--card-dim:.55;}
 /* Single-variant products (one flavor/model only) skip the "Ver sabores"
    picker step and act directly from the card — same visual language as the
    modal's primary/secondary purchase buttons, just sized to fit the card. */
-/* Apple en el carrusel: la tarjeta se estira al alto de la más alta (el cargador tiene chips) → la foto absorbe el espacio y los botones quedan abajo */
-.carousel > .p-card:has(> .p-actions-single){display:flex;flex-direction:column;}
-.carousel > .p-card:has(> .p-actions-single) > .p-glyph{flex:1 1 auto;}
+/* Apple en el carrusel: cada tarjeta con su alto (el cargador es más alto por los chips; AirPods y Battery no se estiran) */
+.carousel > .p-card:has(> .p-actions-single){align-self:flex-start;}
 .p-vchips{display:flex;gap:6px;width:100%;margin-bottom:8px;}
 .p-vchip{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:5px 4px 4px;border-radius:10px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--ink-dim);font-family:inherit;line-height:1.1;cursor:pointer;}
 .p-vchip b{font-size:12px;font-weight:800;color:#fff;}
