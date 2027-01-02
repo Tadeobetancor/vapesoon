@@ -1,3 +1,8 @@
+### [arreglo] Cargador: vuelven "Comprar ahora" y "Agregar al carrito" — index.html
+- Técnico: singleVariant = toda tarjeta Apple en stock; si hay variantes, chips (USB-C / Lightning) arriba de los botones; cardVariant() toma el elegido.
+- En simple: el cargador se compra desde la tarjeta eligiendo el cable.
+- Pasos: tarjeta → chips → botones → probar → subir.
+
 ### [stock] Stock 01/01 (tarde) — index.html
 - Técnico: Dozo Watermelon Skittlez 2→1, sin Rainbow Ropes.
 - En simple: se vendieron 2 Dozo.

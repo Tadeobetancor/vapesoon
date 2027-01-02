@@ -1445,6 +1445,11 @@ html.cards-c{--card-dim:.55;}
 /* Single-variant products (one flavor/model only) skip the "Ver sabores"
    picker step and act directly from the card — same visual language as the
    modal's primary/secondary purchase buttons, just sized to fit the card. */
+.p-vchips{display:flex;gap:6px;width:100%;margin-bottom:8px;}
+.p-vchip{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:5px 4px 4px;border-radius:10px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--ink-dim);font-family:inherit;line-height:1.1;cursor:pointer;}
+.p-vchip b{font-size:12px;font-weight:800;color:#fff;}
+.p-vchip small{font-size:9.5px;font-weight:600;}
+.p-vchip.on{border-color:var(--blue-neon);background:rgba(77,174,255,.16);color:var(--blue-bright);}
 .p-actions-single{
   display:flex;
   flex-direction:column;
@@ -8620,6 +8625,15 @@ function cartConfirmHTML(){
    the "Ver sabores" picker regardless of how many flavors are left, so the
    catalog reads consistently even when a vape happens to be down to one. */
 let cartelOn = false; // la cartelera está armada (orden de siempre, vista grilla)
+const VARIANT_LABEL = {'20W + cable USB-C':['USB‑C','iPhone 15+'], '20W + cable Lightning':['Lightning','iPhone 8–14']};
+function variantChipsHTML(p){
+  const first = p.flavors.findIndex(f => f.stock > 0);
+  return `<div class="p-vchips">${p.flavors.map((f, j) => f.stock > 0 ? `<button class="p-vchip${j === first ? ' on' : ''}" type="button" data-v="${j}"><b>${(VARIANT_LABEL[f.name] || [f.name])[0]}</b>${VARIANT_LABEL[f.name] ? `<small>${VARIANT_LABEL[f.name][1]}</small>` : ''}</button>` : '').join('')}</div>`;
+}
+function cardVariant(card, p){
+  const j = card.dataset.v != null ? +card.dataset.v : p.flavors.findIndex(f => f.stock > 0);
+  return (p.flavors[j] || p.flavors[0]).name;
+}
 function productCardHTML(p, i, badgeText, showPuffs, inCartel){
   const oos = isOutOfStock(p);
   // Tarjeta ancha: la del "Más pedido" y las de la cartelera.
@@ -8653,7 +8667,8 @@ function productCardHTML(p, i, badgeText, showPuffs, inCartel){
   // (07/12: la etiqueta "Más pedido" ahora es la cinta violeta de .p-card--fav)
   const glyphTags = glyphBadge;
   const variantCountWord = p.flavors.length === 1 ? (p.variantWord || 'sabor') : variantWordPlural;
-  const singleVariant = !oos && p.flavors.length === 1 && p.category === 'apple';
+  // Apple: compra directa desde la tarjeta. Si tiene variantes (cargador: tipo de cable) se eligen con chips arriba de los botones.
+  const singleVariant = !oos && p.category === 'apple';
   const realSrc = oos ? null : realPhotoUrl(p);
   const realHTML = realSrc ? `
         <div class="p-real" aria-hidden="true"${typeof p.stockPhoto === 'string' ? ` style="background:${p.stockPhoto}"` : ''}><img loading="lazy" decoding="async" src="${realSrc.replace('img/reales/', 'img/reales/sm/')}" alt="">${p.stockPhoto ? '' : '<span class="p-real-label">📸 Foto real</span>'}</div>` : '';
@@ -8667,6 +8682,7 @@ function productCardHTML(p, i, badgeText, showPuffs, inCartel){
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>` : singleVariant ? `
       <div class="p-actions-single">
+        ${p.flavors.length > 1 ? variantChipsHTML(p) : ''}
         <button class="p-buy-btn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 7h12l1 14H5L6 7z" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" stroke-linecap="round"/></svg>
           <span>Comprar ahora</span>
@@ -8808,12 +8824,17 @@ function wireProductCards(containerEl){
     const index = parseInt(card.dataset.index);
     card.addEventListener('click', (e)=> openModal(index, null, e));
 
+    card.querySelectorAll('.p-vchip').forEach(ch => ch.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      card.dataset.v = ch.dataset.v;
+      card.querySelectorAll('.p-vchip').forEach(x => x.classList.toggle('on', x === ch));
+    }));
     const buyBtn = card.querySelector('.p-buy-btn');
     if(buyBtn){
       buyBtn.addEventListener('click', (e)=>{
         e.stopPropagation();
         const p = CATALOG[index];
-        buyProductDirect(p, p.flavors[0].name);
+        buyProductDirect(p, cardVariant(card, p));
       });
     }
 
@@ -8822,12 +8843,13 @@ function wireProductCards(containerEl){
       addCartBtn.addEventListener('click', (e)=>{
         e.stopPropagation();
         const p = CATALOG[index];
-        cart.push({product:p.name, flavor:p.flavors[0].name, price:p.price, category:p.category});
+        const vName = cardVariant(card, p);
+        cart.push({product:p.name, flavor:vName, price:p.price, category:p.category});
         updateCartBadge();
         showCartConfirm(card.querySelector('.cart-confirm'));
         flashAddedState(addCartBtn);
         const ph = card.querySelector('.p-glyph .mascot-hero');
-        celebrateAdd(p, p.flavors[0].name, ph ? ph.getBoundingClientRect() : null, ph ? ph.src : null);
+        celebrateAdd(p, vName, ph ? ph.getBoundingClientRect() : null, ph ? ph.src : null);
       });
     }
   });
