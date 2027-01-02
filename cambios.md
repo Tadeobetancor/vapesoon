@@ -1,3 +1,8 @@
+### [diseño] Carrito nuevo y pantalla THC con humo — index.html
+- **Técnico:** carrito sin el título "Tu carrito"; productos + "N productos · Envío · TOTAL" en un recuadro (.cart-ticket); debajo la PROMO ("+1 vape y ahorrás") y "Sumar algo más (opcional)" con Apple (tocar la tarjeta suma; cargador con USB-C / Lightning); fotos de Apple parejas; luz que pasa en "Continuar compra". Pantalla general THC: fondo oscuro con humo verde y título neón (Anton), sin emojis; la ficha de cada producto THC no cambia.
+- **En simple:** el carrito muestra claro qué comprás y cuánto pagás, y lo opcional va aparte. La pantalla de THC se ve más oscura y con onda neón.
+- **Pasos:** abrir el carrito con un vape → ver el recuadro con el total → tocar AirPods para sumarlo.
+
 ### [arreglo] Cargador: vuelven "Comprar ahora" y "Agregar al carrito" — index.html
 - Técnico: singleVariant = toda tarjeta Apple en stock; si hay variantes, chips (USB-C / Lightning) arriba de los botones; cardVariant() toma el elegido.
 - En simple: el cargador se compra desde la tarjeta eligiendo el cable.

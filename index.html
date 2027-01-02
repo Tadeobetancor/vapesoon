@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonts load without blocking the first paint (and the page script) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Poppins:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Poppins:wght@300;400;500;600;700;800&display=swap"></noscript>
 <style>
 :root{
   --void:#082244;
@@ -5022,6 +5022,98 @@ html.overlay-open .topbar{opacity:0;pointer-events:none;}
 
 /* ---------- CARRITO: barra grande "Ver carrito" abajo ---------- */
 .cart-fab{display:none !important;}
+.cart-combo-nudge{position:relative;}
+.cart-combo-nudge-text{white-space:nowrap;display:block !important;}
+.cart-combo-nudge-tag{flex:none;padding:3px 7px 2px;font-size:10px !important;box-shadow:0 3px 10px rgba(255,45,85,.4);border-radius:6px;background:linear-gradient(135deg,#ff7a18,#ff2d55);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.8px;line-height:1.3;}
+#cartCheckoutBtn.ready{position:relative;overflow:hidden;}
+#cartCheckoutBtn.ready::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:ctaShine 3.2s ease-in-out infinite;pointer-events:none;}
+@keyframes ctaShine{0%,60%{transform:skewX(-18deg) translateX(0);}85%,100%{transform:skewX(-18deg) translateX(480%);}}
+@media (prefers-reduced-motion:reduce){#cartCheckoutBtn.ready::after{animation:none;display:none;}}
+/* 01/01: pantalla THC estilo neón con humo verde (fondo casi negro, THC en contorno que parpadea, humo lento) */
+#thcSheet .thc-fx{display:none!important}.thc-hero-leaf{display:none}
+#thcSheet .thc-hero{position:relative;margin:22px 0 0!important}
+#thcSheet .thc-hero-kicker{font:600 10px 'Poppins',sans-serif!important;letter-spacing:6px!important;color:#8fb7a0!important}
+#thcSheet .thc-hero-title{font-family:'Anton',sans-serif!important;font-size:64px!important;letter-spacing:7px!important;margin:2px 0 0!important;background:none!important;color:transparent!important;-webkit-text-stroke:1.8px #5cf08e;filter:drop-shadow(0 0 7px rgba(92,240,142,.85)) drop-shadow(0 0 22px rgba(62,207,110,.5))!important;animation:neonFlick 6s infinite}
+#thcSheet .thc-carousel-wrap{margin-top:12px!important}
+#thcSheet .thc-carousel .p-card{background:linear-gradient(180deg,rgba(14,32,24,.9),rgba(6,14,11,.95))!important;border:1px solid rgba(62,207,110,.28)!important;box-shadow:0 0 0 1px rgba(62,207,110,.05),0 18px 40px -20px rgba(62,207,110,.45)!important}
+#thcSheet .thc-carousel .p-card .p-puffs{border-color:rgba(92,240,142,.6)!important;color:#c9ffd9!important;background:rgba(8,30,20,.7)!important}
+#thcSheet .p-cta--thc{background:rgba(8,30,22,.9)!important;animation:none!important;border:1.5px solid #3ecf6e!important;box-shadow:0 0 14px -4px rgba(62,207,110,.7)!important;color:#d9ffe6!important}
+#thcSheet .p-cta--thc::after{background:linear-gradient(100deg,transparent 35%,rgba(92,240,142,.35) 50%,transparent 65%)!important}
+#thcSheet .thc-disclaimer{color:#7f9a8a!important}
+#thcSheet:has(#thcListStep:not(.hidden)){background:radial-gradient(120% 60% at 50% 0%,rgba(62,207,110,.16),transparent 60%),linear-gradient(180deg,#05100b,#020604)!important;border-color:rgba(62,207,110,.25)!important}
+#thcSheet:has(#thcListStep:not(.hidden))::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 25% at 20% 30%,rgba(120,255,170,.08),transparent 70%),radial-gradient(35% 22% at 80% 60%,rgba(120,255,170,.07),transparent 70%);animation:thcSmoke 14s ease-in-out infinite alternate}
+@keyframes neonFlick{0%,91%,100%{opacity:1}92%{opacity:.35}93%{opacity:1}95%{opacity:.5}96%{opacity:1}}
+@keyframes thcSmoke{to{transform:translate3d(-6%,-4%,0) scale(1.15)}}
+.cart-apple{margin:12px 0 2px;}
+/* 01/01: carrito "ticket" (productos + resumen + total en un solo recuadro) */
+#cartSheet .cart-ticket{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:4px 12px 10px;}
+#cartSheet .cart-ticket .cart-item{background:none!important;border:none!important;box-shadow:none!important;margin:0!important;padding:8px 0!important;}
+#cartSheet .cart-ticket .cart-item + .cart-item{border-top:1px solid rgba(255,255,255,.08)!important;}
+#cartSheet .cart-ticket-sum{margin-top:2px;padding-top:8px;border-top:1px solid rgba(255,255,255,.09);}
+#cartSheet .cart-ticket-sum .ct-l{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#b6c4dc;padding:3px 0;}
+#cartSheet .cart-ticket-sum .cart-total-row{margin:0!important;padding:3px 0!important;border:none!important;background:none!important;}
+#cartSheet .cart-ticket-sum .cart-total-row--final{border-top:1px dashed rgba(255,255,255,.22)!important;margin-top:7px!important;padding-top:10px!important;}
+#cartSheet .cart-ticket + .cart-combo-nudge{margin-top:12px;}
+#cartSheet .cart-apple-lbl{font-size:12.5px;font-weight:600;color:#c9d5ea;margin:2px 2px 8px;}
+#cartSheet .cart-apple-lbl span{color:#7d8fb0;font-weight:500;}
+/* Fotos de Apple al mismo tamaño visual: los AirPods vienen con mucho aire alrededor y el cargador casi sin nada */
+#cartSheet .cart-apple-it .ph[data-ph="airpods"] img{transform:scale(1.75);}
+#cartSheet .cart-apple-it .ph[data-ph="battery_pack"] img{transform:scale(1.25);}
+#cartSheet .cart-apple-it .ph[data-ph="cargador_apple"] img{transform:scale(.9);}
+/* Cargador: sin el "+", los botones del cable ocupan todo el ancho que sobra */
+#cartSheet .cal-3 .cart-apple-it.charger{padding-right:10px;}
+#cartSheet .cal-3 .cart-apple-it.charger .cab{gap:6px;align-self:stretch;}
+#cartSheet .cal-3 .cart-apple-it.charger .cab-o{justify-content:center;padding:6px 6px;border-radius:11px;}
+#cartSheet .cal-3 .cart-apple-it.charger .cab-o b{font-size:13px;}
+#cartSheet .cal-3 .cart-apple-it.charger .cab-o small{font-size:10px;margin-top:2px;}
+
+.cart-apple-it{position:relative;display:flex;align-items:center;gap:9px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:16px;color:#fff;cursor:pointer;transition:transform .12s;-webkit-tap-highlight-color:transparent;}
+.cart-apple-it:active{transform:scale(.96);}
+.cart-apple-it .ph{flex:none;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(176,217,255,.32),rgba(255,255,255,.04) 72%);border:1px solid rgba(255,255,255,.1);}
+.cart-apple-it .ph img{width:100%;height:100%;object-fit:contain;transform:scale(1.15);filter:drop-shadow(0 4px 6px rgba(2,15,35,.5));}
+.cart-apple-it .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.cart-apple-it .n{font-size:13px;font-weight:800;line-height:1.15;color:#fff;}
+.cart-apple-it .pr{font-size:14.5px;font-weight:800;color:var(--blue-bright);}
+.cart-apple-it .cab{display:flex;gap:4px;margin-top:4px;}
+.cart-apple-it .cab-o{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:3px 4px 2px;border-radius:8px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--ink-dim);line-height:1.05;text-align:center;}
+.cart-apple-it .cab-o b{font-size:10.5px;font-weight:900;}
+.cart-apple-it .cab-o small{font-size:8.5px;font-weight:600;color:var(--ink-dim);white-space:nowrap;}
+.cart-apple-it .cab-o.on{border-color:var(--blue-neon);background:rgba(77,174,255,.16);color:#fff;}
+.cart-apple-it .ad{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--cobalt-btn);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:900;line-height:1;z-index:2;}
+/* 1 · tres en fila, foto arriba */
+.cal-1 .cart-apple-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.cal-1 .cart-apple-it{flex-direction:column;align-items:stretch;gap:5px;padding:5px 5px 7px;}
+.cal-1 .cart-apple-it .ph{width:100%;height:84px;}
+.cal-1 .cart-apple-it .tx{align-items:center;text-align:center;}
+.cal-1 .cart-apple-it .n{font-size:12px;}
+.cal-1 .cart-apple-it .cab{width:100%;}
+/* 2 · lista, una por renglón */
+.cal-2 .cart-apple-row{display:flex;flex-direction:column;gap:7px;}
+.cal-2 .cart-apple-it{padding:5px 34px 5px 5px;min-height:70px;}
+.cal-2 .cart-apple-it .ph{width:62px;height:62px;}
+.cal-2 .cart-apple-it .ad{top:50%;margin-top:-11px;right:10px;width:22px;height:22px;}
+/* 3 · dos arriba + cargador abajo, cables a la derecha */
+.cal-3 .cart-apple-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.cal-3 .cart-apple-it{padding:5px 6px 5px 5px;min-height:70px;}
+.cal-3 .cart-apple-it .ph{width:60px;height:60px;}
+.cal-3 .cart-apple-it .n{padding-right:18px;}
+.cal-3 .cart-apple-it.charger{grid-column:1/-1;padding-right:34px;}
+.cal-2 .cart-apple-it.charger .tx, .cal-3 .cart-apple-it.charger .tx{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;}
+.cal-2 .cart-apple-it.charger .n, .cal-3 .cart-apple-it.charger .n{grid-column:1;grid-row:1;padding-right:0;}
+.cal-2 .cart-apple-it.charger .pr, .cal-3 .cart-apple-it.charger .pr{grid-column:1;grid-row:2;}
+.cal-2 .cart-apple-it.charger .cab, .cal-3 .cart-apple-it.charger .cab{grid-column:2;grid-row:1/3;margin-top:0;}
+.cal-3 .cart-apple-it.charger .ad{top:50%;margin-top:-10px;right:8px;}
+/* carrito sin título: solo "Volver" arriba */
+#cartSheet .modal-top{display:none;}
+#cartSheet .checkout-steps{margin-top:26px;}
+.cart-combo-nudge{margin-top:10px;padding:10px 12px;border:1px dashed rgba(91,170,255,.55);background:rgba(77,174,255,.09);box-shadow:none;animation:none;}
+.cart-combo-nudge::after{display:none;}
+.cart-combo-nudge-icon{font-size:19px;animation:none;}
+.cart-combo-nudge-text{color:var(--ink);font-size:14px;font-weight:600;}
+.cart-combo-nudge-text b{color:var(--blue-bright);}
+.cart-total-row--final{margin-top:12px;padding:14px 4px 4px;border-top:1px solid rgba(255,255,255,.28);}
+.cart-total-row--final .cart-total-label{font-size:15px;font-weight:800;color:#fff;}
+.cart-total-row--final .cart-total-value{font-size:28px;}
 .cart-bar{
   position:fixed;
   left:50%;
@@ -6981,7 +7073,7 @@ body{background:#02050b;}
 /* 12/12: la línea de envío del detalle va siempre en un renglón */
 #modalShipNote{white-space:nowrap}
 /* 12/12: el aviso del combo del carrito nunca se corta con "...": letra que se adapta y, si no entra, baja de renglón */
-.cart-combo-nudge-text{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(13px,3.9vw,16.5px)!important}
+.cart-combo-nudge-text{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(11.5px,3.45vw,15px)!important}
 .cart-combo-nudge-text b{white-space:nowrap}
 
 /* ============ PALETA "SOLO AZULES" (elegida 14/12; ?tema=viejo muestra la anterior) ============
@@ -11088,6 +11180,7 @@ document.addEventListener('click', (e)=>{
 function cartFlavorText(flavor){
   return String(flavor).replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s{2,}/g, ' ').trim();
 }
+let appleUpsellDone = false; // se sumó algo de Apple desde el carrito → la fila no vuelve a aparecer
 function renderCart(){
   const disclaimer = document.getElementById('cartDisclaimer');
   if(cart.length === 0){
@@ -11123,6 +11216,20 @@ function renderCart(){
     </div>`;
   }).join('');
 
+  // One vape short of the next combo: tell them how much they'd save.
+  const vapeCount = cartVapeCount(cart);
+  const missing = COMBO_SIZE - vapeCount % COMBO_SIZE;
+  const lastVape = cart.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).slice(-1)[0];
+  // Si el último no tiene combo (comboOff:0, ej. Boost Mix en promo), lo que se ahorra es la mitad del otro vape.
+  const nudgeSave = lastVape && comboHalf(lastVape) > 0 ? comboHalf(lastVape) * COMBO_SIZE : COMBO_DISCOUNT / COMBO_SIZE;
+  if(vapeCount > 0 && missing < COMBO_SIZE){
+    cartItemsList.innerHTML += `
+    <button class="cart-combo-nudge" type="button">
+      <span class="cart-combo-nudge-tag">🔥 PROMO</span>
+      <span class="cart-combo-nudge-text">+${missing} vape${missing === 1 ? '' : 's'} y ahorrás <b>$${nudgeSave.toLocaleString('es-AR')}</b></span>
+      <svg class="cart-combo-nudge-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>`;
+  }
   const hasAllPrices = cart.every(i => i.price);
   if(hasAllPrices){
     const subtotal = cart.reduce((s,i)=>s+i.price, 0);
@@ -11151,24 +11258,10 @@ function renderCart(){
     </div>`;
     }
     cartItemsList.innerHTML += `
-    <div class="cart-total-row">
+    <div class="cart-total-row cart-total-row--final">
       <span class="cart-total-label">Total</span>
       <span class="cart-total-value">$${(subtotal - discount - acct).toLocaleString('es-AR')}</span>
     </div>`;
-  }
-  // One vape short of the next combo: tell them how much they'd save.
-  const vapeCount = cartVapeCount(cart);
-  const missing = COMBO_SIZE - vapeCount % COMBO_SIZE;
-  const lastVape = cart.filter(i => i.category !== 'apple' && i.category !== 'thc' && i.price && !i.offer && !i.clearance).slice(-1)[0];
-  // Si el último no tiene combo (comboOff:0, ej. Boost Mix en promo), lo que se ahorra es la mitad del otro vape.
-  const nudgeSave = lastVape && comboHalf(lastVape) > 0 ? comboHalf(lastVape) * COMBO_SIZE : COMBO_DISCOUNT / COMBO_SIZE;
-  if(vapeCount > 0 && missing < COMBO_SIZE){
-    cartItemsList.innerHTML += `
-    <button class="cart-combo-nudge" type="button">
-      <span class="cart-combo-nudge-icon" aria-hidden="true">🔥</span>
-      <span class="cart-combo-nudge-text">Sumá ${missing} más y ahorrá <b>$${nudgeSave.toLocaleString('es-AR')}</b></span>
-      <svg class="cart-combo-nudge-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>`;
   }
   // Tapping it closes the cart (and the product behind it) and goes to the
   // catalog to pick the next vape.
@@ -11178,6 +11271,35 @@ function renderCart(){
     if(modalOverlay.classList.contains('open')) closeModal();
     scrollCatalogControlsIntoView();
   });
+  // 🍎 Apple en el carrito: si lleva un vape o THC, ofrece lo de Apple en stock. Tocar la tarjeta lo suma;
+  // el cargador es una sola tarjeta y se elige el cable (USB-C = iPhone 15 en adelante, Lightning = iPhone 14 o anterior).
+  if(!appleUpsellDone && cart.some(i => i.category !== 'apple')){
+    const inCart = new Set(cart.map(i => i.product + '|' + i.flavor));
+    const ups = CATALOG.filter(x => x.category === 'apple' && !isOutOfStock(x))
+      .map(x => ({x, vs: x.flavors.filter(f => f.stock > 0 && !inCart.has(x.name + '|' + f.name)).map(f => f.name)}))
+      .filter(u => u.vs.length);
+    const CABLE = {'20W + cable USB-C':['USB‑C','iPhone 15+'], '20W + cable Lightning':['Lightning','iPhone 8–14']};
+    if(ups.length){
+      // Va entre la promo y el TOTAL: así el total queda pegado a "Continuar compra".
+      const totalRow = cartItemsList.querySelector('.cart-total-row');
+      (totalRow || cartItemsList).insertAdjacentHTML(totalRow ? 'beforebegin' : 'beforeend', `<div class="cart-apple cal-${window.CART_APPLE_LAYOUT || 3}"><div class="cart-apple-row">${
+        ups.map((u, k) => { const ph = window.__PRODUCT_PHOTOS__ && window.__PRODUCT_PHOTOS__[u.x.photo];
+          const multi = u.vs.length > 1 || CABLE[u.vs[0]];
+          const name = multi ? 'Cargador 20W' : u.x.name.replace(' MagSafe', '');
+          const opts = multi ? `<span class="cab">${u.vs.map((v, j) => `<span class="cab-o${j === 0 ? ' on' : ''}" data-v="${j}"><b>${(CABLE[v] || [v])[0]}</b>${CABLE[v] ? `<small>${CABLE[v][1]}</small>` : ''}</span>`).join('')}</span>` : '';
+          return `<div class="cart-apple-it${multi ? ' charger' : ''}" role="button" tabindex="0" data-k="${k}"><span class="ph" data-ph="${u.x.photo}">${ph ? `<img src="${ph}" alt="" decoding="async">` : ''}</span><span class="tx"><span class="n">${name}</span><span class="pr">${money(u.x.price)}</span>${opts}</span></div>`; }).join('')
+      }</div></div>`);
+      cartItemsList.querySelectorAll('.cart-apple-it').forEach(card => card.addEventListener('click', (ev)=>{
+        const u = ups[+card.dataset.k];
+        const opt = ev.target.closest('.cab-o');
+        const sel = opt || card.querySelector('.cab-o.on');
+        const v = u.vs[sel ? +sel.dataset.v : 0];
+        addProductFlavorToCart(u.x, v, card, '✓');
+        appleUpsellDone = true;
+        setTimeout(renderCart, 250);
+      }));
+    }
+  }
   // Línea chica de la cuenta (no compite con "Continuar compra"): sin sesión invita a crearla;
   // con sesión y sin premio en esta compra, avisa cuándo viene el próximo.
   const prof = getClientProfile();
@@ -11205,6 +11327,28 @@ function renderCart(){
       }, 280);
     });
   });
+  // 01/01: recuadro "ticket": los productos + "N productos · Envío · TOTAL" juntos, así se ve de un vistazo qué comprás.
+  // Debajo van la promo y "Sumar algo más (opcional)" con Apple, separados del pedido. Mover nodos no les quita los eventos.
+  const ctItems = [...cartItemsList.querySelectorAll(':scope > .cart-item')];
+  if(ctItems.length){
+    const tk = document.createElement('div'); tk.className = 'cart-ticket';
+    ctItems[0].before(tk); ctItems.forEach(n => tk.appendChild(n));
+    const rows = [...cartItemsList.querySelectorAll(':scope > .cart-total-row')];
+    if(rows.length){
+      const n = cart.length, sub = cart.reduce((s, i) => s + (i.price || 0), 0);
+      const sm = document.createElement('div'); sm.className = 'cart-ticket-sum';
+      sm.innerHTML = `<div class="ct-l"><span>${n} producto${n === 1 ? '' : 's'}</span><span>${money(sub)}</span></div>`;
+      let fin = null;
+      rows.forEach(r => { if(r.classList.contains('cart-total-row--sub')) r.remove(); else if(r.classList.contains('cart-total-row--final')) fin = r; else sm.appendChild(r); });
+      sm.insertAdjacentHTML('beforeend', `<div class="ct-l"><span>Envío</span><span>se calcula después</span></div>`);
+      if(fin) sm.appendChild(fin);
+      tk.appendChild(sm);
+    }
+    const nd = cartItemsList.querySelector(':scope > .cart-combo-nudge');
+    if(nd) tk.after(nd);
+    const ap = cartItemsList.querySelector(':scope > .cart-apple');
+    if(ap){ ap.insertAdjacentHTML('afterbegin', '<div class="cart-apple-lbl">＋ Sumar algo más <span>(opcional)</span></div>'); (nd || tk).after(ap); }
+  }
 }
 
 // The rows cascade in only when the cart opens (.intro), not again every
