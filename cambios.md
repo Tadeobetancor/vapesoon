@@ -1,3 +1,8 @@
+### [diseño] Carrito fluido: elegir cable no suma, animación al sumar y botón siempre a la vista — index.html
+- **Técnico:** en el carrito, tocar USB-C / Lightning solo marca el cable; la tarjeta suma (✓ → el bloque Apple se pliega → el producto entra con ctNewIn → el total cuenta hasta el nuevo valor). El cambio de total también se anima al quitar. #cartSheet con alto fijo (flex column) y "Continuar compra" sticky abajo; espaciados más compactos para que 1–2 productos entren sin scroll.
+- **En simple:** el carrito ya no salta ni se redibuja de golpe, y el botón para seguir la compra se ve siempre sin bajar.
+- **Pasos:** sumar un vape → abrir carrito → elegir Lightning → tocar la tarjeta del cargador.
+
 ### [diseño] Carrito nuevo y pantalla THC con humo — index.html
 - **Técnico:** carrito sin el título "Tu carrito"; productos + "N productos · Envío · TOTAL" en un recuadro (.cart-ticket); debajo la PROMO ("+1 vape y ahorrás") y "Sumar algo más (opcional)" con Apple (tocar la tarjeta suma; cargador con USB-C / Lightning); fotos de Apple parejas; luz que pasa en "Continuar compra". Pantalla general THC: fondo oscuro con humo verde y título neón (Anton), sin emojis; la ficha de cada producto THC no cambia.
 - **En simple:** el carrito muestra claro qué comprás y cuánto pagás, y lo opcional va aparte. La pantalla de THC se ve más oscura y con onda neón.

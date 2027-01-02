@@ -5066,6 +5066,40 @@ html.overlay-open .topbar{opacity:0;pointer-events:none;}
 #cartSheet .cal-3 .cart-apple-it.charger .cab-o{justify-content:center;padding:6px 6px;border-radius:11px;}
 #cartSheet .cal-3 .cart-apple-it.charger .cab-o b{font-size:13px;}
 #cartSheet .cal-3 .cart-apple-it.charger .cab-o small{font-size:10px;margin-top:2px;}
+/* 02/01: sumar de Apple con animación suave */
+#cartSheet .cart-apple{transition:height .32s cubic-bezier(.4,0,.2,1),opacity .24s ease,margin .32s ease;}
+#cartSheet .cart-apple.leaving{opacity:0;overflow:hidden;margin-top:0!important;margin-bottom:0!important;}
+#cartSheet .cart-apple-it{transition:transform .18s ease,border-color .2s ease,background .2s ease;}
+#cartSheet .cart-apple-it .cab-o{transition:border-color .18s ease,background .18s ease,color .18s ease,transform .15s ease;}
+#cartSheet .cart-apple-it .cab-o:active{transform:scale(.95);}
+#cartSheet .cart-apple-it.adding{border-color:rgba(77,174,255,.75);background:linear-gradient(160deg,rgba(77,174,255,.22),rgba(77,174,255,.08));transform:scale(.97);}
+#cartSheet .cart-apple-it.adding::after{content:"✓";position:absolute;top:50%;right:12px;width:26px;height:26px;margin-top:-13px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#4daeff,#2a6fe0);box-shadow:0 0 14px rgba(77,174,255,.6);animation:appleOk .32s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes appleOk{from{opacity:0;transform:scale(.3);}to{opacity:1;transform:scale(1);}}
+#cartSheet .cart-ticket .cart-item--new{overflow:hidden;animation:ctNewIn .5s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes ctNewIn{from{opacity:0;max-height:0;transform:translateY(-8px);}to{opacity:1;max-height:110px;transform:none;}}
+#cartSheet .cart-total-value.bump{animation:ctBump .5s ease;}
+@keyframes ctBump{0%{transform:scale(1);}40%{transform:scale(1.07);color:#b0d9ff;}100%{transform:scale(1);}}
+/* 02/01: con 1 producto todo entra sin bajar; "Continuar compra" siempre a la vista */
+#cartSheet{padding-top:16px!important;padding-bottom:14px!important;}
+#cartSheet .checkout-steps{margin-top:22px;margin-bottom:10px;}
+#cartSheet .cart-ticket{padding:2px 12px 8px;}
+#cartSheet .cart-ticket .cart-item{height:78px!important;padding:6px 0!important;}
+#cartSheet .cart-ticket .cart-item-photo{width:64px;height:64px;}
+#cartSheet .cart-ticket-sum{padding-top:6px;}
+#cartSheet .cart-ticket-sum .ct-l{font-size:12.5px;padding:2px 0;}
+#cartSheet .cart-ticket-sum .cart-total-row--final{margin-top:5px!important;padding-top:7px!important;}
+#cartSheet .cart-ticket-sum .cart-total-row--final .cart-total-value{font-size:26px;}
+#cartSheet .cart-ticket + .cart-combo-nudge{margin-top:10px;}
+#cartSheet .cart-apple{margin-top:10px;}
+#cartSheet .cart-apple-lbl{margin-bottom:6px;}
+#cartSheet .cal-3 .cart-apple-it{min-height:58px;padding:4px 6px 4px 4px;}
+#cartSheet .cal-3 .cart-apple-it .ph{width:50px;height:50px;}
+#cartSheet .cart-acct-hint{margin-top:4px;padding:4px;}
+/* Alto fijo: al sumar o quitar, la ventana no cambia de tamaño ni salta; el botón queda siempre abajo, en el mismo lugar */
+#cartSheet{height:min(calc(100dvh - 36px), 700px);display:flex;flex-direction:column;}
+#cartSheet > *{flex-shrink:0;}
+#cartSheet #cartCheckoutBtn{position:sticky;bottom:0;z-index:6;margin-top:auto;box-shadow:0 4px 0 rgba(2,15,35,.35),0 14px 28px -12px rgba(91,170,255,.6),0 -18px 16px -6px rgba(9,18,36,.96);}
+#cartSheet #cartItemsList{margin-bottom:8px;}
 
 .cart-apple-it{position:relative;display:flex;align-items:center;gap:9px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:16px;color:#fff;cursor:pointer;transition:transform .12s;-webkit-tap-highlight-color:transparent;}
 .cart-apple-it:active{transform:scale(.96);}
@@ -11181,6 +11215,7 @@ function cartFlavorText(flavor){
   return String(flavor).replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s{2,}/g, ' ').trim();
 }
 let appleUpsellDone = false; // se sumó algo de Apple desde el carrito → la fila no vuelve a aparecer
+let cartFx = null, lastCartTotal = null;   // 'add' / 'remove': anima el cambio del carrito
 function renderCart(){
   const disclaimer = document.getElementById('cartDisclaimer');
   if(cart.length === 0){
@@ -11292,11 +11327,19 @@ function renderCart(){
       cartItemsList.querySelectorAll('.cart-apple-it').forEach(card => card.addEventListener('click', (ev)=>{
         const u = ups[+card.dataset.k];
         const opt = ev.target.closest('.cab-o');
-        const sel = opt || card.querySelector('.cab-o.on');
+        // Tocar USB-C / Lightning solo elige el cable; se suma recién al tocar la tarjeta.
+        if(opt){ card.querySelectorAll('.cab-o').forEach(o => o.classList.toggle('on', o === opt)); return; }
+        if(card.classList.contains('adding')) return;
+        const sel = card.querySelector('.cab-o.on');
         const v = u.vs[sel ? +sel.dataset.v : 0];
-        addProductFlavorToCart(u.x, v, card, '✓');
-        appleUpsellDone = true;
-        setTimeout(renderCart, 250);
+        cart.push({comboHalf: productComboOff(u.x) / COMBO_SIZE, product:u.x.name, flavor:v, price:u.x.price, category:u.x.category, preorder:!!u.x.preorder, clearance:!!u.x.clearance});
+        updateCartBadge();
+        // Animación: la tarjeta marca ✓ → el bloque de Apple se pliega suave → el producto entra al recuadro y el total sube.
+        card.classList.add('adding');
+        cartFx = 'add';
+        const blk = card.closest('.cart-apple');
+        setTimeout(()=>{ blk.style.height = blk.offsetHeight + 'px'; void blk.offsetHeight; blk.classList.add('leaving'); blk.style.height = '0px'; }, 420);
+        setTimeout(()=>{ appleUpsellDone = true; renderCart(); }, 760);
       }));
     }
   }
@@ -11322,6 +11365,7 @@ function renderCart(){
       row.classList.add('removing');
       setTimeout(()=>{
         cart.splice(parseInt(btn.dataset.idx), 1);
+        cartFx = 'remove';
         renderCart();
         updateCartBadge();
       }, 280);
@@ -11343,7 +11387,20 @@ function renderCart(){
       sm.insertAdjacentHTML('beforeend', `<div class="ct-l"><span>Envío</span><span>se calcula después</span></div>`);
       if(fin) sm.appendChild(fin);
       tk.appendChild(sm);
+      const tv = fin && fin.querySelector('.cart-total-value');
+      const newTotal = cart.reduce((s, i) => s + (i.price || 0), 0) - comboDiscount(cart) - ((profileDiscount(cart, getClientProfile()) || {}).amount || 0);
+      if(tv && cartFx && lastCartTotal != null && lastCartTotal !== newTotal){
+        const from = lastCartTotal, t0 = performance.now();
+        tv.textContent = money(from);
+        const step = now => { const k = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - k, 3);
+          tv.textContent = money(Math.round((from + (newTotal - from) * e) / 100) * 100); if(k < 1) requestAnimationFrame(step); else tv.textContent = money(newTotal); };
+        requestAnimationFrame(step);
+        tv.classList.remove('bump'); void tv.offsetWidth; tv.classList.add('bump');
+      }
+      lastCartTotal = newTotal;
     }
+    if(cartFx === 'add') ctItems[ctItems.length - 1].classList.add('cart-item--new');
+    cartFx = null;
     const nd = cartItemsList.querySelector(':scope > .cart-combo-nudge');
     if(nd) tk.after(nd);
     const ap = cartItemsList.querySelector(':scope > .cart-apple');
