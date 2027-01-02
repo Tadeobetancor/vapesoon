@@ -8122,9 +8122,8 @@ const CATALOG = [
   // Costo $22.000: +$7.500. Sigue en la cartelera (sin cinta).
   // 28/12 REGLA: combo normal (llevando 2, -$1.500 c/u → $28.000): peor caso $22.400 → +$400.
   {name:'ELFBAR ICE KING', price:29500, cartel:{order:3, photo:'ice_king_colores', listPhoto:'ice_king', listScale:0.86}, popular:true, puffs:40000, photo:'ice_king', modalScale:0.7, cartPhoto:'ice_king', realPhoto:'ice_king', reel:'DcZkRJvKemD', flavors:[
-    // 30/12: el Double Apple que figuraba era un Baja Splash (estaba mal anotado) → 2 Baja Splash.
-    {name:'Baja Splash 🍍🥭🍊', stock:1}
-  ]},
+    // 01/01: se vendió el último Baja Splash → agotado.
+  ], outOfStock:true},
   // 08/12: ELFBAR SUMMER (mismo cuerpo que el Ice King, edición verano). Mismo precio que el Ice King
   // ($29.500, tachado $32.000); se asume el mismo costo ($18.260) → peor caso $22.400, sin pérdida.
   // 13/12: sin promo (mismo precio, sin tachado).
@@ -8165,9 +8164,7 @@ const CATALOG = [
   // 28/12 (con flete): $28.000 (2 × $26.500). Costo $20.650: +$7.350; peor caso $21.200 → +$550.
   // 29/12: PROMO $26.500 fijo, tachado $28.000 (-5%), sin "llevando 2". Costo $20.650: +$5.850; peor caso (pase 20%) $21.200 → +$550.
   {name:'LUMA 40K', price:26500, originalPrice:28000, promo:true, promoOrder:1, comboOff:0, puffs:40000, photo:'dinner_lady_luma', photoScale:0.85, modalScale:0.78, realPhoto:'luma_40k', reel:'DeSItt6KCpc', flavors:[
-    {name:'Apple Peach Ice 🍎🍑❄️', stock:1},{name:'Blue Mint 🫐❄️', stock:1},
-    {name:'Kiwi Passion Fruit 🥝🍹', stock:1},{name:'Menthol ❄️', stock:1},
-    {name:'Orange Mint Ice 🍊❄️', stock:1},{name:'Passion Fruit Ice 🍹❄️', stock:1}
+    {name:'Blue Mint 🫐❄️', stock:1},{name:'Menthol ❄️', stock:1}
   ]},
   {name:'LUMA 20K', price:21000, puffs:20000, photo:'luma_20k', photoScale:0.86, realPhoto:'luma_20k', reel:'DeSItt6KCpc', outOfStock:true, flavors:[]},
   // 12/12: agotado (se vendió Golden Berry).
@@ -8240,17 +8237,19 @@ const CATALOG = [
   {name:'AirPods', price:22000, originalPrice:26000, promo:true, photo:'airpods', realPhoto:'airpods_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'🎧 Se conectan solos al abrir el estuche cerca de tu iPhone.\n👂 Almohadillas en 4 tamaños (XS a L).\n📍 Estuche de carga y Find My.',
     flavors:[
-      {name:'Blanco', stock:2}
+      {name:'Blanco', stock:1}
     ]},
   {name:'Battery Pack MagSafe', price:24500, originalPrice:29000, promo:true, photo:'battery_pack', realPhoto:'battery_pack_2', stockPhoto:true, category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'🧲 Se pega con imán atrás de tu iPhone.\n🔋 Lo carga mientras lo usás, sin cables.\n📱 Para iPhone 12 en adelante.',
     flavors:[
-      {name:'Blanco', stock:3}
+      {name:'Blanco', stock:2}
     ]},
   {name:'Cargador Apple', price:13500, originalPrice:16000, promo:true, photo:'cargador_apple', category:'apple', variantWord:'modelo', variantWordPlural:'modelos',
     description:'⚡ Carga rápida 20W: de 0 a 50% en unos 30 min.\n🔌 Cabezal + cable, listo para enchufar.\n📱 Para iPhone y iPad.',
     flavors:[
-      {name:'20W + cable', stock:6}
+      // 01/01: quedan 5 cabezales, 1 cable USB-C a USB-C y 2 cables USB-C a Lightning → 3 juegos completos.
+      {name:'20W + cable USB-C', stock:1},
+      {name:'20W + cable Lightning', stock:2}
     ]}
 ];
 
@@ -10622,7 +10621,6 @@ const THC_PRODUCTS = [
     // (al agotarse: outOfStock:true + showSoldOut:true lo muestra en gris)
     flavors:[
       {name:'Watermelon Skittlez 🍉', stock:2, gen:'Indica'},
-      {name:'Jolly Rancher 🍬', stock:1, gen:'Indica'},
       {name:'Rainbow Ropes 🌈', stock:1, gen:'Híbrida'}
     ]
   },

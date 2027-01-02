@@ -1,3 +1,8 @@
+### [stock] Stock 01/01 — index.html
+- Técnico: Ice King outOfStock; LUMA queda Blue Mint + Menthol (2); Dozo sin Jolly Rancher; AirPods 2→1; Battery 3→2; Cargador en 2 variantes (cable USB-C 1, cable Lightning 2).
+- En simple: se vendieron 5 vapes, 1 Dozo, 1 AirPods, 1 Battery y cargadores; el cargador ahora se elige por tipo de cable.
+- Pasos: lista de stock → comparar → editar → probar → subir.
+
 ### [stock] Stock 31/12 — index.html
 - Técnico: Ice King Baja Splash 2→1; LUMA sin Cherry Ice ni Juicy Peach Ice (6); EBCREATE sin Pineapple Pom (6).
 - En simple: se vendieron 4 vapes (1 Ice King, 2 LUMA, 1 EBCREATE).
